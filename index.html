@@ -198,7 +198,7 @@
         <section id="sec-home" class="app-section space-y-10">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-psu-navy via-slate-900 to-psu-blue text-white p-6 sm:p-10 lg:p-12 shadow-xl border border-psu-navy/20">
                 <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-                    <div class="max-w-3xl space-y-5">
+                    <div class="max-w-4xl space-y-5">
                         <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm text-amber-300 font-semibold">
                             <i class="fa-solid fa-compass"></i>
                             <span>بوابة الإدارة العامة للمكتبات – جامعة بورسعيد</span>
@@ -243,8 +243,7 @@
                             </button>
                         </div>
                     </div>
-
-                                    </div>
+                </div>
             </div>
 
             <div>
@@ -2407,31 +2406,43 @@ Port Said University, Egypt`
         }
 
         function initFeedbackForm() {
+            const container = document.getElementById('feedbackCriteriaContainer');
+            if (!container) return;
             const criteria = [
                 "وضوح المحتوى", "سهولة التصفح", "فائدة المعلومات", "جودة الروابط", "تنظيم الأقسام",
                 "ملاءمة المحتوى للباحثين", "الوضوح اللغوي", "سرعة الوصول للمعلومة", "جودة النماذج", "التقييم العام"
             ];
-            document.getElementById('feedbackCriteriaContainer').innerHTML = criteria.map(c => `
-                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="font-semibold text-slate-700">${c}</span>
-                    <select class="fb-score p-1 rounded border border-slate-300 bg-white font-bold">
-                        <option value="5">5/5</option>
-                        <option value="4">4/5</option>
-                        <option value="3">3/5</option>
-                        <option value="2">2/5</option>
-                        <option value="1">1/5</option>
+            container.innerHTML = criteria.map((c, idx) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <span class="font-semibold text-slate-700">${idx + 1}. ${c}</span>
+                    <select class="fb-score p-1.5 rounded-lg border border-slate-300 bg-white font-bold text-psu-navy">
+                        <option value="5" selected>5 / 5</option>
+                        <option value="4">4 / 5</option>
+                        <option value="3">3 / 5</option>
+                        <option value="2">2 / 5</option>
+                        <option value="1">1 / 5</option>
                     </select>
                 </div>
             `).join('');
         }
 
         function submitFeedbackDemo() {
+            const selects = document.querySelectorAll('.fb-score');
+            if (!selects || selects.length === 0) {
+                initFeedbackForm();
+            }
             let sum = 0, count = 0;
-            document.querySelectorAll('.fb-score').forEach(s => { sum += parseInt(s.value); count++; });
-            const avg = (sum / count).toFixed(1);
+            document.querySelectorAll('.fb-score').forEach(s => {
+                const val = parseInt(s.value, 10);
+                if (!isNaN(val)) {
+                    sum += val;
+                    count++;
+                }
+            });
+            const avg = count > 0 ? (sum / count).toFixed(1) : "5.0";
             const res = document.getElementById('feedbackDemoResult');
             res.classList.remove('hidden');
-            res.textContent = `متوسط تقييمك التجريبي للدليل هو: ${avg} من 5. (عرض تجريبي – لا يتم حفظ البيانات على خادم خارجي).`;
+            res.innerHTML = `<i class="fa-solid fa-star text-amber-500 ml-1"></i> متوسط تقييمك التجريبي للدليل هو: <strong>${avg} من 5</strong> (${count} معايير). (عرض تجريبي – لا يتم حفظ البيانات على خادم خارجي).`;
         }
 
         let globalSearchIndex = [];

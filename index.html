@@ -120,9 +120,9 @@
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button id="toggleEnBtn" onclick="toggleEnglishTerms()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium transition border border-white/15" title="إظهار أو إخفاء المصطلحات الإنجليزية المرافقة">
-                        <i class="fa-solid fa-language text-psu-cyan"></i>
-                        <span id="toggleEnLabel">إخفاء EN</span>
+                    <button id="toggleEnBtn" onclick="toggleSiteLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition border border-white/15" title="تبديل لغة المنصة بالكامل بين العربية والإنجليزية">
+                        <i class="fa-solid fa-globe text-psu-cyan"></i>
+                        <span id="toggleEnLabel">English</span>
                     </button>
 
                     <button onclick="navigateTo('search')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-psu-teal hover:bg-teal-600 text-xs sm:text-sm font-bold transition shadow">
@@ -2127,10 +2127,149 @@ Port Said University, Egypt`
             document.getElementById('mobileMenu').classList.toggle('hidden');
         }
 
+        let currentSiteLang = 'ar';
+
+        const enTranslationsMap = {
+            "جامعة بورسعيد | الإدارة العامة للمكتبات": "Port Said University | General Directorate of Libraries",
+            "دليل التعاون البحثي الدولي": "International Research Collaboration Guide",
+            "البحث الشامل": "Global Search",
+            "التحديثات": "Updates",
+            "جديد": "New",
+            "الرئيسية": "Home",
+            "آخر تحديثات الدليل": "Latest Guide Updates",
+            "رحلة الباحث (4 خطوات)": "Researcher Journey (4 Steps)",
+            "فرص التعاون والمنح": "Collaboration & Grants",
+            "المصادر المفتوحة": "Open Resources",
+            "الهوية والتواصل": "Identity & Outreach",
+            "النشر الآمن والمجلات": "Safe Publishing & Journals",
+            "الذكاء الاصطناعي والأخلاقيات": "AI Tools & Ethics",
+            "دليل التخصصات": "Academic Majors Guide",
+            "خدمات المكتبة ولوحة المتابعة": "Library Services & Dashboard",
+            "رجوع للخطوة السابقة": "Back to Previous Step",
+            "بوابة الإدارة العامة للمكتبات – جامعة بورسعيد": "General Directorate of Libraries Portal – Port Said University",
+            "«من البحث عن المعرفة إلى بناء شراكات علمية دولية»": "“From Searching for Knowledge to Building International Scientific Partnerships”",
+            "منصة إرشادية تفاعلية مصممة خصيصًا لأعضاء هيئة التدريس، والهيئة المعاونة، وطلاب الدراسات العليا، والباحثين بجامعة بورسعيد؛ للانتقال خطوة بخطوة من تحديد الفكرة البحثية إلى اكتشاف الشركاء الدوليين، والوصول إلى المنح والمصادر المفتوحة، والنشر العلمي الآمن.": "An interactive guidance platform tailored for faculty members, teaching assistants, graduate students, and researchers at Port Said University; guiding you step-by-step from defining a research idea to discovering international partners, accessing grants and open resources, and safe scholarly publishing.",
+            "ابحث في الدليل": "Search Guide",
+            "ابدأ رحلتك البحثية الآن": "Start Your Research Journey",
+            "استكشف المنح والتمويل": "Explore Grants & Funding",
+            "اسأل الدليل البحثي": "Ask Research Guide",
+            "شبكة التدويل البحثي العالمي": "Global Research Internationalization Network",
+            "محاور الدليل التفاعلي السريعة": "Quick Interactive Guide Modules",
+            "اختر المحور للانتقال المباشر": "Select a module for direct access",
+            "ابدأ رحلتك البحثية": "Start Your Research Journey",
+            "مسار تفاعلي من 4 خطوات لتحديد مجالك البحثي بدقة، وبناء خطة التعاون الدولي، وتقييم الشركاء المحتملين.": "An interactive 4-step pathway to define your research field, build an international collaboration plan, and evaluate potential partners.",
+            "ابدأ المسار التفاعلي": "Start Interactive Path",
+            "كيف تجد شريكًا بحثيًا؟": "How to Find a Research Partner?",
+            "دليل عملي من 7 خطوات لاكتشاف الباحثين الدوليين عبر OpenAlex وORCID، مع 6 نماذج رسائل إنجليزية جاهزة للنسخ.": "A practical 7-step guide to discovering international researchers via OpenAlex and ORCID, with 6 ready-to-copy English outreach templates.",
+            "أدوات الشراكة والرسائل": "Partnership Tools & Templates",
+            "كيف تحصل على تمويل؟": "How to Secure Funding?",
+            "برامج التمويل الدولية الموثوقة (Horizon Europe, Erasmus+, DAAD, Fulbright) وأنواع فرص التبادل الأكاديمي.": "Trusted international funding programs (Horizon Europe, Erasmus+, DAAD, Fulbright) and types of academic exchange opportunities.",
+            "استعرض المنح والفرص": "Browse Grants & Opportunities",
+            "كيف تختار مجلة علمية موثوقة؟": "How to Choose a Reliable Journal?",
+            "فهم تصنيفات Q1–Q4، وقواعد التحقق الرسمية (Scopus, WoS, DOAJ)، وقائمة فحص من 15 معيارًا لتجنب المجلات المفترسة.": "Understand Q1–Q4 quartiles, official indexing databases (Scopus, WoS, DOAJ), and a 15-point checklist to avoid predatory journals.",
+            "دليل النشر الآمن": "Safe Publishing Guide",
+            "أدوات الذكاء الاصطناعي للباحث": "AI Tools for Researchers",
+            "أدوات البحث والتحليل (Semantic Scholar, Elicit, NotebookLM, Zotero) مع ضوابط النزاهة العلمية والخصوصية.": "Research and analysis tools (Semantic Scholar, Elicit, NotebookLM, Zotero) with academic integrity and privacy guidelines.",
+            "اكتشف الأدوات الذكية": "Discover Smart Tools",
+            "بوابتك للمعرفة المفتوحة": "Your Gateway to Open Knowledge",
+            "الوصول المجاني للأبحاث والرسائل والبيانات عبر DOAJ وOpenAIRE وCORE وPubMed مع فلاتر بحث متقدمة.": "Free access to articles, theses, and datasets via DOAJ, OpenAIRE, CORE, and PubMed with advanced search filters.",
+            "تصفح المصادر المفتوحة": "Browse Open Resources",
+            "الفئات المستفيدة داخل جامعة بورسعيد": "Target Beneficiaries at Port Said University",
+            "أعضاء هيئة التدريس": "Faculty Members",
+            "الهيئة المعاونة": "Teaching Assistants",
+            "طلاب الدراسات العليا (ماجستير / دكتوراه)": "Graduate Students (MSc / PhD)",
+            "الباحثون الشباب": "Early-Career Researchers",
+            "فرق البحث العلمي": "Research Teams",
+            "طلاب مشروعات التخرج البحثية": "Graduation Research Students",
+            "مسؤولو العلاقات الدولية": "International Relations Officers",
+            "المكتبيون وأخصائيو المعلومات": "Librarians & Information Specialists",
+            "بوابات جامعة بورسعيد الرسمية": "Official Port Said University Portals",
+            "البوابة الرسمية لجامعة بورسعيد": "Port Said University Official Portal",
+            "الخطة الاستراتيجية للجامعة": "University Strategic Plan",
+            "الحوسبة فائقة الأداء (وزارة التعليم العالي)": "High-Performance Computing (MOHE)",
+            "برامج التمويل والتبادل الدائمة": "Standing Funding & Exchange Programs",
+            "عرض الكل": "View All",
+            "مصادر علمية مفتوحة موصى بها": "Recommended Open Science Resources",
+            "رحلة الباحث نحو التعاون الدولي": "Researcher Journey Toward International Collaboration",
+            "تحديد المجال البحثي": "Define Research Field",
+            "البحث عن باحثين دوليين": "Find International Researchers",
+            "الجامعات ومراكز البحث": "Universities & Research Centers",
+            "تقييم الشريك المحتمل": "Evaluate Potential Partner",
+            "فرص التعاون البحثي الدولي والمنح والتمويل": "International Research Collaboration, Grants & Funding",
+            "بوابتك إلى مصادر البحث العلمي المفتوح": "Your Gateway to Open Scientific Research Resources",
+            "الهوية الأكاديمية، التواصل الدولي، وجاهزية الباحث": "Academic Identity, International Outreach & Researcher Readiness",
+            "النشر العلمي الآمن والاختيار الصحيح للمجلة": "Safe Scholarly Publishing & Journal Selection",
+            "أدوات الذكاء الاصطناعي وأخلاقيات التعاون البحثي الدولي": "AI Tools & International Research Collaboration Ethics",
+            "دليل البحث عن الشريك حسب التخصصات الأكاديمية بجامعة بورسعيد": "Partner Search Guide by Academic Major at Port Said University",
+            "خدمات الإدارة العامة للمكتبات – جامعة بورسعيد لدعم الباحثين": "General Directorate of Libraries Services – Port Said University",
+            "لوحة متابعة محتوى الدليل وخطة التحديث": "Guide Content Dashboard & Update Plan",
+            "«اسأل الدليل البحثي»": "“Ask the Research Guide”",
+            "محرك البحث الداخلي الشامل في محتويات الدليل": "Comprehensive Internal Search Engine",
+            "دليل التعاون البحثي الدولي – جامعة بورسعيد": "International Research Collaboration Guide – Port Said University",
+            "مبادرة رقمية مقترحة من الإدارة العامة للمكتبات بجامعة بورسعيد، لدعم الباحثين في بناء شراكات علمية دولية موثوقة.": "A digital initiative proposed by the General Directorate of Libraries at Port Said University to support researchers in building reliable international scientific partnerships.",
+            "ضوابط التوثيق والمصداقية": "Verification & Credibility Standards",
+            "روابط سريعة": "Quick Links"
+        };
+
+        const originalArNodes = new Map();
+
+        function applyLanguageDOM(lang) {
+            const htmlEl = document.documentElement;
+            const btnLabel = document.getElementById('toggleEnLabel');
+            const heroInput = document.getElementById('heroSearchInput');
+            const globalInput = document.getElementById('globalSearchInput');
+
+            if (lang === 'en') {
+                htmlEl.setAttribute('lang', 'en');
+                htmlEl.setAttribute('dir', 'ltr');
+                document.body.classList.add('hide-en-terms');
+                btnLabel.textContent = 'العربية';
+                if (heroInput) heroInput.placeholder = 'Search: Grant, AI tool, ORCID, Journal, Major...';
+                if (globalInput) globalInput.placeholder = 'Type keyword (e.g., Scopus, DAAD, Zotero, Medicine, ORCID)...';
+            } else {
+                htmlEl.setAttribute('lang', 'ar');
+                htmlEl.setAttribute('dir', 'rtl');
+                document.body.classList.remove('hide-en-terms');
+                btnLabel.textContent = 'English';
+                if (heroInput) heroInput.placeholder = 'ابحث عن: منحة، أداة ذكاء اصطناعي، ORCID، مجلة، تخصص...';
+                if (globalInput) globalInput.placeholder = 'اكتب كلمة للبحث (مثال: Scopus, DAAD, Zotero, مجلة, طب, ORCID)...';
+            }
+
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'TEXTAREA') continue;
+
+                const rawText = node.nodeValue;
+                const trimmed = rawText.trim();
+                if (!trimmed) continue;
+
+                if (!originalArNodes.has(node)) {
+                    originalArNodes.set(node, rawText);
+                }
+
+                const savedAr = originalArNodes.get(node);
+                const savedTrimmed = savedAr.trim();
+
+                if (lang === 'en') {
+                    if (enTranslationsMap[savedTrimmed]) {
+                        node.nodeValue = savedAr.replace(savedTrimmed, enTranslationsMap[savedTrimmed]);
+                    }
+                } else {
+                    node.nodeValue = savedAr;
+                }
+            }
+        }
+
+        function toggleSiteLanguage() {
+            currentSiteLang = (currentSiteLang === 'ar') ? 'en' : 'ar';
+            localStorage.setItem('psu_site_lang', currentSiteLang);
+            applyLanguageDOM(currentSiteLang);
+        }
+
         function toggleEnglishTerms() {
-            document.body.classList.toggle('hide-en-terms');
-            const isHidden = document.body.classList.contains('hide-en-terms');
-            document.getElementById('toggleEnLabel').textContent = isHidden ? 'إظهار EN' : 'إخفاء EN';
+            toggleSiteLanguage();
         }
 
         function setJourneyStep(step) {
@@ -2967,6 +3106,12 @@ Port Said University, Egypt`
             runGlobalSearch();
             initFaqAssistant();
             initLiveSyncSystem();
+
+            const savedLang = localStorage.getItem('psu_site_lang');
+            if (savedLang === 'en') {
+                currentSiteLang = 'en';
+                applyLanguageDOM('en');
+            }
         });
     </script>
 </body>

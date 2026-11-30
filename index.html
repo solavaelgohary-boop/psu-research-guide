@@ -2670,34 +2670,103 @@ Port Said University, Egypt`
         let globalSearchIndex = [];
 
         function buildGlobalSearchIndex() {
-            globalSearchIndex = [];
-            researcherToolsData.forEach(t => globalSearchIndex.push({ cat: 'باحثون', title: t.name, desc: t.desc, sec: 'journey', url: t.url }));
-            fundingProgramsData.forEach(f => globalSearchIndex.push({ cat: 'تمويل', title: f.name + ' - ' + f.org, desc: f.desc, sec: 'opportunities', url: f.siteUrl }));
-            openResourcesData.forEach(r => globalSearchIndex.push({ cat: 'مصادر', title: r.name, desc: r.subjectLabel + ' - ' + r.example, sec: 'resources', url: r.url }));
-            aiToolsData.forEach(a => globalSearchIndex.push({ cat: 'ذكاء اصطناعي', title: a.name, desc: a.role + ' ' + a.usage, sec: 'ai-ethics', url: a.url }));
-            psuMajorsData.forEach(m => globalSearchIndex.push({ cat: 'تخصصات', title: 'تخصص: ' + m.name, desc: m.keywords + ' | ' + m.inter, sec: 'majors', url: '' }));
-            journalCheckItems.forEach(j => globalSearchIndex.push({ cat: 'نشر', title: 'معيار فحص المجلات العلمية', desc: j, sec: 'publishing', url: 'https://thinkchecksubmit.org/' }));
+            globalSearchIndex = [
+                { cat: 'هوية الباحث', title: 'ORCID – المعرف الرقمي للباحث', desc: 'إنشاء وربط ملف ORCID بالبريد الجامعي لجامعة بورسعيد وتوحيد الإنتاج العلمي', sec: 'identity', url: 'https://orcid.org/' },
+                { cat: 'هوية الباحث', title: 'Google Scholar Profile – الباحث العلمي', desc: 'توثيق ملف جوجل سكولار ومتابعة الاستشهادات ومؤشر h-index', sec: 'identity', url: 'https://scholar.google.com/' },
+                { cat: 'هوية الباحث', title: 'Scopus Author Profile – ملف سكوبس', desc: 'توحيد الانتماء لجامعة بورسعيد Port Said University في سكوبس', sec: 'identity', url: 'https://www.scopus.com/sources' },
+                { cat: 'هوية الباحث', title: 'نماذج رسائل التواصل الدولي بالإنجليزية (6 نماذج)', desc: 'رسائل جاهزة لطلب تعاون بحثي، إشراف مشترك، أو زيارة علمية', sec: 'identity', url: '' },
+                { cat: 'هوية الباحث', title: 'قائمة جاهزية الباحث للتعاون الدولي (15 بندًا)', desc: 'اختبر جاهزيتك للتعاون الدولي واحفظ تقدمك تلقائيًا', sec: 'identity', url: '' }
+            ];
+            researcherToolsData.forEach(t => globalSearchIndex.push({
+                cat: 'باحثون',
+                title: t.name + ' (' + (t.en || '') + ')',
+                desc: t.desc + ' ' + (t.searchable || ''),
+                sec: 'journey',
+                url: t.url
+            }));
+            fundingProgramsData.forEach(f => globalSearchIndex.push({
+                cat: 'تمويل',
+                title: f.name + ' - ' + f.org,
+                desc: f.desc + ' ' + f.type + ' ' + f.region,
+                sec: 'opportunities',
+                url: f.siteUrl
+            }));
+            openResourcesData.forEach(r => globalSearchIndex.push({
+                cat: 'مصادر',
+                title: r.name + ' (' + r.contentLabel + ')',
+                desc: r.subjectLabel + ' - ' + r.example + ' ' + r.tip,
+                sec: 'resources',
+                url: r.url
+            }));
+            aiToolsData.forEach(a => globalSearchIndex.push({
+                cat: 'ذكاء اصطناعي',
+                title: a.name + ' (' + a.catLabel + ')',
+                desc: a.role + ' ' + a.usage,
+                sec: 'ai-ethics',
+                url: a.url
+            }));
+            psuMajorsData.forEach(m => globalSearchIndex.push({
+                cat: 'تخصصات',
+                title: 'تخصص: ' + m.name,
+                desc: m.keywords + ' | ' + m.dbs + ' | ' + m.inter,
+                sec: 'majors',
+                url: ''
+            }));
+            journalCheckItems.forEach((j, i) => globalSearchIndex.push({
+                cat: 'نشر',
+                title: 'معيار فحص المجلات العلمية #' + (i + 1),
+                desc: j,
+                sec: 'publishing',
+                url: 'https://thinkchecksubmit.org/'
+            }));
+            if (liveUpdatesStore && Array.isArray(liveUpdatesStore.items)) {
+                liveUpdatesStore.items.forEach(u => globalSearchIndex.push({
+                    cat: 'تحديثات',
+                    title: u.title,
+                    desc: u.summary + ' (' + u.section + ')',
+                    sec: 'updates',
+                    url: u.url
+                }));
+            }
         }
 
         function executeHeroSearch() {
             const val = document.getElementById('heroSearchInput').value;
             navigateTo('search');
             document.getElementById('globalSearchInput').value = val;
+            if (!globalSearchIndex || globalSearchIndex.length === 0) {
+                buildGlobalSearchIndex();
+            }
             runGlobalSearch();
         }
 
         function runGlobalSearch() {
-            const q = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const cat = document.getElementById('globalCategoryFilter').value;
+            if (!globalSearchIndex || globalSearchIndex.length === 0) {
+                buildGlobalSearchIndex();
+            }
+            const inputEl = document.getElementById('globalSearchInput');
+            const catEl = document.getElementById('globalCategoryFilter');
+            const q = (inputEl ? inputEl.value : '').toLowerCase().trim();
+            const cat = catEl ? catEl.value : 'all';
 
             const results = globalSearchIndex.filter(item => {
                 const matchCat = cat === 'all' || item.cat === cat;
-                const matchText = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.includes(q);
+                const haystack = (item.title + ' ' + item.desc + ' ' + item.cat).toLowerCase();
+                const matchText = !q || haystack.includes(q);
                 return matchCat && matchText;
             });
 
             document.getElementById('globalSearchCount').textContent = results.length;
-            document.getElementById('globalSearchResults').innerHTML = results.map(r => `
+            const resultsContainer = document.getElementById('globalSearchResults');
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="md:col-span-2 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">
+                        لم يتم العثور على نتائج مطابقة لعبارة "<strong>${q}</strong>". جرّب البحث بكلمة أخرى مثل: <strong>ORCID</strong>، <strong>Scopus</strong>، <strong>DAAD</strong>، <strong>طب</strong>، أو <strong>مجلة</strong>.
+                    </div>
+                `;
+                return;
+            }
+            resultsContainer.innerHTML = results.map(r => `
                 <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
                     <div>
                         <span class="px-2 py-0.5 rounded bg-psu-navy text-white text-[10px] font-bold">${r.cat}</span>

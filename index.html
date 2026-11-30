@@ -1346,23 +1346,11 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                     <div class="p-4 rounded-xl bg-white/10">
-                        <div class="text-2xl font-extrabold text-psu-cyan">11</div>
-                        <div class="text-xs text-slate-300 mt-1">مصادر علمية مفتوحة</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white/10">
-                        <div class="text-2xl font-extrabold text-psu-cyan">12</div>
-                        <div class="text-xs text-slate-300 mt-1">نوع فرص تعاون دولي</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white/10">
-                        <div class="text-2xl font-extrabold text-psu-cyan">10</div>
-                        <div class="text-xs text-slate-300 mt-1">برامج وهيئات تمويل</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-white/10">
-                        <div class="text-2xl font-extrabold text-psu-cyan">12</div>
+                        <div class="text-2xl font-extrabold text-psu-cyan">13</div>
                         <div class="text-xs text-slate-300 mt-1">أداة ذكاء اصطناعي</div>
                     </div>
                     <div class="p-4 rounded-xl bg-white/10">
-                        <div class="text-2xl font-extrabold text-emerald-400">38</div>
+                        <div class="text-2xl font-extrabold text-emerald-400">39</div>
                         <div class="text-xs text-slate-300 mt-1">رابطًا رسميًا تم التحقق منه</div>
                     </div>
                     <div class="p-4 rounded-xl bg-white/10">
@@ -1714,6 +1702,17 @@
                 cost: "مجاني (توجد ميزات مدفوعة للمؤسسات)",
                 tip: "مفيد جدًا لمعرفة اهتمامات الباحث الحالية وطلب نسخة من بحث غير متاح للتحميل.",
                 limits: "ليس قاعدة بيانات ببليومترية رسمية، ولا يُعتمد عليه وحده في تقييم كفاءة الباحث."
+            },
+            {
+                name: "LeapSpace™ (Elsevier)",
+                en: "Research-Grade AI Workspace",
+                desc: "مساحة عمل بحثية متكاملة مدعومة بالذكاء الاصطناعي الموثوق، تجمع بين النصوص المحكّمة وسجلات Scopus لاكتشاف المتعاونين والمنح وتحليل الأدبيات.",
+                searchable: "الباحثون المتخصصون، فرص التمويل الدولية، الأبحاث المحكّمة، وفحص الادعاءات العلمية (Claim Radar).",
+                steps: "1. ادخل إلى LeapSpace. 2. اكتب سؤالك البحثي أو التخصص الدقيق. 3. استعرض الباحثين المقترحين وفرص التمويل وبطاقات الثقة (Trust Cards).",
+                url: "https://www.elsevier.com/products/leapspace",
+                cost: "باقة مجانية للأكاديميين والطلاب + اشتراكات مؤسسية",
+                tip: "استخدم ميزة Trust Cards وClaim Radar للتحقق من مدى دعم المصادر المحكّمة لأي فكرة بحثية.",
+                limits: "تعتمد سعة الاستخدام والميزات المتقدمة على نوع الحساب (فردي مجاني أو اشتراك مؤسسي)."
             }
         ];
 
@@ -1868,6 +1867,7 @@
 
         const aiToolsData = [
             { name: "Semantic Scholar", cat: "search", catLabel: "البحث عن الدراسات", role: "اكتشاف الأوراق العلمية وتلخيصها آليًا (TLDR).", usage: "بناء قائمة الدراسات السابقة وتتبع الاستشهادات المؤثرة.", url: "https://www.semanticscholar.org/", tier: "مجاني بالكامل", limits: "لا يكتب نصوصًا كاملة، يركز على البحث والتحليل.", privacy: "لا يتطلب رفع ملفات خاصة." },
+            { name: "LeapSpace™ (Elsevier)", cat: "search", catLabel: "البحث عن الدراسات", role: "مساحة عمل بحثية متكاملة (Deep Research, Trust Cards, Claim Radar, Writing Coach) مبنية على أكثر من 100 مليون سجل علمي محكّم.", usage: "إعداد تقارير الدراسات السابقة، مقارنة الأوراق، اكتشاف الباحثين المتعاونين والمنح، وتدقيق الاستشهادات في Word.", url: "https://www.elsevier.com/products/leapspace", tier: "مجاني جزئيًا (باقة للأكاديميين والطلاب + اشتراك مؤسسي)", limits: "تخضع بعض الميزات المتقدمة لحدود الاستخدام حسب نوع الحساب.", privacy: "بيئة مشفرة ولا تُستخدم ملفات الباحث لتدريب نماذج الذكاء الاصطناعي العامة." },
             { name: "OpenAlex", cat: "search", catLabel: "البحث عن الدراسات", role: "تحليل خرائط المعرفة والمؤلفين والمؤسسات.", usage: "استكشاف اتجاهات البحث والشركاء المحتملين.", url: "https://openalex.org/", tier: "مجاني بالكامل", limits: "يتطلب مهارة في صياغة الاستعلامات البحثية.", privacy: "بيانات مفتوحة المصدر." },
             { name: "Elicit", cat: "search", catLabel: "البحث عن الدراسات", role: "مساعد بحثي للإجابة على الأسئلة من الأوراق العلمية.", usage: "استخراج المنهجيات والنتائج في جداول مقارنة.", url: "https://elicit.com/", tier: "مجاني جزئيًا (باقة مجانية محدودة الرصيد + اشتراك مدفوع)", limits: "النسخة المجانية محدودة بعدد معين من العمليات.", privacy: "تجنب رفع بيانات سرية غير منشورة." },
             { name: "Consensus", cat: "search", catLabel: "البحث عن الدراسات", role: "محرك بحث يستخرج الإجماع العلمي من الأبحاث المحكمة.", usage: "التحقق من وجود أدلة علمية حول فرضية معينة.", url: "https://consensus.app/", tier: "مجاني جزئيًا (بحث مجاني + ميزات تحليل مدفوعة)", limits: "التركيز الأساسي على الأبحاث باللغة الإنجليزية.", privacy: "يرجى مراجعة سياسة الخصوصية قبل إنشاء حساب." },
@@ -2878,49 +2878,17 @@ Port Said University, Egypt`
                     needsReview: "لا"
                 },
                 {
-                    id: "PSU-UPD-003",
-                    section: "مصادر البحث العلمي المفتوحة",
-                    title: "تحديثات فهرسة المجلات المفتوحة في DOAJ",
-                    summary: "دليل محكّم يتيح التحقق من المجلات مفتوحة الوصول المجانية والموثوقة في جميع تخصصات كليات جامعة بورسعيد.",
-                    url: "https://doaj.org/",
-                    sourceType: "قاعدة بيانات مفتوحة",
-                    pubDate: "2026-11-24",
-                    deadline: "يرجى مراجعة الموقع الرسمي",
-                    status: "موعد غير مؤكد",
-                    verifiedAt: "2026-11-28",
-                    updatedAt: "2026-11-28 23:00",
-                    trustLevel: "موثق من مصدر رسمي",
-                    badge: "تم التحديث",
-                    needsReview: "لا"
-                },
-                {
-                    id: "PSU-UPD-004",
-                    section: "النشر العلمي وفحص المجلات",
-                    title: "أداة Think. Check. Submit للتحقق قبل النشر",
-                    summary: "قائمة تحقق عالمية محدثة لمساعدة الباحثين على التأكد من مصداقية المجلة والناشر قبل إرسال البحث.",
-                    url: "https://thinkchecksubmit.org/",
-                    sourceType: "مبادرة دولية",
-                    pubDate: "2026-11-24",
-                    deadline: "يرجى مراجعة الموقع الرسمي",
-                    status: "موعد غير مؤكد",
-                    verifiedAt: "2026-11-28",
-                    updatedAt: "2026-11-28 23:00",
-                    trustLevel: "موثق من مصدر رسمي",
-                    badge: "تم التحديث",
-                    needsReview: "لا"
-                },
-                {
-                    id: "PSU-UPD-005",
+                    id: "PSU-UPD-006",
                     section: "أدوات الذكاء الاصطناعي للبحث العلمي",
-                    title: "مساعد تحليل المصادر البحثية NotebookLM",
-                    summary: "أداة مجانية من جوجل تتيح رفع الأبحاث بصيغة PDF وتلخيصها واستخلاص الأفكار مع الاستشهاد الدقيق من نصوص الباحث نفسه.",
-                    url: "https://notebooklm.google.com/",
-                    sourceType: "أداة بحثية",
-                    pubDate: "2026-11-24",
+                    title: "إضافة منصة LeapSpace™ البحثية (Elsevier) إلى الدليل",
+                    summary: "مساحة عمل بحثية مدعومة بالذكاء الاصطناعي الموثوق توفر تقارير Deep Research وبطاقات الثقة Trust Cards واكتشاف المتعاونين والمنح وربط Microsoft Word.",
+                    url: "https://www.elsevier.com/products/leapspace",
+                    sourceType: "منصة بحثية عالمية",
+                    pubDate: "2026-11-30",
                     deadline: "يرجى مراجعة الموقع الرسمي",
                     status: "موعد غير مؤكد",
-                    verifiedAt: "2026-11-28",
-                    updatedAt: "2026-11-28 23:00",
+                    verifiedAt: "2026-11-30",
+                    updatedAt: "2026-11-30 22:30",
                     trustLevel: "موثق من مصدر رسمي",
                     badge: "جديد",
                     needsReview: "لا"

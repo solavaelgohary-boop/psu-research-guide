@@ -40,6 +40,7 @@
             font-family: 'Cairo', sans-serif;
             background-color: #f4f7fb;
             color: #1e293b;
+            overflow-x: hidden;
         }
         .en-text {
             font-family: 'Inter', sans-serif;
@@ -51,7 +52,6 @@
             direction: ltr;
             text-align: left;
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -83,7 +83,7 @@
             transform: translateY(-3px);
             box-shadow: 0 12px 24px -8px rgba(15, 41, 74, 0.14);
         }
-        /* إخفاء شريط Google Translate العلوي بالكامل للحفاظ على جمال الواجهة */
+        /* إخفاء شريط Google Translate العلوي بالكامل */
         .goog-te-banner-frame.skiptranslate,
         iframe.goog-te-banner-frame,
         .VIpgJd-ZVi9od-ORHb-OEVmcd,
@@ -112,7 +112,6 @@
         .live-dot {
             animation: pulseLive 2s infinite ease-in-out;
         }
-        /* حركات خريطة التدويل والتعاون الدولي */
         @keyframes spinGlobeSlow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -139,7 +138,6 @@
         .globe-float {
             animation: floatOrb 5s ease-in-out infinite;
         }
-        /* ضبط اتجاه النص عند التبديل إلى الإنجليزية */
         html[lang="en"] body {
             font-family: 'Inter', sans-serif;
             text-align: left;
@@ -208,7 +206,7 @@
                 </div>
             </div>
 
-            <!-- Horizontal Scrollable Section Navigation (Each tab opens its independent page) -->
+            <!-- Horizontal Scrollable Section Navigation -->
             <nav aria-label="أقسام الدليل" class="py-2 overflow-x-auto no-scrollbar">
                 <ul class="flex items-center gap-1.5 min-w-max text-xs sm:text-sm font-semibold">
                     <li><button onclick="navigateTo('section-home')" data-target="section-home" class="nav-pill active px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-house text-amber-400"></i> الرئيسية</button></li>
@@ -254,7 +252,6 @@
                 <div class="absolute right-10 -bottom-24 w-80 h-80 rounded-full bg-cyan-300/15 blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- الجانب النصي الرئيسي -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-sky-200/30 text-amber-300 text-xs sm:text-sm font-bold backdrop-blur-sm">
                             <i class="fa-solid fa-compass"></i>
@@ -301,11 +298,10 @@
                         </div>
                     </div>
 
-                    <!-- الجانب الأيسر: كرة أرضية وشبكة تدويل وتعاون بحثي متحركة -->
+                    <!-- خريطة التدويل والتعاون البحثي المتحركة -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
                         <div class="relative w-72 h-72 sm:w-80 sm:h-80 globe-float flex items-center justify-center">
                             <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-sky-400/30 via-cyan-300/20 to-amber-300/25 blur-xl"></div>
-                            
                             <svg viewBox="0 0 360 360" class="w-full h-full drop-shadow-2xl" role="img" aria-label="خريطة تدويل وشبكة تعاون بحثي دولي من جامعة بورسعيد">
                                 <defs>
                                     <radialGradient id="globeSphereGrad" cx="35%" cy="30%" r="70%">
@@ -323,7 +319,6 @@
                                         <circle cx="180" cy="180" r="115"/>
                                     </clipPath>
                                 </defs>
-
                                 <g class="globe-spin-slow">
                                     <circle cx="180" cy="180" r="154" fill="none" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="4 8" opacity="0.6"/>
                                     <circle cx="180" cy="26" r="5" fill="#fbbf24"/>
@@ -331,14 +326,11 @@
                                     <circle cx="180" cy="334" r="5" fill="#38bdf8"/>
                                     <circle cx="26" cy="180" r="4.5" fill="#fde047"/>
                                 </g>
-
                                 <g class="globe-spin-reverse">
                                     <ellipse cx="180" cy="180" rx="142" ry="56" transform="rotate(-24 180 180)" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5"/>
                                     <ellipse cx="180" cy="180" rx="142" ry="56" transform="rotate(32 180 180)" fill="none" stroke="#5eead4" stroke-width="1" stroke-dasharray="3 7" opacity="0.45"/>
                                 </g>
-
                                 <circle cx="180" cy="180" r="115" fill="url(#globeSphereGrad)" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.6"/>
-
                                 <g clip-path="url(#globeClip)">
                                     <ellipse cx="180" cy="135" rx="105" ry="20" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <ellipse cx="180" cy="180" rx="115" ry="26" fill="none" stroke="#bae6fd" stroke-width="1.1" opacity="0.45"/>
@@ -346,26 +338,21 @@
                                     <ellipse cx="180" cy="180" rx="45" ry="115" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <ellipse cx="180" cy="180" rx="85" ry="115" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <line x1="180" y1="65" x2="180" y2="295" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
-
                                     <path d="M168,162 Q185,158 198,172 Q208,195 196,225 Q186,248 176,242 Q165,220 162,190 Z" fill="#38bdf8" opacity="0.35"/>
                                     <path d="M155,118 Q182,110 205,122 Q212,138 192,146 Q168,148 156,135 Z" fill="#5eead4" opacity="0.35"/>
                                     <path d="M210,120 Q248,118 268,145 Q265,175 235,178 Q215,165 210,140 Z" fill="#38bdf8" opacity="0.32"/>
                                     <path d="M92,128 Q115,122 125,148 Q118,175 132,205 Q122,232 108,225 Q95,192 88,155 Z" fill="#5eead4" opacity="0.3"/>
-
                                     <path d="M186,162 Q175,125 182,126" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
                                     <path d="M186,162 Q220,128 248,145" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
                                     <path d="M186,162 Q142,118 108,142" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
                                     <path d="M186,162 Q196,192 184,222" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.2" class="route-arc"/>
-
                                     <circle cx="182" cy="126" r="4" fill="#5eead4"/>
                                     <circle cx="248" cy="145" r="4" fill="#5eead4"/>
                                     <circle cx="108" cy="142" r="4" fill="#5eead4"/>
                                     <circle cx="184" cy="222" r="4" fill="#5eead4"/>
-
                                     <circle cx="186" cy="162" r="11" fill="#fbbf24" opacity="0.35" class="live-dot"/>
                                     <circle cx="186" cy="162" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
                                 </g>
-
                                 <g transform="translate(68, 306)">
                                     <rect x="0" y="0" width="224" height="34" rx="17" fill="#0f294a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.2"/>
                                     <circle cx="204" cy="17" r="5" fill="#fbbf24"/>
@@ -390,7 +377,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Card 1 -->
                     <div onclick="navigateTo('section-journey')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-psu-blue flex items-center justify-center text-xl mb-4 group-hover:bg-psu-blue group-hover:text-white transition">
                             <i class="fa-solid fa-route"></i>
@@ -402,7 +388,6 @@
                         <span class="text-xs font-bold text-psu-blue flex items-center gap-1">ابدأ الخطوات الأربع <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <!-- Card 2 -->
                     <div onclick="navigateTo('section-opportunities')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition">
                             <i class="fa-solid fa-hand-holding-dollar"></i>
@@ -414,7 +399,6 @@
                         <span class="text-xs font-bold text-amber-700 flex items-center gap-1">استعراض المنح والهيئات <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <!-- Card 3 -->
                     <div onclick="navigateTo('section-open-resources')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
                             <i class="fa-solid fa-book-open-reader"></i>
@@ -426,19 +410,17 @@
                         <span class="text-xs font-bold text-emerald-700 flex items-center gap-1">تصفح قواعد المعرفة <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <!-- Card 4 -->
                     <div onclick="navigateTo('section-identity')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
                             <i class="fa-solid fa-id-badge"></i>
                         </div>
                         <h4 class="text-lg font-extrabold text-psu-navy mb-1">4. الهوية الأكاديمية والتواصل الدولي</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            إعداد ملفات ORCID وScopus وGoogle Scholar باحترافية، مع 6 نماذج رسائل إنجليزية جاهزة للنسخ الفوري.
+                            إعداد ملفات ORCID وScopus وGoogle Scholar باحترافية، مع 6 نماذج رسائل إنجليزية قابلة للتعديل والنسخ.
                         </p>
                         <span class="text-xs font-bold text-purple-700 flex items-center gap-1">بناء الهوية والرسائل <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <!-- Card 5 -->
                     <div onclick="navigateTo('section-publishing')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4 group-hover:bg-rose-600 group-hover:text-white transition">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -450,7 +432,6 @@
                         <span class="text-xs font-bold text-rose-700 flex items-center gap-1">افحص مجلتك الآن <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <!-- Card 6 -->
                     <div onclick="navigateTo('section-ai')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-4 group-hover:bg-cyan-600 group-hover:text-white transition">
                             <i class="fa-solid fa-microchip"></i>
@@ -622,21 +603,21 @@
                 <!-- Updates Cards Grid -->
                 <div id="liveUpdatesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <!-- ADMIN PANEL -->
+                <!-- ADMIN PANEL (Hardened with Server-Side Token Validation & Rate Limiting) -->
                 <div id="adminPanelContainer" class="hidden mt-8 pt-6 border-t-2 border-dashed border-slate-300">
                     <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl text-center space-y-4">
                         <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mx-auto">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3 class="text-lg font-extrabold">الدخول إلى لوحة إدارة التحديثات</h3>
-                        <p class="text-xs text-slate-300">مخصصة لمسؤولي الإدارة العامة للمكتبات – جامعة بورسعيد</p>
+                        <p class="text-xs text-slate-300">مخصصة لمسؤولي الإدارة العامة للمكتبات – جامعة بورسعيد (التحقق عبر الخادم)</p>
                         <div class="flex gap-2">
-                            <input type="password" id="adminPassInput" onkeyup="if(event.key==='Enter') unlockAdminPanel()" placeholder="أدخل رمز الإدارة..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm text-center focus:outline-none focus:border-amber-400">
-                            <button onclick="unlockAdminPanel()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
-                                دخول اللوحة
+                            <input type="password" id="adminPassInput" autocomplete="off" onkeyup="if(event.key==='Enter') unlockAdminPanel()" placeholder="أدخل رمز الإدارة السري..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm text-center focus:outline-none focus:border-amber-400">
+                            <button onclick="unlockAdminPanel()" id="btnUnlockAdmin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
+                                تحقق ودخول
                             </button>
                         </div>
-                        <p id="adminPassError" class="hidden text-xs text-rose-400 font-bold">رمز الدخول غير صحيح. الرمز الافتراضي: PSU2026</p>
+                        <p id="adminPassError" class="hidden text-xs text-rose-400 font-bold"></p>
                     </div>
 
                     <div id="adminDashboardContent" class="hidden space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-300">
@@ -980,9 +961,14 @@
                         <i class="fa-solid fa-id-card-clip text-purple-700"></i>
                         أولاً: ملفات الباحث الرقمية وتوحيد الانتماء المؤسسي لجامعة بورسعيد
                     </h3>
-                    <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 mb-4">
-                        <strong>الصيغة الموحدة للانتماء المؤسسي باللغة الإنجليزية:</strong>
-                        <span class="en-text font-bold bg-white px-2.5 py-0.5 rounded border border-purple-300 mr-2">Department of [...], Faculty of [...], Port Said University, Port Said, Egypt</span>
+                    <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 mb-4 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <strong>الصيغة الموحدة للانتماء المؤسسي باللغة الإنجليزية:</strong>
+                            <span class="en-text font-bold bg-white px-2.5 py-0.5 rounded border border-purple-300 mr-2">Department of [...], Faculty of [...], Port Said University, Port Said, Egypt</span>
+                        </div>
+                        <button onclick="copyToClipboard('Department of [...], Faculty of [...], Port Said University, Port Said, Egypt', 'تم نسخ صيغة الانتماء المؤسسي الموحدة!')" class="px-3 py-1 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-bold">
+                            <i class="fa-solid fa-copy ml-1"></i> نسخ الصيغة
+                        </button>
                     </div>
                     <div id="academicProfilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
@@ -992,9 +978,9 @@
                         <div>
                             <h3 class="text-lg font-extrabold text-psu-navy flex items-center gap-2">
                                 <i class="fa-solid fa-envelope-open-text text-psu-teal"></i>
-                                ثانيًا: نماذج المراسلة الأكاديمية باللغة الإنجليزية (6 قوالب جاهزة للنسخ)
+                                ثانيًا: نماذج المراسلة الأكاديمية باللغة الإنجليزية (6 قوالب قابلة للتعديل والنسخ)
                             </h3>
-                            <p class="text-xs text-slate-600">اختر الغرض من المراسلة، عدّل البيانات بين الأقواس <span class="en-text">[...]</span>، ثم انسخ الرسالة بنقرة واحدة.</p>
+                            <p class="text-xs text-slate-600">يمكنك تعديل النص مباشرة داخل المربع (استبدال الأقواس <span class="en-text">[...]</span> ببياناتك)، ثم الضغط على زر <strong>«نسخ الرسالة»</strong>.</p>
                         </div>
                     </div>
 
@@ -1178,7 +1164,7 @@
                             </div>
                             <div>
                                 <h3 class="text-lg font-extrabold">المساعد الإرشادي السريع للدليل البحثي</h3>
-                                <p class="text-xs text-blue-200">اختر سؤالك أو اكتب استفسارك للحصول على توجيه فوري مستند إلى قواعد الدليل الرسمية</p>
+                                <p class="text-xs text-blue-200">اختر سؤالك للحصول على توجيه فوري مستند إلى قواعد الدليل الرسمية</p>
                             </div>
                         </div>
 
@@ -1250,8 +1236,28 @@
     <!-- JAVASCRIPT: COMPLETE DATA & INTERACTIVE ENGINE            -->
     <!-- ========================================================= -->
     <script>
-        // 1. CLOUD SYNC CONFIGURATION
+        // 1. CLOUD SYNC & SECURITY CONFIGURATION (Zero hardcoded secrets)
         let cloudApiUrl = localStorage.getItem("psu_guide_cloud_api_url") || "https://script.google.com/macros/s/AKfycbzk31P88B9w9K0N_yP-Z-C-3tD4z0q-vM1B0lF82b4k5C_hY-F_9wR-L8pT7W0-yJ4s/exec";
+        let adminSessionToken = sessionStorage.getItem("psu_admin_session_token") || "";
+        let failedLoginAttempts = 0;
+        let loginLockoutUntil = 0;
+
+        // دالة تعقيم النصوص لمنع ثغرات XSS عند عرض بيانات سحابية خارجية
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function sanitizeUrl(url) {
+            const clean = String(url || "").trim();
+            if (/^https?:\/\//i.test(clean)) return clean;
+            return "#";
+        }
 
         let liveUpdatesStore = [
             {
@@ -1687,13 +1693,11 @@
             const target = document.getElementById(sectionId);
             if (!target) return;
 
-            // 1. إخفاء جميع الأقسام الأخرى وإظهار القسم المختار فقط كصفحة مستقلة
             document.querySelectorAll('.guide-section').forEach(sec => {
                 sec.classList.add('hidden');
             });
             target.classList.remove('hidden');
 
-            // 2. تحديث التبويب النشط في الشريط العلوي
             document.querySelectorAll('.nav-pill').forEach(btn => {
                 btn.classList.remove('active');
                 if (btn.getAttribute('data-target') === sectionId) {
@@ -1701,7 +1705,6 @@
                 }
             });
 
-            // 3. تحديث شريط التنقل (Breadcrumb) وزر الرجوع
             const breadcrumbBar = document.getElementById('breadcrumbBar');
             const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
             const backBtn = document.getElementById('backBtn');
@@ -1730,7 +1733,6 @@
                 backBtn.classList.remove('hidden');
             }
 
-            // 4. الصعود لأعلى الصفحة المستقلة الجديدة
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1836,10 +1838,21 @@
             }
 
             try {
-                const endpoint = forceTrigger ? `${cloudApiUrl}?action=trigger_now` : `${cloudApiUrl}?action=read`;
+                let endpoint = `${cloudApiUrl}?action=read`;
+                if (forceTrigger) {
+                    if (!adminSessionToken) {
+                        throw new Error("غير مصرح بالتشغيل اليدوي دون جلسة إدارية موثقة");
+                    }
+                    endpoint = `${cloudApiUrl}?action=trigger_now&token=${encodeURIComponent(adminSessionToken)}`;
+                }
+
                 const response = await fetch(endpoint);
                 if (!response.ok) throw new Error("Network response was not ok");
                 const data = await response.json();
+
+                if (data && data.error) {
+                    throw new Error(data.error);
+                }
 
                 if (data && data.items && data.items.length > 0) {
                     liveUpdatesStore = data.items;
@@ -1860,6 +1873,7 @@
                 syncLabel.textContent = "2026-11-30 09:00 (توقيت القاهرة)";
                 sourceBadge.textContent = "البيانات الموثقة المدمجة (جاهزة للعمل)";
                 sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-blue-950 text-sky-300 border border-blue-700 font-bold";
+                if (forceTrigger) throw err;
             }
 
             renderLiveUpdates();
@@ -1890,10 +1904,10 @@
             container.innerHTML = urgent.map(u => `
                 <div class="p-3 rounded-xl bg-white border border-rose-200 flex items-center justify-between gap-2">
                     <div>
-                        <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">ينتهي في: ${u.deadline}</span>
-                        <div class="font-extrabold text-psu-navy mt-1">${u.title}</div>
+                        <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">ينتهي في: ${escapeHTML(u.deadline)}</span>
+                        <div class="font-extrabold text-psu-navy mt-1">${escapeHTML(u.title)}</div>
                     </div>
-                    <a href="${u.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold shrink-0">التفاصيل</a>
+                    <a href="${sanitizeUrl(u.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold shrink-0">التفاصيل</a>
                 </div>
             `).join('');
         }
@@ -1934,18 +1948,18 @@
                     <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200 card-hover flex flex-col justify-between space-y-3">
                         <div>
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeColor}">${item.badge || 'مُحدّث'}</span>
-                                <span class="text-[11px] font-bold text-psu-blue bg-white px-2.5 py-0.5 rounded-full border border-slate-200">${item.section}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeColor}">${escapeHTML(item.badge || 'مُحدّث')}</span>
+                                <span class="text-[11px] font-bold text-psu-blue bg-white px-2.5 py-0.5 rounded-full border border-slate-200">${escapeHTML(item.section)}</span>
                             </div>
-                            <h4 class="text-sm sm:text-base font-extrabold text-psu-navy leading-snug">${item.title}</h4>
-                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.summary}</p>
+                            <h4 class="text-sm sm:text-base font-extrabold text-psu-navy leading-snug">${escapeHTML(item.title)}</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHTML(item.summary)}</p>
                         </div>
                         <div class="pt-3 border-t border-slate-200/80 space-y-2 text-[11px]">
                             <div class="flex flex-wrap items-center justify-between text-slate-500">
-                                <span>المصدر: <strong>${item.sourceType}</strong> (${item.trustLevel})</span>
-                                <span>آخر تحقق: <strong class="en-text">${item.updatedAt || item.pubDate}</strong> | الموعد: <strong>${item.deadline}</strong></span>
+                                <span>المصدر: <strong>${escapeHTML(item.sourceType)}</strong> (${escapeHTML(item.trustLevel)})</span>
+                                <span>آخر تحقق: <strong class="en-text">${escapeHTML(item.updatedAt || item.pubDate)}</strong> | الموعد: <strong>${escapeHTML(item.deadline)}</strong></span>
                             </div>
-                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-4 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-bold transition gap-1.5">
+                            <a href="${sanitizeUrl(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-4 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-bold transition gap-1.5">
                                 <span>فتح الرابط الرسمي للمصدر</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
@@ -1960,23 +1974,71 @@
             container.classList.toggle('hidden');
             if (!container.classList.contains('hidden')) {
                 document.getElementById('cloudApiUrlInput').value = cloudApiUrl;
+                if (adminSessionToken) {
+                    document.getElementById('adminLoginBox').classList.add('hidden');
+                    document.getElementById('adminDashboardContent').classList.remove('hidden');
+                    renderAdminLogs();
+                }
                 container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
 
-        function unlockAdminPanel() {
+        // التحقق الأمني من رمز الإدارة عبر الخادم (Server-Side Verification) مع حماية ضد التخمين
+        async function unlockAdminPanel() {
+            const errEl = document.getElementById('adminPassError');
+            const btn = document.getElementById('btnUnlockAdmin');
+            const now = Date.now();
+
+            if (now < loginLockoutUntil) {
+                const secs = Math.ceil((loginLockoutUntil - now) / 1000);
+                errEl.textContent = `تم إيقاف المحاولات مؤقتًا للحماية. يرجى الانتظار ${secs} ثانية.`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
             const pass = document.getElementById('adminPassInput').value.trim();
-            if (pass === "PSU2026") {
-                document.getElementById('adminPassError').classList.add('hidden');
-                document.getElementById('adminLoginBox').classList.add('hidden');
-                document.getElementById('adminDashboardContent').classList.remove('hidden');
-                renderAdminLogs();
-            } else {
-                document.getElementById('adminPassError').classList.remove('hidden');
+            if (!pass) {
+                errEl.textContent = "يرجى إدخال رمز الإدارة السري.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "جاري التحقق...";
+
+            try {
+                const res = await fetch(`${cloudApiUrl}?action=verify_admin&token=${encodeURIComponent(pass)}`);
+                const data = await res.json();
+
+                if (data && data.authorized === true) {
+                    failedLoginAttempts = 0;
+                    adminSessionToken = pass;
+                    sessionStorage.setItem("psu_admin_session_token", pass);
+                    errEl.classList.add('hidden');
+                    document.getElementById('adminLoginBox').classList.add('hidden');
+                    document.getElementById('adminDashboardContent').classList.remove('hidden');
+                    renderAdminLogs();
+                } else {
+                    throw new Error("غير مصرح");
+                }
+            } catch (e) {
+                failedLoginAttempts++;
+                if (failedLoginAttempts >= 3) {
+                    loginLockoutUntil = Date.now() + 60000;
+                    errEl.textContent = "تجاوزت الحد المسموح للمحاولات. تم قفل الدخول لمدة دقيقة واحدة.";
+                } else {
+                    errEl.textContent = "تعذر التحقق من الرمز عبر الخادم أو الرمز غير صحيح.";
+                }
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "تحقق ودخول";
             }
         }
 
         function lockAdminPanel() {
+            adminSessionToken = "";
+            sessionStorage.removeItem("psu_admin_session_token");
             document.getElementById('adminPassInput').value = "";
             document.getElementById('adminDashboardContent').classList.add('hidden');
             document.getElementById('adminLoginBox').classList.remove('hidden');
@@ -1985,11 +2047,13 @@
 
         function saveCloudApiUrl() {
             const newUrl = document.getElementById('cloudApiUrlInput').value.trim();
-            if (newUrl) {
+            if (newUrl && /^https:\/\/script\.google\.com\//i.test(newUrl)) {
                 cloudApiUrl = newUrl;
                 localStorage.setItem("psu_guide_cloud_api_url", newUrl);
                 showAdminToast("تم حفظ رابط قاعدة البيانات السحابية وجاري المزامنة...", "bg-blue-100 text-blue-900");
                 fetchCloudUpdates(false);
+            } else {
+                showAdminToast("يرجى إدخال رابط Google Apps Script رسمي يبدأ بـ https://script.google.com/", "bg-rose-100 text-rose-900");
             }
         }
 
@@ -1998,15 +2062,18 @@
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الفحص والتحديث الآن...</span>`;
 
-            await fetchCloudUpdates(true);
-
-            const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
-            document.getElementById('lastGlobalSyncLabel').textContent = nowStr + " (توقيت شرق أوروبا الرسمي)";
-            document.getElementById('adminLastSyncStat').textContent = nowStr;
-
-            btn.disabled = false;
-            btn.innerHTML = `<i class="fa-solid fa-rotate"></i> <span>تحديث المحتوى الآن</span>`;
-            showAdminToast("تم تنفيذ دورة الفحص والتحديث الفوري بنجاح وتحديث السجل!", "bg-emerald-100 text-emerald-900 border border-emerald-300");
+            try {
+                await fetchCloudUpdates(true);
+                const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
+                document.getElementById('lastGlobalSyncLabel').textContent = nowStr + " (توقيت شرق أوروبا الرسمي)";
+                document.getElementById('adminLastSyncStat').textContent = nowStr;
+                showAdminToast("تم تنفيذ دورة الفحص والتحديث الفوري بنجاح وتحديث السجل!", "bg-emerald-100 text-emerald-900 border border-emerald-300");
+            } catch (e) {
+                showAdminToast("تعذر تنفيذ التحديث اليدوي: يرجى التأكد من صلاحية الجلسة واتصال الخادم.", "bg-rose-100 text-rose-900 border border-rose-300");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-rotate"></i> <span>تحديث المحتوى الآن</span>`;
+            }
         }
 
         function showAdminToast(msg, classes) {
@@ -2022,14 +2089,14 @@
             if (!tbody) return;
             tbody.innerHTML = updateLogsStore.map(log => `
                 <tr class="hover:bg-slate-50">
-                    <td class="p-2.5 font-bold en-text">${log.time}</td>
-                    <td class="p-2.5">${log.type}</td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${log.status}</span></td>
-                    <td class="p-2.5 font-bold text-emerald-700">${log.added}</td>
-                    <td class="p-2.5 font-bold text-blue-700">${log.updated}</td>
-                    <td class="p-2.5">${log.checked}</td>
-                    <td class="p-2.5">${log.archived}</td>
-                    <td class="p-2.5 text-slate-500">${log.errors}</td>
+                    <td class="p-2.5 font-bold en-text">${escapeHTML(log.time)}</td>
+                    <td class="p-2.5">${escapeHTML(log.type)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHTML(log.status)}</span></td>
+                    <td class="p-2.5 font-bold text-emerald-700">${escapeHTML(log.added)}</td>
+                    <td class="p-2.5 font-bold text-blue-700">${escapeHTML(log.updated)}</td>
+                    <td class="p-2.5">${escapeHTML(log.checked)}</td>
+                    <td class="p-2.5">${escapeHTML(log.archived)}</td>
+                    <td class="p-2.5 text-slate-500">${escapeHTML(log.errors)}</td>
                 </tr>
             `).join('');
         }
@@ -2057,8 +2124,8 @@
             const pitchText = `باحث من جامعة بورسعيد (مصر) متخصص في مجال (${field})، أعمل حاليًا على (${problem})، وأبحث عن شريك دولي ذي خبرة متكاملة بهدف (${goal}).`;
             out.innerHTML = `
                 <div class="font-extrabold text-psu-navy mb-1">بطاقة التعريف البحثي المقترحة:</div>
-                <p class="mb-2">${pitchText}</p>
-                <button onclick="copyToClipboard('${pitchText.replace(/'/g, "\\'")}', 'تم نسخ ملخص الفكرة البحثية!')" class="px-3 py-1 rounded-lg bg-psu-teal text-white font-bold text-[11px]">
+                <p id="generatedPitchBody" class="mb-2">${escapeHTML(pitchText)}</p>
+                <button onclick="copyToClipboard(document.getElementById('generatedPitchBody').textContent, 'تم نسخ ملخص الفكرة البحثية!')" class="px-3 py-1 rounded-lg bg-psu-teal text-white font-bold text-[11px]">
                     <i class="fa-solid fa-copy ml-1"></i> نسخ البطاقة
                 </button>
             `;
@@ -2197,6 +2264,11 @@
                 return matchQ && matchT && matchD;
             });
 
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-8 text-xs font-bold text-slate-500">لا توجد قواعد بيانات مفتوحة مطابقة لمعايير التصفية.</div>`;
+                return;
+            }
+
             grid.innerHTML = filtered.map(r => `
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col justify-between space-y-3">
                     <div>
@@ -2242,9 +2314,9 @@
                             </button>
                         </div>
                         <div class="text-[11px] font-bold text-slate-700 bg-white p-2 rounded-lg border border-slate-200 mb-2 en-block">
-                            Subject: ${tpl.subject}
+                            Subject: <span contenteditable="true" class="outline-none focus:bg-amber-50 px-1 rounded">${tpl.subject}</span>
                         </div>
-                        <pre id="${tpl.id}" class="en-block whitespace-pre-wrap text-[11px] text-slate-700 bg-white p-3 rounded-xl border border-slate-200 leading-relaxed max-h-48 overflow-y-auto">${tpl.body}</pre>
+                        <textarea id="${tpl.id}" rows="7" class="en-block w-full text-[11px] text-slate-700 bg-white p-3 rounded-xl border border-slate-200 leading-relaxed focus:outline-none focus:border-psu-teal">${tpl.body}</textarea>
                     </div>
                 </div>
             `).join('');
@@ -2253,7 +2325,7 @@
         function copyTemplateById(id) {
             const el = document.getElementById(id);
             if (el) {
-                copyToClipboard(el.textContent, "تم نسخ نموذج الرسالة الإنجليزية بنجاح!");
+                copyToClipboard(el.value || el.textContent, "تم نسخ نص الرسالة بعد التعديل بنجاح!");
             }
         }
 
@@ -2322,6 +2394,11 @@
             const q = (document.getElementById('disciplineSearchInput').value || "").trim().toLowerCase();
             const filtered = disciplinesData.filter(d => !q || (d.name + " " + d.keywords + " " + d.areas).toLowerCase().includes(q));
 
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-8 text-xs font-bold text-slate-500">لا توجد تخصصات مطابقة لعبارة البحث.</div>`;
+                return;
+            }
+
             grid.innerHTML = filtered.map(d => `
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover space-y-2.5">
                     <h4 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
@@ -2372,15 +2449,26 @@
             });
 
             statsBox.textContent = `عدد النتائج المطابقة: ${matches.length}`;
+
+            if (matches.length === 0) {
+                resultsBox.innerHTML = `
+                    <div class="col-span-2 p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-1">
+                        <div class="text-sm font-extrabold text-amber-900">لم يتم العثور على نتائج مطابقة لعبارة البحث</div>
+                        <p class="text-xs text-slate-600">جرّب استخدام كلمات مفتاحية أكثر عمومية (مثل: منح، ORCID، Scopus، مجلة، بحار) أو اختر «جميع أقسام الدليل».</p>
+                    </div>
+                `;
+                return;
+            }
+
             resultsBox.innerHTML = matches.slice(0, 20).map(m => `
                 <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
                     <div>
-                        <span class="px-2 py-0.5 rounded bg-blue-100 text-psu-blue text-[10px] font-bold">${m.cat}</span>
-                        <h4 class="text-sm font-extrabold text-psu-navy mt-1">${m.title}</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">${m.desc}</p>
+                        <span class="px-2 py-0.5 rounded bg-blue-100 text-psu-blue text-[10px] font-bold">${escapeHTML(m.cat)}</span>
+                        <h4 class="text-sm font-extrabold text-psu-navy mt-1">${escapeHTML(m.title)}</h4>
+                        <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(m.desc)}</p>
                     </div>
                     ${m.url
-                        ? `<a href="${m.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-psu-teal text-white text-xs font-bold shrink-0">فتح الرابط</a>`
+                        ? `<a href="${sanitizeUrl(m.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-psu-teal text-white text-xs font-bold shrink-0">فتح الرابط</a>`
                         : `<button onclick="navigateTo('${m.sectionTarget}')" class="px-3 py-1.5 rounded-lg bg-psu-navy text-white text-xs font-bold shrink-0">انتقال</button>`
                     }
                 </div>

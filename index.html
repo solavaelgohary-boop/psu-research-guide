@@ -122,7 +122,7 @@
                 <div class="flex items-center gap-2 sm:gap-3">
                     <button id="toggleEnBtn" onclick="toggleSiteLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition border border-white/15" title="تبديل لغة المنصة بالكامل بين العربية والإنجليزية">
                         <i class="fa-solid fa-globe text-psu-cyan"></i>
-                        <span id="toggleEnLabel">English</span>
+                        <span id="toggleEnLabel" class="notranslate">English</span>
                     </button>
                     <div id="google_translate_element" class="hidden"></div>
                     <button onclick="navigateTo('search')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-psu-teal hover:bg-teal-600 text-xs sm:text-sm font-bold transition shadow">
@@ -2231,6 +2231,13 @@ Port Said University, Egypt`
             }
         }
 
+        function clearGoogleTranslateCookies() {
+            const domain = window.location.hostname;
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + domain + ";";
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + domain + ";";
+        }
+
         function applyLanguageDOM(lang) {
             const htmlEl = document.documentElement;
             const btnLabel = document.getElementById('toggleEnLabel');
@@ -2279,20 +2286,25 @@ Port Said University, Egypt`
                 }
             }
 
-            // تفعيل الترجمة الفورية الشاملة لكافة النصوص والبطاقات الداخلية في الصفحة
             if (lang === 'en') {
                 document.cookie = "googtrans=/ar/en; path=/";
                 triggerFullPageGoogleTranslate('en');
             } else {
-                document.cookie = "googtrans=/ar/ar; path=/";
-                triggerFullPageGoogleTranslate('ar');
+                clearGoogleTranslateCookies();
             }
         }
 
         function toggleSiteLanguage() {
-            currentSiteLang = (currentSiteLang === 'ar') ? 'en' : 'ar';
-            localStorage.setItem('psu_site_lang', currentSiteLang);
-            applyLanguageDOM(currentSiteLang);
+            if (currentSiteLang === 'ar') {
+                currentSiteLang = 'en';
+                localStorage.setItem('psu_site_lang', 'en');
+                applyLanguageDOM('en');
+            } else {
+                // عند العودة للعربية، نمسح الكوكيز الخاصة بترجمة جوجل ونعيد تحميل الصفحة بالعربية الأصيلة فورًا (بدون ترجمة عكسية مثل "بيت")
+                localStorage.setItem('psu_site_lang', 'ar');
+                clearGoogleTranslateCookies();
+                window.location.reload();
+            }
         }
 
         function toggleEnglishTerms() {
@@ -3207,6 +3219,8 @@ Port Said University, Egypt`
             if (savedLang === 'en') {
                 currentSiteLang = 'en';
                 applyLanguageDOM('en');
+            } else {
+                clearGoogleTranslateCookies();
             }
         });
     </script>

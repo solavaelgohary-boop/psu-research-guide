@@ -157,7 +157,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-teal-600 selection:text-white">
+<body class="antialiased selection:bg-teal-600 selection:text-white flex flex-col min-h-screen">
 
     <!-- عنصر مخفي لمحرك الترجمة الفوري الشامل -->
     <div id="google_translate_element" style="display:none;"></div>
@@ -167,7 +167,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Top Identity Bar -->
             <div class="flex flex-wrap items-center justify-between py-3 gap-3 border-b border-blue-900/80">
-                <div class="flex items-center gap-3">
+                <div onclick="navigateTo('section-home')" class="cursor-pointer flex items-center gap-3">
                     <!-- شعار جامعة بورسعيد الرسمي -->
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md border-2 border-amber-400 shrink-0 overflow-hidden">
                         <img src="6A98B44A-05F1-4D0A-BF46-9F52479710DE.png" 
@@ -208,7 +208,7 @@
                 </div>
             </div>
 
-            <!-- Horizontal Scrollable Section Navigation -->
+            <!-- Horizontal Scrollable Section Navigation (Each tab opens its independent page) -->
             <nav aria-label="أقسام الدليل" class="py-2 overflow-x-auto no-scrollbar">
                 <ul class="flex items-center gap-1.5 min-w-max text-xs sm:text-sm font-semibold">
                     <li><button onclick="navigateTo('section-home')" data-target="section-home" class="nav-pill active px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-house text-amber-400"></i> الرئيسية</button></li>
@@ -226,7 +226,7 @@
     </header>
 
     <!-- Breadcrumb Bar -->
-    <div id="breadcrumbBar" class="hidden bg-white border-b border-slate-200 py-2 px-4 shadow-sm">
+    <div id="breadcrumbBar" class="hidden bg-white border-b border-slate-200 py-2.5 px-4 shadow-sm">
         <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-slate-600">
             <div class="flex items-center gap-2">
                 <button onclick="navigateTo('section-home')" class="text-psu-blue hover:underline font-bold flex items-center gap-1">
@@ -235,17 +235,17 @@
                 <span>/</span>
                 <span id="breadcrumbCurrent" class="font-bold text-slate-800">الصفحة الرئيسية</span>
             </div>
-            <button onclick="goBack()" id="backBtn" class="hidden px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
-                <i class="fa-solid fa-arrow-right ml-1"></i> رجوع للخطوة السابقة
+            <button onclick="goBack()" id="backBtn" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition flex items-center gap-1">
+                <i class="fa-solid fa-arrow-right"></i> رجوع للخطوة السابقة
             </button>
         </div>
     </div>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12">
+    <!-- Main Container (Shows ONE active independent view at a time) -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
 
         <!-- ========================================================= -->
-        <!-- SECTION 1: HOME & HERO & OVERVIEW                         -->
+        <!-- VIEW 1: HOME & HERO & OVERVIEW                            -->
         <!-- ========================================================= -->
         <section id="section-home" class="guide-section space-y-8 animate-fadeIn">
             <!-- Hero Banner -->
@@ -264,7 +264,7 @@
                         <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
                             دليل التعاون البحثي الدولي
                             <span class="block text-lg sm:text-2xl font-bold text-sky-200 mt-2">
-                                «من البحث عن المعرفة إلى بناء شراكات علمية دولية»
+                                «للبحث عن المعرفة إلى بناء شراكات علمية دولية»
                             </span>
                         </h2>
 
@@ -304,7 +304,6 @@
                     <!-- الجانب الأيسر: كرة أرضية وشبكة تدويل وتعاون بحثي متحركة -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
                         <div class="relative w-72 h-72 sm:w-80 sm:h-80 globe-float flex items-center justify-center">
-                            <!-- هالة ضوئية خلف الكرة الأرضية -->
                             <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-sky-400/30 via-cyan-300/20 to-amber-300/25 blur-xl"></div>
                             
                             <svg viewBox="0 0 360 360" class="w-full h-full drop-shadow-2xl" role="img" aria-label="خريطة تدويل وشبكة تعاون بحثي دولي من جامعة بورسعيد">
@@ -325,7 +324,6 @@
                                     </clipPath>
                                 </defs>
 
-                                <!-- مدار خارجي دوار يرمز للتدويل -->
                                 <g class="globe-spin-slow">
                                     <circle cx="180" cy="180" r="154" fill="none" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="4 8" opacity="0.6"/>
                                     <circle cx="180" cy="26" r="5" fill="#fbbf24"/>
@@ -334,54 +332,40 @@
                                     <circle cx="26" cy="180" r="4.5" fill="#fde047"/>
                                 </g>
 
-                                <!-- مدار داخلي مائل -->
                                 <g class="globe-spin-reverse">
                                     <ellipse cx="180" cy="180" rx="142" ry="56" transform="rotate(-24 180 180)" fill="none" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5"/>
                                     <ellipse cx="180" cy="180" rx="142" ry="56" transform="rotate(32 180 180)" fill="none" stroke="#5eead4" stroke-width="1" stroke-dasharray="3 7" opacity="0.45"/>
                                 </g>
 
-                                <!-- جسم الكرة الأرضية -->
                                 <circle cx="180" cy="180" r="115" fill="url(#globeSphereGrad)" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.6"/>
 
-                                <!-- خطوط الطول والعرض والقارات المبسطة داخل الكرة -->
                                 <g clip-path="url(#globeClip)">
-                                    <!-- خطوط العرض -->
                                     <ellipse cx="180" cy="135" rx="105" ry="20" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <ellipse cx="180" cy="180" rx="115" ry="26" fill="none" stroke="#bae6fd" stroke-width="1.1" opacity="0.45"/>
                                     <ellipse cx="180" cy="225" rx="105" ry="20" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
-                                    <!-- خطوط الطول -->
                                     <ellipse cx="180" cy="180" rx="45" ry="115" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <ellipse cx="180" cy="180" rx="85" ry="115" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
                                     <line x1="180" y1="65" x2="180" y2="295" stroke="#bae6fd" stroke-width="0.9" opacity="0.35"/>
 
-                                    <!-- كتل القارات المضيئة (أفريقيا، أوروبا، آسيا، الأمريكتين) -->
                                     <path d="M168,162 Q185,158 198,172 Q208,195 196,225 Q186,248 176,242 Q165,220 162,190 Z" fill="#38bdf8" opacity="0.35"/>
                                     <path d="M155,118 Q182,110 205,122 Q212,138 192,146 Q168,148 156,135 Z" fill="#5eead4" opacity="0.35"/>
                                     <path d="M210,120 Q248,118 268,145 Q265,175 235,178 Q215,165 210,140 Z" fill="#38bdf8" opacity="0.32"/>
                                     <path d="M92,128 Q115,122 125,148 Q118,175 132,205 Q122,232 108,225 Q95,192 88,155 Z" fill="#5eead4" opacity="0.3"/>
 
-                                    <!-- أقواس التعاون الدولي المتحركة المنطلقة من بورسعيد / مصر (186, 162) -->
-                                    <!-- قوس إلى أوروبا -->
                                     <path d="M186,162 Q175,125 182,126" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
-                                    <!-- قوس إلى شرق آسيا -->
                                     <path d="M186,162 Q220,128 248,145" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
-                                    <!-- قوس إلى أمريكا الشمالية -->
                                     <path d="M186,162 Q142,118 108,142" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.4" class="route-arc"/>
-                                    <!-- قوس إلى عمق أفريقيا -->
                                     <path d="M186,162 Q196,192 184,222" fill="none" stroke="url(#arcGoldGrad)" stroke-width="2.2" class="route-arc"/>
 
-                                    <!-- نقاط الجامعات والمراكز الدولية الشريكة -->
                                     <circle cx="182" cy="126" r="4" fill="#5eead4"/>
                                     <circle cx="248" cy="145" r="4" fill="#5eead4"/>
                                     <circle cx="108" cy="142" r="4" fill="#5eead4"/>
                                     <circle cx="184" cy="222" r="4" fill="#5eead4"/>
 
-                                    <!-- نقطة الانطلاق المضيئة: جامعة بورسعيد - مصر -->
                                     <circle cx="186" cy="162" r="11" fill="#fbbf24" opacity="0.35" class="live-dot"/>
                                     <circle cx="186" cy="162" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
                                 </g>
 
-                                <!-- بطاقة تعريفية عائمة أسفل الكرة -->
                                 <g transform="translate(68, 306)">
                                     <rect x="0" y="0" width="224" height="34" rx="17" fill="#0f294a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.2"/>
                                     <circle cx="204" cy="17" r="5" fill="#fbbf24"/>
@@ -482,7 +466,6 @@
 
             <!-- Interactive Monitoring Dashboard & Editorial Note -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Monitoring Stats -->
                 <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                         <div>
@@ -527,7 +510,6 @@
                     </div>
                 </div>
 
-                <!-- Editorial Disclaimer Box -->
                 <div class="lg:col-span-4 bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-2xl p-6 border border-amber-200/90 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-amber-800 font-extrabold text-sm mb-2">
@@ -547,9 +529,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 2: WEEKLY LIVE UPDATES & CLOUD SYNC               -->
+        <!-- VIEW 2: WEEKLY LIVE UPDATES & CLOUD SYNC                  -->
         <!-- ========================================================= -->
-        <section id="section-updates" class="guide-section space-y-6">
+        <section id="section-updates" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
                     <div>
@@ -562,7 +544,6 @@
                         </h2>
                     </div>
 
-                    <!-- Admin Panel Trigger -->
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="toggleAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow transition flex items-center gap-2">
                             <i class="fa-solid fa-lock text-amber-400"></i>
@@ -586,7 +567,7 @@
                     </div>
                 </div>
 
-                <!-- Urgent Deadlines Radar (Only Verified Dates) -->
+                <!-- Urgent Deadlines Radar -->
                 <div id="urgentDeadlinesBox" class="mt-5 p-4 rounded-2xl bg-gradient-to-l from-amber-50 to-rose-50/60 border border-amber-200">
                     <div class="flex items-center justify-between mb-2">
                         <h3 class="text-sm font-extrabold text-amber-900 flex items-center gap-2">
@@ -641,11 +622,8 @@
                 <!-- Updates Cards Grid -->
                 <div id="liveUpdatesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <!-- ================================================= -->
-                <!-- ADMIN PANEL (PASSWORD PROTECTED: PSU2026)          -->
-                <!-- ================================================= -->
+                <!-- ADMIN PANEL -->
                 <div id="adminPanelContainer" class="hidden mt-8 pt-6 border-t-2 border-dashed border-slate-300">
-                    <!-- Login Prompt -->
                     <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl text-center space-y-4">
                         <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mx-auto">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -661,7 +639,6 @@
                         <p id="adminPassError" class="hidden text-xs text-rose-400 font-bold">رمز الدخول غير صحيح. الرمز الافتراضي: PSU2026</p>
                     </div>
 
-                    <!-- Unlocked Admin Dashboard -->
                     <div id="adminDashboardContent" class="hidden space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-300">
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
                             <div>
@@ -682,10 +659,8 @@
                             </div>
                         </div>
 
-                        <!-- Admin Feedback Toast -->
                         <div id="adminSyncMessage" class="hidden p-3 rounded-xl text-xs font-bold"></div>
 
-                        <!-- Summary Cards -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                             <div class="bg-white p-3 rounded-xl border border-slate-200">
                                 <div class="text-xs text-slate-500">آخر تحديث ناجح</div>
@@ -705,7 +680,6 @@
                             </div>
                         </div>
 
-                        <!-- Update Logs Table -->
                         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
                             <div class="px-4 py-3 bg-psu-navy text-white text-xs font-bold flex items-center justify-between">
                                 <span>سجل التحديثات السابقة (Update Logs)</span>
@@ -730,7 +704,6 @@
                             </div>
                         </div>
 
-                        <!-- Cloud API Endpoint Configuration -->
                         <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                             <label class="block text-xs font-extrabold text-psu-navy">رابط واجهة Google Apps Script Web App المتصل بقاعدة البيانات:</label>
                             <div class="flex flex-col sm:flex-row gap-2">
@@ -746,9 +719,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 3: RESEARCHER JOURNEY (4 INTERACTIVE STEPS)       -->
+        <!-- VIEW 3: RESEARCHER JOURNEY (4 INTERACTIVE STEPS)          -->
         <!-- ========================================================= -->
-        <section id="section-journey" class="guide-section space-y-6">
+        <section id="section-journey" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div class="mb-6">
                     <span class="px-3 py-1 rounded-full bg-blue-50 text-psu-blue text-xs font-extrabold border border-blue-200">القسم الثاني • منهجية العمل</span>
@@ -791,7 +764,6 @@
                             </ul>
                         </div>
 
-                        <!-- Interactive Topic Builder -->
                         <div class="lg:col-span-6 bg-blue-50/70 p-5 rounded-2xl border border-blue-200 space-y-3">
                             <h4 class="text-sm font-extrabold text-psu-navy flex items-center gap-2">
                                 <i class="fa-solid fa-wand-magic-sparkles text-psu-blue"></i>
@@ -823,7 +795,7 @@
                     </div>
                 </div>
 
-                <!-- Step 2 Content: Researcher Discovery Tools -->
+                <!-- Step 2 Content -->
                 <div id="journey-panel-2" class="journey-panel hidden space-y-5 animate-fadeIn">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -838,7 +810,7 @@
                     <div id="researcherDiscoveryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Step 3 Content: Interactive Partner Evaluation Matrix -->
+                <!-- Step 3 Content -->
                 <div id="journey-panel-3" class="journey-panel hidden space-y-5 animate-fadeIn">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-7 space-y-3">
@@ -865,7 +837,7 @@
                     </div>
                 </div>
 
-                <!-- Step 4 Content: Communication Roadmap -->
+                <!-- Step 4 Content -->
                 <div id="journey-panel-4" class="journey-panel hidden space-y-5 animate-fadeIn">
                     <h3 class="text-lg font-extrabold text-psu-navy">رابعًا: خارطة الطريق لبناء خطة التواصل الأكاديمي الاحترافي</h3>
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
@@ -895,9 +867,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 4: COLLABORATION & FUNDING OPPORTUNITIES          -->
+        <!-- VIEW 4: COLLABORATION & FUNDING OPPORTUNITIES             -->
         <!-- ========================================================= -->
-        <section id="section-opportunities" class="guide-section space-y-6">
+        <section id="section-opportunities" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
@@ -907,7 +879,6 @@
                     </div>
                 </div>
 
-                <!-- Sub-tabs -->
                 <div class="flex flex-wrap gap-2 mt-5">
                     <button onclick="switchOppTab('funding')" id="opp-tab-funding" class="opp-tab tab-active px-4 py-2.5 rounded-xl border text-sm font-bold transition">
                         <i class="fa-solid fa-coins ml-1"></i> هيئات المنح والتمويل الدولية (10 جهات)
@@ -920,7 +891,6 @@
                     </button>
                 </div>
 
-                <!-- Tab 1: Funding Agencies -->
                 <div id="opp-panel-funding" class="opp-panel mt-6 space-y-4">
                     <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950 flex items-center gap-2">
                         <i class="fa-solid fa-circle-info text-psu-blue text-base"></i>
@@ -929,12 +899,10 @@
                     <div id="fundingAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- Tab 2: 12 Collaboration Types -->
                 <div id="opp-panel-types" class="opp-panel hidden mt-6">
                     <div id="collabTypesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Tab 3: Structured Updatable Database Table -->
                 <div id="opp-panel-matrix" class="opp-panel hidden mt-6 overflow-x-auto">
                     <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
                         <thead class="bg-psu-navy text-white">
@@ -955,9 +923,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 5: OPEN SCIENTIFIC RESOURCES (11 DATABASES)       -->
+        <!-- VIEW 5: OPEN SCIENTIFIC RESOURCES (11 DATABASES)          -->
         <!-- ========================================================= -->
-        <section id="section-open-resources" class="guide-section space-y-6">
+        <section id="section-open-resources" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div class="mb-5">
                     <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-extrabold border border-emerald-200">القسم الرابع • الوصول الحر للمعرفة</span>
@@ -965,7 +933,6 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">قواعد بيانات ومستودعات رقمية موثوقة توفر ملايين الأبحاث والكتب والبيانات العلمية مجانًا دون اشتراك.</p>
                 </div>
 
-                <!-- Filters -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث باسم المنصة أو المحتوى:</label>
@@ -998,9 +965,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 6: ACADEMIC IDENTITY & OUTREACH TEMPLATES         -->
+        <!-- VIEW 6: ACADEMIC IDENTITY & OUTREACH TEMPLATES            -->
         <!-- ========================================================= -->
-        <section id="section-identity" class="guide-section space-y-6">
+        <section id="section-identity" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-extrabold border border-purple-200">القسم الخامس • الظهور الدولي والمراسلات</span>
@@ -1008,7 +975,6 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">توحيد ملفاتك البحثية الرقمية واستخدام نماذج المراسلة الأكاديمية المعتمدة لبدء شراكات دولية ناجحة.</p>
                 </div>
 
-                <!-- Part A: Researcher Profiles -->
                 <div>
                     <h3 class="text-lg font-extrabold text-psu-navy mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-id-card-clip text-purple-700"></i>
@@ -1021,7 +987,6 @@
                     <div id="academicProfilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Part B: 6 Copyable Email Templates -->
                 <div class="pt-6 border-t border-slate-200">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
@@ -1039,9 +1004,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 7: SAFE PUBLISHING & JOURNAL VERIFICATION         -->
+        <!-- VIEW 7: SAFE PUBLISHING & JOURNAL VERIFICATION            -->
         <!-- ========================================================= -->
-        <section id="section-publishing" class="guide-section space-y-6">
+        <section id="section-publishing" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-extrabold border border-rose-200">القسم السادس • النزاهة وجودة النشر</span>
@@ -1049,9 +1014,7 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">«قبل إرسال بحثك إلى مجلة، تحقق من بياناتها بنفسك عبر القواعد الرسمية ولا تعتمد على الروابط المرسلة عبر البريد الإلكتروني.»</p>
                 </div>
 
-                <!-- Quartiles Q1-Q4 & Official Verification Sources -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Quartiles Explanation -->
                     <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
                         <h3 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
                             <i class="fa-solid fa-ranking-star text-amber-600"></i>
@@ -1083,7 +1046,6 @@
                         </ul>
                     </div>
 
-                    <!-- 7 Official Verification Links -->
                     <div class="lg:col-span-7 space-y-3">
                         <h3 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass-chart text-psu-blue"></i>
@@ -1093,7 +1055,6 @@
                     </div>
                 </div>
 
-                <!-- Interactive 15-Point Predatory Journal Checklist -->
                 <div class="bg-gradient-to-br from-rose-50/80 to-slate-50 p-6 rounded-2xl border border-rose-200">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
@@ -1114,9 +1075,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 8: AI TOOLS & RESEARCH ETHICS                     -->
+        <!-- VIEW 8: AI TOOLS & RESEARCH ETHICS                        -->
         <!-- ========================================================= -->
-        <section id="section-ai" class="guide-section space-y-6">
+        <section id="section-ai" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-extrabold border border-cyan-200">القسم السابع • التقنيات الحديثة والنزاهة</span>
@@ -1124,7 +1085,6 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">دليل 13 أداة بحثية ذكية مرتبة حسب المرحلة البحثية، مع بيان حدود الخصوصية والحسابات المطلوبة.</p>
                 </div>
 
-                <!-- Ethical Charter Banner -->
                 <div class="p-4 rounded-2xl bg-slate-900 text-white grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                     <div class="flex items-start gap-2.5">
                         <i class="fa-solid fa-user-shield text-amber-400 text-lg mt-0.5"></i>
@@ -1149,14 +1109,13 @@
                     </div>
                 </div>
 
-                <!-- Stage Filter -->
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-bold text-slate-700 ml-1">تصفية حسب المرحلة البحثية:</span>
-                    <button onclick="filterAiTools('ALL')" class="ai-filter-btn tab-active px-3 py-1.5 rounded-xl border text-xs font-bold">الكل (13 أداة)</button>
-                    <button onclick="filterAiTools('اكتشاف الأدبيات')" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">اكتشاف الأدبيات</button>
-                    <button onclick="filterAiTools('قراءة وتحليل المصادر')" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">قراءة وتحليل المصادر</button>
-                    <button onclick="filterAiTools('إدارة المراجع')" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">إدارة المراجع</button>
-                    <button onclick="filterAiTools('التحرير والكتابة')" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">التحرير والكتابة</button>
+                    <button onclick="filterAiTools('ALL', this)" class="ai-filter-btn tab-active px-3 py-1.5 rounded-xl border text-xs font-bold">الكل (13 أداة)</button>
+                    <button onclick="filterAiTools('اكتشاف الأدبيات', this)" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">اكتشاف الأدبيات</button>
+                    <button onclick="filterAiTools('قراءة وتحليل المصادر', this)" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">قراءة وتحليل المصادر</button>
+                    <button onclick="filterAiTools('إدارة المراجع', this)" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">إدارة المراجع</button>
+                    <button onclick="filterAiTools('التحرير والكتابة', this)" class="ai-filter-btn bg-slate-50 text-slate-700 border-slate-200 px-3 py-1.5 rounded-xl border text-xs font-bold">التحرير والكتابة</button>
                 </div>
 
                 <div id="aiToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -1164,9 +1123,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 9: ACADEMIC DISCIPLINES GUIDE (19 SECTORS)        -->
+        <!-- VIEW 9: ACADEMIC DISCIPLINES GUIDE (19 SECTORS)           -->
         <!-- ========================================================= -->
-        <section id="section-disciplines" class="guide-section space-y-6">
+        <section id="section-disciplines" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
@@ -1184,11 +1143,10 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- SECTION 10: COMPREHENSIVE SEARCH & RESEARCH ASSISTANT     -->
+        <!-- VIEW 10: COMPREHENSIVE SEARCH & RESEARCH ASSISTANT        -->
         <!-- ========================================================= -->
-        <section id="section-search" class="guide-section space-y-6">
+        <section id="section-search" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
-                <!-- Part 1: Global Internal Search -->
                 <div>
                     <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-extrabold border border-teal-200">القسم التاسع • البحث الذكي والمساعد الإرشادي</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">محرك البحث الداخلي الشامل في محتويات الدليل</h2>
@@ -1212,7 +1170,6 @@
                     <div id="globalSearchResults" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- Part 2: Rule-Based Interactive Research Guide Assistant -->
                 <div class="pt-6 border-t border-slate-200">
                     <div class="bg-gradient-to-br from-[#0f294a] to-[#1e3a8a] text-white rounded-2xl p-6 space-y-4">
                         <div class="flex items-center gap-3">
@@ -1225,7 +1182,6 @@
                             </div>
                         </div>
 
-                        <!-- Quick Questions Pills -->
                         <div class="flex flex-wrap gap-2 text-xs">
                             <button onclick="askAssistant('كيف أبدأ التعاون البحثي الدولي؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أبدأ التعاون البحثي الدولي؟</button>
                             <button onclick="askAssistant('كيف أتحقق من أن المجلة غير مفترسة؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أتحقق من أن المجلة غير مفترسة؟</button>
@@ -1234,7 +1190,6 @@
                             <button onclick="askAssistant('كيف أوحد اسمي وانتمائي لجامعة بورسعيد؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أوحد اسمي وانتمائي لجامعة بورسعيد؟</button>
                         </div>
 
-                        <!-- Assistant Response Box -->
                         <div id="assistantAnswerBox" class="p-4 rounded-xl bg-white text-slate-800 text-xs sm:text-sm leading-relaxed border-r-4 border-teal-500">
                             <strong>اختر أحد الأسئلة أعلاه لعرض الإرشادات العملية:</strong>
                             <p class="text-slate-600 mt-1">يوفر لك هذا المساعد إجابات سريعة وموثقة حول بناء الشراكات، المنح، فحص المجلات، واستخدام ORCID.</p>
@@ -1247,7 +1202,7 @@
     </main>
 
     <!-- Institutional Footer -->
-    <footer class="bg-[#0f294a] text-white mt-16 border-t-4 border-amber-500">
+    <footer class="bg-[#0f294a] text-white mt-12 border-t-4 border-amber-500">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
                 <div class="space-y-2">
@@ -1295,13 +1250,9 @@
     <!-- JAVASCRIPT: COMPLETE DATA & INTERACTIVE ENGINE            -->
     <!-- ========================================================= -->
     <script>
-        // =========================================================================
-        // 1. CLOUD SYNC & WEEKLY AUTO-UPDATE CONFIGURATION
-        // =========================================================================
-        const DEFAULT_CLOUD_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzD2Z_o8w8o5H2qT3u2_s4M9s1v_l4G3S2mK5n9vX2qP1wE8rT7yU6iO5pA4sD3fG2hJ/exec";
+        // 1. CLOUD SYNC CONFIGURATION
         let cloudApiUrl = localStorage.getItem("psu_guide_cloud_api_url") || "https://script.google.com/macros/s/AKfycbzk31P88B9w9K0N_yP-Z-C-3tD4z0q-vM1B0lF82b4k5C_hY-F_9wR-L8pT7W0-yJ4s/exec";
 
-        // Fallback verified data in case offline or first load before sync
         let liveUpdatesStore = [
             {
                 id: "PSU-INIT-01",
@@ -1388,11 +1339,7 @@
             }
         ];
 
-        // =========================================================================
-        // 2. COMPLETE VERIFIED DATASETS (ALL SECTIONS)
-        // =========================================================================
-
-        // 2.1 Researcher Discovery Tools (Step 2)
+        // 2. VERIFIED DATASETS
         const researcherToolsData = [
             {
                 name: "OpenAlex",
@@ -1444,7 +1391,6 @@
             }
         ];
 
-        // 2.2 Partner Evaluation Criteria (10 items)
         const partnerCriteriaList = [
             "ينشر الباحث أبحاثًا حديثة (خلال آخر سنتين) في مجلات مفهرسة وموثوقة.",
             "يوجد تكامل واضح بين تخصصه ومنهجياته وبين موضوعك البحثي.",
@@ -1458,7 +1404,6 @@
             "توجد فرص تمويل ثنائية أو إقليمية تجمع مصر بدولته."
         ];
 
-        // 2.3 Funding Agencies (10 Verified Official Programs)
         const fundingProgramsData = [
             {
                 name: "Horizon Europe",
@@ -1592,7 +1537,6 @@
             }
         ];
 
-        // 2.4 12 Types of International Collaboration
         const collaborationTypesData = [
             { title: "1. التأليف والنشر المشترك (Co-Authorship)", desc: "التعاون في كتابة ونشر أوراق بحثية في مجلات دولية مفهرسة لتبادل الخبرات ورفع معامل الاستشهاد." },
             { title: "2. المشروعات البحثية الممولة دوليًا", desc: "تكوين تحالفات بحثية بين جامعات من دول مختلفة للتقدم لمنح تنافسية كبرى." },
@@ -1608,7 +1552,6 @@
             { title: "12. الشبكات والجمعيات العلمية الدولية", desc: "العضوية الفاعلة في الاتحادات العلمية التخصصية وبناء علاقات مهنية مستدامة." }
         ];
 
-        // 2.5 11 Open Scientific Resources
         const openResourcesData = [
             { name: "DOAJ (Directory of Open Access Journals)", type: "مجلات", domain: "متعدد التخصصات", desc: "الدليل العالمي المعتمد للمجلات العلمية المحكمة مفتوحة الوصول في جميع التخصصات.", url: "https://doaj.org/" },
             { name: "DOAB (Directory of Open Access Books)", type: "كتب", domain: "متعدد التخصصات", desc: "دليل يضم عشرات الآلاف من الكتب الأكاديمية المحكمة المتاحة للتحميل المجاني الكامل.", url: "https://www.doabooks.org/" },
@@ -1623,7 +1566,6 @@
             { name: "Unpaywall", type: "أبحاث", domain: "متعدد التخصصات", desc: "أداة وإضافة متصفح قانونية تتيح الوصول إلى النسخ المجانية القانونية للأبحاث المحكمة.", url: "https://unpaywall.org/" }
         ];
 
-        // 2.6 Academic Profiles
         const academicProfilesData = [
             { name: "ORCID", role: "الهوية الرقمية الدائمة للباحث", desc: "يمنحك رقمًا تعريفيًا فريدًا يربط جميع أبحاثك ومنحك وانتمائك لجامعة بورسعيد مدى الحياة.", url: "https://orcid.org/" },
             { name: "Google Scholar", role: "الانتشار والاستشهادات السريعة", desc: "يعرض مؤشر h-index وعدد الاستشهادات ويربط أبحاثك بالباحثين المهتمين بمجالك.", url: "https://scholar.google.com/" },
@@ -1633,7 +1575,6 @@
             { name: "LinkedIn Academic", role: "التواصل المهني والمؤسسي", desc: "مفيد لمتابعة إعلانات المنح، الوظائف البحثية، ومديري المشروعات الدولية.", url: "https://www.linkedin.com/" }
         ];
 
-        // 2.7 6 Ready-to-Copy Email Templates
         const emailTemplatesData = [
             {
                 id: "tpl-1",
@@ -1673,7 +1614,6 @@
             }
         ];
 
-        // 2.8 7 Official Journal Verification Links
         const journalVerificationLinks = [
             { name: "Scopus Sources", desc: "التحقق من استمرار فهرسة المجلة في سكوبس.", url: "https://www.scopus.com/sources" },
             { name: "Web of Science Master Journal List", desc: "القائمة الرسمية لمجلات كلاريفيت.", url: "https://mjl.clarivate.com/" },
@@ -1684,7 +1624,6 @@
             { name: "Retraction Watch", desc: "متابعة الأبحاث المسحوبة والممارسات غير السليمة.", url: "https://retractionwatch.com/" }
         ];
 
-        // 2.9 15-Point Predatory Journal Checklist
         const journalChecklistItems = [
             "1. التأكد من مطابقة اسم المجلة ورقم ISSN في موقع المجلة مع قاعدة Scopus أو Clarivate.",
             "2. التحقق من أن رابط الموقع رسمي وليس موقعًا منتحلاً (Hijacked Journal).",
@@ -1703,7 +1642,6 @@
             "15. استخدام قائمة Think. Check. Submit قبل اتخاذ القرار النهائي."
         ];
 
-        // 2.10 13 AI Research Tools
         const aiToolsData = [
             { name: "Elsevier LeapSpace™", stage: "اكتشاف الأدبيات", desc: "مساحة عمل بحثية بالذكاء الاصطناعي الموثوق توفر البحث العميق (Deep Research) وبطاقات الثقة (Trust Cards) ومساعد الكتابة الأكاديمية المستند إلى Scopus.", privacy: "يتطلب تسجيل دخول مؤسسي/حساب Elsevier – موثق بالمراجع", url: "https://www.elsevier.com/products/leapspace" },
             { name: "Elicit", stage: "اكتشاف الأدبيات", desc: "مساعد بحثي يستخلص النتائج والمنهجيات من الأوراق العلمية في شكل جداول مقارنة.", privacy: "يتطلب حسابًا – لا ترفع بيانات سرية", url: "https://elicit.com/" },
@@ -1720,7 +1658,6 @@
             { name: "Grammarly", stage: "التحرير والكتابة", desc: "تحسين السلامة النحوية والأسلوبية للمراسلات الأكاديمية ومسودات الأبحاث.", privacy: "لا تضع بيانات سرية في النسخة المجانية", url: "https://www.grammarly.com/" }
         ];
 
-        // 2.11 19 Academic Disciplines
         const disciplinesData = [
             { name: "علوم البحار والثروة السمكية", keywords: "Marine Biology, Aquaculture, Red Sea & Mediterranean Ecosystems, Blue Economy", areas: "التنوع البيولوجي البحري، الاستزراع السمكي المستدام، وحماية السواحل.", interdisciplinary: "الربط مع الذكاء الاصطناعي لمراقبة جودة المياه والتغير المناخي." },
             { name: "الهندسة البحرية وبناء السفن", keywords: "Naval Architecture, Marine Engineering, Smart Ports, Green Shipping", areas: "تطوير السفن صديقة البيئة، كفاءة الطاقة البحرية، وهندسة الموانئ.", interdisciplinary: "التكامل مع اللوجستيات وسلاسل الإمداد الذكية في محور قناة السويس." },
@@ -1743,16 +1680,20 @@
             { name: "تكنولوجيا الإدارة ونظم المعلومات", keywords: "Information Systems, Business Analytics, E-Government, Decision Support", areas: "نظم دعم القرار، تحليل بيانات الأعمال، والتحول الرقمي المؤسسي.", interdisciplinary: "بناء المنصات الرقمية الذكية وإدارة المعرفة." }
         ];
 
-        // =========================================================================
-        // 3. NAVIGATION & UI CONTROLLERS
-        // =========================================================================
+        // 3. INDEPENDENT TAB / PAGE NAVIGATION ENGINE
         let navigationHistory = ['section-home'];
 
-        function navigateTo(sectionId) {
+        function navigateTo(sectionId, addToHistory = true) {
             const target = document.getElementById(sectionId);
             if (!target) return;
 
-            // Update active pill
+            // 1. إخفاء جميع الأقسام الأخرى وإظهار القسم المختار فقط كصفحة مستقلة
+            document.querySelectorAll('.guide-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            target.classList.remove('hidden');
+
+            // 2. تحديث التبويب النشط في الشريط العلوي
             document.querySelectorAll('.nav-pill').forEach(btn => {
                 btn.classList.remove('active');
                 if (btn.getAttribute('data-target') === sectionId) {
@@ -1760,7 +1701,7 @@
                 }
             });
 
-            // Update breadcrumb
+            // 3. تحديث شريط التنقل (Breadcrumb) وزر الرجوع
             const breadcrumbBar = document.getElementById('breadcrumbBar');
             const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
             const backBtn = document.getElementById('backBtn');
@@ -1783,28 +1724,23 @@
             } else {
                 breadcrumbBar.classList.remove('hidden');
                 breadcrumbCurrent.textContent = titlesMap[sectionId] || '';
-                if (navigationHistory[navigationHistory.length - 1] !== sectionId) {
+                if (addToHistory && navigationHistory[navigationHistory.length - 1] !== sectionId) {
                     navigationHistory.push(sectionId);
                 }
-                if (navigationHistory.length > 1) {
-                    backBtn.classList.remove('hidden');
-                }
+                backBtn.classList.remove('hidden');
             }
 
-            // Smooth scroll with header offset
-            const headerOffset = 125;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            // 4. الصعود لأعلى الصفحة المستقلة الجديدة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function goBack() {
             if (navigationHistory.length > 1) {
                 navigationHistory.pop();
                 const prev = navigationHistory[navigationHistory.length - 1];
-                navigateTo(prev);
+                navigateTo(prev, false);
             } else {
-                navigateTo('section-home');
+                navigateTo('section-home', false);
             }
         }
 
@@ -1831,9 +1767,7 @@
             }
         }
 
-        // =========================================================================
         // 4. BILINGUAL FULL-SITE SWITCHER (ARABIC / ENGLISH)
-        // =========================================================================
         let currentUiLang = 'ar';
 
         function googleTranslateElementInit() {
@@ -1882,16 +1816,13 @@
                 triggerGoogleTranslate('en');
                 showToast('Switching entire platform to English...');
             } else {
-                // إيقاف ترجمة جوجل تماماً وإعادة الصفحة للعربية الأصيلة
                 localStorage.setItem('psu_guide_lang', 'ar');
                 clearGoogleTranslateCookies();
                 window.location.href = window.location.pathname + window.location.search;
             }
         }
 
-        // =========================================================================
         // 5. LIVE UPDATES & CLOUD SYNC ENGINE
-        // =========================================================================
         async function fetchCloudUpdates(forceTrigger = false) {
             const syncLabel = document.getElementById('lastGlobalSyncLabel');
             const sourceBadge = document.getElementById('syncSourceBadge');
@@ -2024,7 +1955,6 @@
             }).join('');
         }
 
-        // Admin Panel Functions
         function toggleAdminPanel() {
             const container = document.getElementById('adminPanelContainer');
             container.classList.toggle('hidden');
@@ -2104,11 +2034,7 @@
             `).join('');
         }
 
-        // =========================================================================
         // 6. INTERACTIVE COMPONENTS RENDERING
-        // =========================================================================
-
-        // Journey Stepper
         function selectJourneyStep(stepNum) {
             document.querySelectorAll('.journey-btn').forEach(b => {
                 b.classList.remove('tab-active');
@@ -2189,7 +2115,6 @@
             }
         }
 
-        // Opportunities & Funding
         function switchOppTab(tab) {
             document.querySelectorAll('.opp-tab').forEach(b => {
                 b.classList.remove('tab-active');
@@ -2259,7 +2184,6 @@
             `).join('');
         }
 
-        // Open Scientific Resources
         function renderOpenResources() {
             const grid = document.getElementById('openResourcesGrid');
             const q = (document.getElementById('openResSearch').value || "").trim().toLowerCase();
@@ -2291,7 +2215,6 @@
             `).join('');
         }
 
-        // Academic Identity & Email Templates
         function renderAcademicIdentity() {
             const pGrid = document.getElementById('academicProfilesGrid');
             pGrid.innerHTML = academicProfilesData.map(p => `
@@ -2334,7 +2257,6 @@
             }
         }
 
-        // Safe Publishing & Predatory Checklist
         function renderPublishingSection() {
             const lGrid = document.getElementById('journalVerificationLinksGrid');
             lGrid.innerHTML = journalVerificationLinks.map(l => `
@@ -2361,14 +2283,15 @@
             document.getElementById('journalChecklistCounter').textContent = `تم التحقق من: ${checked} / 15 معيارًا`;
         }
 
-        // AI Tools
-        function filterAiTools(stage) {
+        function filterAiTools(stage, btnEl) {
             document.querySelectorAll('.ai-filter-btn').forEach(b => {
                 b.classList.remove('tab-active');
                 b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
             });
-            event.target.classList.add('tab-active');
-            event.target.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+            if (btnEl) {
+                btnEl.classList.add('tab-active');
+                btnEl.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+            }
             renderAiTools(stage);
         }
 
@@ -2394,7 +2317,6 @@
             `).join('');
         }
 
-        // Academic Disciplines
         function renderDisciplines() {
             const grid = document.getElementById('disciplinesGrid');
             const q = (document.getElementById('disciplineSearchInput').value || "").trim().toLowerCase();
@@ -2415,9 +2337,7 @@
             `).join('');
         }
 
-        // =========================================================================
         // 7. GLOBAL SEARCH & RULE-BASED RESEARCH ASSISTANT
-        // =========================================================================
         function buildGlobalSearchIndex() {
             const index = [];
             fundingProgramsData.forEach(f => index.push({ cat: "المنح والتمويل", title: f.name, desc: f.desc + " (" + f.org + ")", url: f.siteUrl }));
@@ -2495,9 +2415,7 @@
             box.innerHTML = answers[question] || `<p>يرجى استخدام محرك البحث أعلاه لاستكشاف جميع أقسام الدليل.</p>`;
         }
 
-        // =========================================================================
         // 8. INITIALIZATION ON PAGE LOAD
-        // =========================================================================
         document.addEventListener("DOMContentLoaded", () => {
             renderResearcherDiscovery();
             renderPartnerChecklist();
@@ -2511,7 +2429,6 @@
             runGlobalSearch();
             fetchCloudUpdates(false);
 
-            // استعادة وضع اللغة الإنجليزية إذا كان مختارًا مسبقًا
             if (localStorage.getItem('psu_guide_lang') === 'en') {
                 currentUiLang = 'en';
                 document.documentElement.lang = 'en';
@@ -2521,7 +2438,6 @@
             }
         });
     </script>
-    <!-- Google Translate Script for Full Bilingual Toggle -->
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

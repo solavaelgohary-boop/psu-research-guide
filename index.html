@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل التعاون البحثي الدولي - من البحث عن المعرفة إلى بناء شراكات علمية دولية | جامعة بورسعيد - الإدارة العامة للمكتبات</title>
+    <title>دليل التعاون البحثي الدولي | جامعة بورسعيد - الإدارة العامة للمكتبات</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo & Inter -->
@@ -153,6 +153,26 @@
             margin-right: 0 !important;
             margin-left: 0.375rem !important;
         }
+        /* تنسيقات الطباعة لتقرير تقييم الشريك */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #partnerEvaluationReportBox, #partnerEvaluationReportBox * {
+                visibility: visible;
+            }
+            #partnerEvaluationReportBox {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-teal-600 selection:text-white flex flex-col min-h-screen">
@@ -266,7 +286,7 @@
                         </h2>
 
                         <p class="text-sm sm:text-base text-sky-50 leading-relaxed">
-                            منصة إرشادية تفاعلية مصممة خصيصًا لأعضاء هيئة التدريس، والهيئة المعاونة، وطلاب الدراسات العليا، والباحثين بجامعة بورسعيد؛ لترشدك خطوة بخطوة من تحديد الفكرة البحثية إلى اكتشاف الشركاء الدوليين، والوصول إلى المنح والمصادر المفتوحة، والنشر العلمي الآمن.
+                            منصة إرشادية تفاعلية مصممة خصيصًا لأعضاء هيئة التدريس، والهيئة المعاونة، وطلاب الدراسات العليا، والباحثين بجامعة بورسعيد؛ لترشدك خطوة بخطوة من تحديد الفكرة البحثية إلى اكتشاف الشركاء الدوليين وتقييمهم، والوصول إلى المنح والمصادر المفتوحة، والنشر العلمي الآمن.
                         </p>
 
                         <!-- Quick Global Search in Hero -->
@@ -275,7 +295,7 @@
                                 <div class="relative flex-1">
                                     <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400"></i>
                                     <input type="text" id="heroSearchInput" onkeyup="if(event.key==='Enter') executeHeroSearch()"
-                                           placeholder="ابحث عن: منحة، أداة ذكاء اصطناعي، ORCID، مجلة، تخصص..."
+                                           placeholder="ابحث عن: منحة، أداة ذكاء اصطناعي، ORCID، تقييم شريك، مجلة..."
                                            class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                                 </div>
                                 <button onclick="executeHeroSearch()" class="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-sm shadow-md transition shrink-0">
@@ -289,11 +309,11 @@
                             <button onclick="navigateTo('section-journey')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
                                 <i class="fa-solid fa-rocket"></i> ابدأ رحلتك البحثية الآن
                             </button>
+                            <button onclick="openPartnerEvaluatorDirectly()" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye"></i> تقييم شريك بحثي محتمل
+                            </button>
                             <button onclick="navigateTo('section-opportunities')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2 backdrop-blur-sm">
                                 <i class="fa-solid fa-hand-holding-dollar"></i> استكشف المنح والتمويل
-                            </button>
-                            <button onclick="navigateTo('section-search')" class="px-5 py-3 rounded-xl bg-sky-950/50 hover:bg-sky-950/70 border border-sky-300/30 text-sky-100 font-bold text-sm transition flex items-center gap-2">
-                                <i class="fa-solid fa-comments"></i> اسأل الدليل البحثي
                             </button>
                         </div>
                     </div>
@@ -381,11 +401,11 @@
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-psu-blue flex items-center justify-center text-xl mb-4 group-hover:bg-psu-blue group-hover:text-white transition">
                             <i class="fa-solid fa-route"></i>
                         </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">1. رحلة الباحث نحو التعاون الدولي</h4>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">1. رحلة الباحث وتقييم الشريك</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            دليل عملي من 4 خطوات: تحديد الفكرة البحثية، اكتشاف الشركاء الدوليين، تقييم الملاءمة، وبناء خطة التواصل.
+                            دليل عملي من 4 خطوات: تحديد الفكرة، اكتشاف الشركاء، <strong>أداة تقييم الشريك المحتمل (100 نقطة)</strong>، وخطة التواصل.
                         </p>
-                        <span class="text-xs font-bold text-psu-blue flex items-center gap-1">ابدأ الخطوات الأربع <i class="fa-solid fa-arrow-left"></i></span>
+                        <span class="text-xs font-bold text-psu-blue flex items-center gap-1">ابدأ الرحلة وأداة التقييم <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
                     <div onclick="navigateTo('section-opportunities')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
@@ -603,7 +623,7 @@
                 <!-- Updates Cards Grid -->
                 <div id="liveUpdatesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <!-- ADMIN PANEL (Hardened with Server-Side Token Validation & Rate Limiting) -->
+                <!-- ADMIN PANEL -->
                 <div id="adminPanelContainer" class="hidden mt-8 pt-6 border-t-2 border-dashed border-slate-300">
                     <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl text-center space-y-4">
                         <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mx-auto">
@@ -700,7 +720,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 3: RESEARCHER JOURNEY (4 INTERACTIVE STEPS)          -->
+        <!-- VIEW 3: RESEARCHER JOURNEY + RESEARCH PARTNER EVALUATOR   -->
         <!-- ========================================================= -->
         <section id="section-journey" class="guide-section hidden space-y-6 animate-fadeIn">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
@@ -720,9 +740,10 @@
                         <div class="text-[11px] opacity-80 font-bold">الخطوة الثانية</div>
                         <div class="text-sm font-extrabold mt-0.5">2. اكتشاف الشركاء الدوليين</div>
                     </button>
-                    <button onclick="selectJourneyStep(3)" id="step-btn-3" class="journey-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 p-3.5 rounded-2xl border text-right transition">
+                    <button onclick="selectJourneyStep(3)" id="step-btn-3" class="journey-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 p-3.5 rounded-2xl border text-right transition relative">
+                        <span class="absolute top-2 left-2 bg-teal-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-extrabold">أداة ذكية</span>
                         <div class="text-[11px] opacity-80 font-bold">الخطوة الثالثة</div>
-                        <div class="text-sm font-extrabold mt-0.5">3. تقييم مدى ملاءمة الشريك</div>
+                        <div class="text-sm font-extrabold mt-0.5">3. 🎯 تقييم الشريك المحتمل</div>
                     </button>
                     <button onclick="selectJourneyStep(4)" id="step-btn-4" class="journey-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 p-3.5 rounded-2xl border text-right transition">
                         <div class="text-[11px] opacity-80 font-bold">الخطوة الرابعة</div>
@@ -783,38 +804,294 @@
                             <h3 class="text-lg font-extrabold text-psu-navy">ثانيًا: المنصات العالمية لاكتشاف الباحثين والشركاء الدوليين</h3>
                             <p class="text-xs text-slate-600">استخدم هذه القواعد الموثوقة للوصول إلى الباحثين الأكثر نشرًا وتأثيرًا في تخصصك حول العالم:</p>
                         </div>
-                        <span class="text-xs font-bold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
-                            8 منصات عالمية موثقة
-                        </span>
+                        <button onclick="selectJourneyStep(3)" class="px-4 py-2 rounded-xl bg-psu-teal hover:bg-teal-700 text-white text-xs font-extrabold shadow transition">
+                            الخطوة التالية: تقييم الشريك المحتمل ←
+                        </button>
                     </div>
 
                     <div id="researcherDiscoveryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Step 3 Content -->
-                <div id="journey-panel-3" class="journey-panel hidden space-y-5 animate-fadeIn">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-7 space-y-3">
-                            <h3 class="text-lg font-extrabold text-psu-navy">ثالثًا: مصفوفة تقييم مدى ملاءمة الشريك الدولي (10 معايير)</h3>
-                            <p class="text-xs text-slate-600">ضع علامة أمام المعايير المتوفرة في الباحث أو المجموعة البحثية التي تنوي مراسلتها لحساب مؤشر الجاهزية:</p>
-                            <div id="partnerChecklistContainer" class="space-y-2"></div>
-                        </div>
-                        <div class="lg:col-span-5 bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-between">
+                <!-- Step 3 Content: COMPREHENSIVE RESEARCH PARTNER EVALUATION TOOL -->
+                <div id="journey-panel-3" class="journey-panel hidden space-y-6 animate-fadeIn">
+                    <!-- Tool Header Banner -->
+                    <div class="rounded-2xl bg-gradient-to-l from-[#0f294a] via-[#1e3a8a] to-[#0d9488] text-white p-5 sm:p-6 shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs text-amber-400 font-bold">نتيجة التقييم التفاعلي</span>
-                                <h4 class="text-xl font-extrabold mt-1">مؤشر ملاءمة الشريك البحثي</h4>
-                                <div class="my-6 text-center p-5 rounded-2xl bg-white/10 border border-white/15">
-                                    <div id="partnerScoreValue" class="text-4xl font-extrabold text-teal-300">0 / 10</div>
-                                    <div id="partnerScoreLabel" class="text-xs text-slate-200 mt-2 font-bold">ابدأ بتحديد المعايير المتوفرة على اليمين</div>
+                                <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold mb-1.5">
+                                    <span>🎯 أداة التقييم الاسترشادي الذكي</span>
+                                    <span class="en-text">| Research Partner Evaluation Tool</span>
                                 </div>
-                                <p id="partnerScoreAdvice" class="text-xs text-slate-300 leading-relaxed">
-                                    يساعدك هذا التقييم على تجنب المراسلات العشوائية والتركيز على الشركاء الذين يمتلكون سجل نشر نشطًا وتكاملاً حقيقيًا مع تخصصك.
+                                <h3 class="text-xl sm:text-2xl font-extrabold">تقييم الشريك البحثي المحتمل (100 نقطة)</h3>
+                                <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-3xl leading-relaxed">
+                                    «قبل التواصل مع شريك بحثي دولي، استخدم أداة التقييم لمراجعة مدى توافق تخصصه وخبراته وإنتاجه العلمي وأهدافه مع مشروعك البحثي، والحصول على توصية مبدئية تساعدك في اتخاذ القرار».
                                 </p>
                             </div>
-                            <button onclick="navigateTo('section-identity')" class="mt-6 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
-                                الانتقال إلى نماذج مراسلة الشركاء ←
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="fillSamplePartnerDemo()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-flask ml-1"></i> تعبئة مثال تجريبي
+                                </button>
+                                <button onclick="resetPartnerForm()" class="px-3.5 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-600 text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-eraser ml-1"></i> مسح وتقييم جديد
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Privacy & Verification Notice -->
+                        <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-100">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-user-lock text-amber-300"></i>
+                                <span><strong>الخصوصية والشفافية:</strong> لا يتم إرسال أي بيانات إلى خوادم خارجية؛ تتم كافة الحسابات محليًا في متصفحك، ويمكنك حفظ المقارنة اختياريًا على جهازك فقط.</span>
+                            </div>
+                            <span class="text-amber-200 font-bold">* التقييم استرشادي مساعد وليس حكمًا قطعيًا</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3A: Partner Profile & Links Form -->
+                    <div class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <h4 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-psu-navy text-white text-xs flex items-center justify-center">أ</span>
+                                بيانات الشريك البحثي المحتمل ومشروع التعاون
+                            </h4>
+                            <span class="text-[11px] text-slate-500 font-semibold">الحقول بعلامة (*) أساسية، وباقي الروابط اختيارية تمامًا</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">1. اسم الباحث أو الشريك <span class="text-rose-600">*</span></label>
+                                <input type="text" id="peName" placeholder="مثال: Prof. Dr. Henrik Lindqvist" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">2. الجامعة أو المؤسسة البحثية <span class="text-rose-600">*</span></label>
+                                <input type="text" id="peInstitution" placeholder="مثال: Chalmers University of Technology" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">3. الدولة</label>
+                                <input type="text" id="peCountry" placeholder="مثال: السويد / Germany" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">4. التخصص الرئيسي للشريك <span class="text-rose-600">*</span></label>
+                                <input type="text" id="peMainField" placeholder="مثال: الهندسة البحرية وحماية السواحل" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">5. التخصصات الفرعية</label>
+                                <input type="text" id="peSubFields" placeholder="مثال: النمذجة الهيدروديناميكية، الطاقة البحرية" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">7. نوع التعاون المطلوب</label>
+                                <select id="peCollabType" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                                    <option value="بحث مشترك (Joint Research)">بحث مشترك</option>
+                                    <option value="نشر علمي مشترك (Joint Publication)">نشر علمي مشترك</option>
+                                    <option value="إشراف مشترك (Co-Supervision)">إشراف مشترك</option>
+                                    <option value="تبادل الباحثين (Researcher Mobility)">تبادل الباحثين</option>
+                                    <option value="مشروع ممول (Funded Grant Project)">مشروع ممول</option>
+                                    <option value="تدريب (Research Training)">تدريب</option>
+                                    <option value="مؤتمر أو ورشة (Conference / Workshop)">مؤتمر أو ورشة</option>
+                                    <option value="تبادل خبرات (Expertise Exchange)">تبادل خبرات</option>
+                                    <option value="تعاون مؤسسي (Institutional Partnership)">تعاون مؤسسي</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label class="block font-bold text-slate-700 mb-1">6. موضوع البحث أو المشروع الذي ترغب في التعاون بشأنه <span class="text-rose-600">*</span></label>
+                                <input type="text" id="peProjectTopic" placeholder="مثال: تقييم الأثر البيئي للنقل البحري وتطوير حلول الموانئ الخضراء في شرق المتوسط" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white focus:border-psu-teal focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Academic Verification Links (Optional) -->
+                        <div class="pt-3 border-t border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="text-xs font-extrabold text-psu-navy flex items-center gap-1.5">
+                                    <i class="fa-solid fa-link text-psu-blue"></i>
+                                    روابط المصادر الأكاديمية للتحقق (اختيارية – لا يُشترط توفر جميع المنصات)
+                                </h5>
+                                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                    <a href="https://orcid.org/orcid-search/search" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-psu-blue text-psu-blue font-bold">بحث ORCID ↗</a>
+                                    <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-psu-blue text-psu-blue font-bold">Google Scholar ↗</a>
+                                    <a href="https://www.scopus.com/freelookup/form/author.uri" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-psu-blue text-psu-blue font-bold">Scopus Author ↗</a>
+                                    <a href="https://www.webofscience.com/wos/author/search" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-psu-blue text-psu-blue font-bold">Web of Science ↗</a>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">8. رابط الصفحة الرسمية للباحث أو الجامعة</label>
+                                    <input type="url" id="peUrlOfficial" dir="ltr" placeholder="https://university.edu/staff/..." class="en-block w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">9. رابط ORCID (إن وجد)</label>
+                                    <input type="url" id="peUrlOrcid" dir="ltr" placeholder="https://orcid.org/0000-0000-..." class="en-block w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">10. رابط Google Scholar (إن وجد)</label>
+                                    <input type="url" id="peUrlScholar" dir="ltr" placeholder="https://scholar.google.com/citations?..." class="en-block w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">11. رابط Scopus Author Profile (إن وجد)</label>
+                                    <input type="url" id="peUrlScopus" dir="ltr" placeholder="https://www.scopus.com/authid/..." class="en-block w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">12. رابط Web of Science Profile (إن وجد)</label>
+                                    <input type="url" id="peUrlWos" dir="ltr" placeholder="https://www.webofscience.com/wos/author/..." class="en-block w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 mb-1">13. ملاحظات أو معلومات إضافية رصدتها</label>
+                                    <input type="text" id="peNotes" placeholder="مثال: لديه مشروع ممول من Horizon Europe أو بريد جامعي معلن" class="w-full p-2 rounded-xl border border-slate-300 bg-white">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3B: 8 Weighted Criteria Scoring Matrix (100 Points Total) -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <h4 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-psu-teal text-white text-xs flex items-center justify-center">ب</span>
+                                    تقييم المعايير الثمانية (المجموع الكلي: 100 نقطة)
+                                </h4>
+                                <p class="text-xs text-slate-600 mt-0.5">اختر التقييم من <strong>0 إلى 5</strong> لكل معيار. اختر <strong>(0 = لا توجد معلومات)</strong> عند غياب الأدلة ليميز النظام بين «نقص المعلومات» و«ضعف الأداء».</p>
+                            </div>
+                            <div class="text-xs font-bold bg-blue-50 text-psu-navy px-3 py-1.5 rounded-xl border border-blue-200">
+                                المعادلة: الوزن × التقييم ÷ 5
+                            </div>
+                        </div>
+
+                        <div id="partnerCriteriaMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                        <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+                            <p id="peValidationError" class="hidden text-xs font-extrabold text-rose-600"></p>
+                            <div class="flex flex-wrap gap-3 mr-auto">
+                                <button onclick="runPartnerEvaluation()" class="px-6 py-3 rounded-2xl bg-psu-navy hover:bg-blue-900 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line text-amber-400"></i>
+                                    <span>ابدأ تقييم الشريك</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3C: Comprehensive Evaluation Report Output -->
+                    <div id="partnerEvaluationReportBox" class="hidden space-y-6 bg-white p-6 sm:p-8 rounded-3xl border-2 border-psu-navy/20 shadow-xl animate-fadeIn">
+                        <!-- Report Action Toolbar -->
+                        <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+                            <span class="text-xs font-extrabold text-psu-teal flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-contract"></i> تقرير تقييم الشريك البحثي المحتمل
+                            </span>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button onclick="runPartnerEvaluation()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-psu-blue font-bold border border-blue-200">
+                                    <i class="fa-solid fa-rotate ml-1"></i> إعادة التقييم
+                                </button>
+                                <button onclick="savePartnerToComparison()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold border border-amber-300">
+                                    <i class="fa-solid fa-scale-balanced ml-1"></i> إضافة للمقارنة وحفظ محليًا
+                                </button>
+                                <button onclick="copyFullEvaluationReport()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold border border-teal-300">
+                                    <i class="fa-solid fa-copy ml-1"></i> نسخ التقرير
+                                </button>
+                                <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold">
+                                    <i class="fa-solid fa-print ml-1"></i> طباعة / حفظ PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 1. Partner Identity Card & 2. Score + Confidence Banner -->
+                        <div id="peReportHeaderCards" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+
+                        <!-- 3. Visual Criteria Breakdown Chart -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <h5 class="text-sm font-extrabold text-psu-navy flex items-center gap-2">
+                                <i class="fa-solid fa-bars-progress text-psu-blue"></i>
+                                3. التحليل المرئي للنقاط المحققة مقابل الوزن الكلي لكل معيار
+                            </h5>
+                            <div id="peCriteriaBarsContainer" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- 4. Strengths & 5. Verification Gaps -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                <h5 class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                    4. نقاط القوة والمؤشرات الداعمة للتعاون
+                                </h5>
+                                <ul id="peStrengthsList" class="space-y-1.5 text-xs text-slate-700 list-disc pr-4"></ul>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                                <h5 class="text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-amber-600"></i>
+                                    5. نقاط غير متاحة أو تحتاج إلى تحقق إضافي
+                                </h5>
+                                <ul id="peGapsList" class="space-y-1.5 text-xs text-slate-700 list-disc pr-4"></ul>
+                            </div>
+                        </div>
+
+                        <!-- 6. Project Alignment, 7. Final Recommendation, 8. Next 3 Steps -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                            <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
+                                <h5 class="text-sm font-extrabold text-psu-navy">6. مدى التوافق مع مشروعك البحثي</h5>
+                                <p id="peAlignmentSummary" class="text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-2">
+                                <h5 class="text-sm font-extrabold text-amber-300">7. التوصية النهائية الاسترشادية</h5>
+                                <div id="peFinalRecommendationBadge" class="inline-block px-3 py-1 rounded-lg bg-teal-600 text-white font-extrabold text-xs"></div>
+                                <p id="peRecommendationReason" class="text-slate-200 leading-relaxed"></p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-2">
+                                <h5 class="text-sm font-extrabold text-teal-950">8. خطة العمل المقترحة (3 خطوات)</h5>
+                                <ol id="peNextStepsList" class="list-decimal pr-4 space-y-1.5 text-slate-700 font-semibold"></ol>
+                            </div>
+                        </div>
+
+                        <!-- 9. Customized Outreach Email (English + Arabic Translation) -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="text-sm font-extrabold text-psu-navy flex items-center gap-2">
+                                    <i class="fa-solid fa-envelope-open-text text-psu-teal"></i>
+                                    9. رسالة التواصل الأكاديمية المخصصة للشريك (قابلة للتعديل والنسخ)
+                                </h5>
+                                <div class="no-print flex gap-2">
+                                    <button onclick="toggleArabicEmailPreview()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">
+                                        <i class="fa-solid fa-language ml-1"></i> عرض/إخفاء الترجمة العربية
+                                    </button>
+                                    <button onclick="copyGeneratedOutreachEmail()" class="px-3.5 py-1.5 rounded-xl bg-psu-teal hover:bg-teal-700 text-white text-xs font-bold">
+                                        <i class="fa-solid fa-copy ml-1"></i> نسخ رسالة التواصل
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                <div id="peEnEmailCol" class="lg:col-span-12 space-y-2">
+                                    <div class="text-[11px] font-bold text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200 en-block">
+                                        Subject: <span id="peGeneratedEmailSubject" contenteditable="true" class="outline-none focus:bg-amber-50 px-1 rounded"></span>
+                                    </div>
+                                    <textarea id="peGeneratedEmailBody" rows="8" class="en-block w-full text-xs text-slate-800 bg-white p-3.5 rounded-xl border border-slate-300 leading-relaxed focus:outline-none focus:border-psu-teal"></textarea>
+                                </div>
+                                <div id="peArEmailCol" class="hidden lg:col-span-6 bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-xs text-slate-700 space-y-1.5">
+                                    <div class="font-extrabold text-psu-navy">الترجمة العربية التوضيحية لمحتوى الرسالة:</div>
+                                    <p id="peArabicEmailTranslation" class="leading-relaxed whitespace-pre-line"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Disclaimer Footer inside Report -->
+                        <div class="text-[11px] text-slate-500 text-center pt-2 border-t border-slate-100">
+                            ملاحظة منهجية: هذا التقرير أداة مساعدة استرشادية صادرة عن <strong>دليل التعاون البحثي الدولي – جامعة بورسعيد</strong>، ولا يُعد تقييمًا رسميًا أو حكمًا قطعيًا على قيمة الباحث أو المؤسسة.
+                        </div>
+                    </div>
+
+                    <!-- Step 3D: Objective Side-by-Side Comparison Workspace -->
+                    <div id="partnerComparisonSection" class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
+                                    <i class="fa-solid fa-scale-balanced text-amber-600"></i>
+                                    المقارنة الموضوعية بين الشركاء المحفوظين محليًا
+                                </h4>
+                                <p class="text-xs text-slate-600">قارن بين الشركاء عبر المعايير الثمانية جنبًا إلى جنب دون اختزالهم في ترتيب رقمي مطلق (محفوظة في جهازك فقط).</p>
+                            </div>
+                            <button onclick="clearSavedPartners()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                                مسح قائمة المقارنة
                             </button>
                         </div>
+                        <div id="partnerComparisonContainer" class="overflow-x-auto"></div>
                     </div>
                 </div>
 
@@ -1139,7 +1416,7 @@
                     <div class="mt-4 flex flex-col sm:flex-row gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <div class="relative flex-1">
                             <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400"></i>
-                            <input type="text" id="globalSearchInput" oninput="runGlobalSearch()" placeholder="اكتب أي مصطلح (مثال: ORCID، Scopus، منح، DOAJ، Q1، فولبرايت، بحار)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-psu-teal">
+                            <input type="text" id="globalSearchInput" oninput="runGlobalSearch()" placeholder="اكتب أي مصطلح (مثال: ORCID، Scopus، منح، DOAJ، Q1، فولبرايت، بحار، تقييم شريك)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-psu-teal">
                         </div>
                         <select id="globalCategoryFilter" onchange="runGlobalSearch()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                             <option value="ALL">جميع أقسام الدليل</option>
@@ -1170,15 +1447,15 @@
 
                         <div class="flex flex-wrap gap-2 text-xs">
                             <button onclick="askAssistant('كيف أبدأ التعاون البحثي الدولي؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أبدأ التعاون البحثي الدولي؟</button>
+                            <button onclick="askAssistant('كيف أقيّم شريكًا بحثيًا قبل مراسلته؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أقيّم شريكًا بحثيًا قبل مراسلته؟</button>
                             <button onclick="askAssistant('كيف أتحقق من أن المجلة غير مفترسة؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أتحقق من أن المجلة غير مفترسة؟</button>
                             <button onclick="askAssistant('ما الفرق بين Q1 و Q2؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">ما الفرق بين Q1 و Q2؟</button>
                             <button onclick="askAssistant('ما هي أهم منصات المنح والتمويل؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">ما هي أهم منصات المنح والتمويل؟</button>
-                            <button onclick="askAssistant('كيف أوحد اسمي وانتمائي لجامعة بورسعيد؟')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">كيف أوحد اسمي وانتمائي لجامعة بورسعيد؟</button>
                         </div>
 
                         <div id="assistantAnswerBox" class="p-4 rounded-xl bg-white text-slate-800 text-xs sm:text-sm leading-relaxed border-r-4 border-teal-500">
                             <strong>اختر أحد الأسئلة أعلاه لعرض الإرشادات العملية:</strong>
-                            <p class="text-slate-600 mt-1">يوفر لك هذا المساعد إجابات سريعة وموثقة حول بناء الشراكات، المنح، فحص المجلات، واستخدام ORCID.</p>
+                            <p class="text-slate-600 mt-1">يوفر لك هذا المساعد إجابات سريعة وموثقة حول بناء الشراكات، تقييم الشركاء، المنح، فحص المجلات، واستخدام ORCID.</p>
                         </div>
                     </div>
                 </div>
@@ -1236,13 +1513,12 @@
     <!-- JAVASCRIPT: COMPLETE DATA & INTERACTIVE ENGINE            -->
     <!-- ========================================================= -->
     <script>
-        // 1. CLOUD SYNC & SECURITY CONFIGURATION (Zero hardcoded secrets)
+        // 1. CLOUD SYNC & SECURITY CONFIGURATION
         let cloudApiUrl = localStorage.getItem("psu_guide_cloud_api_url") || "https://script.google.com/macros/s/AKfycbzk31P88B9w9K0N_yP-Z-C-3tD4z0q-vM1B0lF82b4k5C_hY-F_9wR-L8pT7W0-yJ4s/exec";
         let adminSessionToken = sessionStorage.getItem("psu_admin_session_token") || "";
         let failedLoginAttempts = 0;
         let loginLockoutUntil = 0;
 
-        // دالة تعقيم النصوص لمنع ثغرات XSS عند عرض بيانات سحابية خارجية
         function escapeHTML(str) {
             if (str === null || str === undefined) return "";
             return String(str)
@@ -1256,7 +1532,7 @@
         function sanitizeUrl(url) {
             const clean = String(url || "").trim();
             if (/^https?:\/\//i.test(clean)) return clean;
-            return "#";
+            return "";
         }
 
         let liveUpdatesStore = [
@@ -1397,17 +1673,56 @@
             }
         ];
 
-        const partnerCriteriaList = [
-            "ينشر الباحث أبحاثًا حديثة (خلال آخر سنتين) في مجلات مفهرسة وموثوقة.",
-            "يوجد تكامل واضح بين تخصصه ومنهجياته وبين موضوعك البحثي.",
-            "يمتلك ملف ORCID أو Scopus محدّثًا وانتماءً مؤسسيًا واضحًا.",
-            "لديه سجل سابق في التعاون البحثي الدولي أو الإشراف على باحثين زائرين.",
-            "ينتمي إلى مختبر أو مجموعة بحثية نشطة ذات بنية تحتية متميزة.",
-            "أبحاثه متوافقة مع أولويات التنمية المستدامة أو التحديات التطبيقية المشتركة.",
-            "لا ينشر في مجلات مشبوهة أو مفترسة (Predatory Journals).",
-            "تتوفر لديه بيانات أو أدوات تقنية تكمل ما لديك في جامعة بورسعيد.",
-            "أسلوبه العلمي ومنهجيته منشورة بشفافية وإتاحة للبيانات.",
-            "توجد فرص تمويل ثنائية أو إقليمية تجمع مصر بدولته."
+        // 8 Weighted Criteria for Partner Evaluation (100 Points Total)
+        const partnerEvaluationCriteria = [
+            {
+                id: "c1",
+                title: "1. التوافق العلمي والبحثي",
+                weight: 25,
+                desc: "مدى توافق تخصص الشريك وأبحاثه واهتماماته مع موضوع البحث المقترح."
+            },
+            {
+                id: "c2",
+                title: "2. الخبرة والتخصص العلمي",
+                weight: 20,
+                desc: "الخبرة العلمية والتخصصية ومدى امتلاك الشريك للخبرات والمنهجيات المطلوبة لإنجاز المشروع."
+            },
+            {
+                id: "c3",
+                title: "3. الإنتاج البحثي الحديث والمرتبط بالموضوع",
+                weight: 15,
+                desc: "مراجعة الأبحاث المنشورة حديثًا ومدى ارتباطها بموضوع التعاون، مع مراعاة طبيعة التخصص وعدم الاعتماد فقط على العدد."
+            },
+            {
+                id: "c4",
+                title: "4. التحقق من الهوية والانتماء المؤسسي",
+                weight: 10,
+                desc: "التحقق من انتماء الباحث الفعلي للمؤسسة المذكورة عبر صفحة الجامعة الرسمية أو ORCID أو Scopus."
+            },
+            {
+                id: "c5",
+                title: "5. الخبرة في التعاون البحثي الدولي",
+                weight: 10,
+                desc: "الخبرات السابقة في المشروعات المشتركة، النشر الدولي المشترك، أو الإشراف والتبادل الأكاديمي."
+            },
+            {
+                id: "c6",
+                title: "6. توافق أهداف التعاون وإمكانياته",
+                weight: 10,
+                desc: "مدى ملاءمة إمكانات الشريك وبيئته البحثية لنوع التعاون المطلوب (نشر، إشراف، منحة، زيارة)."
+            },
+            {
+                id: "c7",
+                title: "7. سهولة التواصل المهني",
+                weight: 5,
+                desc: "توافر بريد إلكتروني جامعي رسمي أو صفحة اتصال مؤسسية موثوقة."
+            },
+            {
+                id: "c8",
+                title: "8. الموثوقية المهنية والالتزام بالأخلاقيات",
+                weight: 5,
+                desc: "وضوح السجل المهني والنشر في قنوات علمية رصينة وموثقة."
+            }
         ];
 
         const fundingProgramsData = [
@@ -1712,7 +2027,7 @@
             const titlesMap = {
                 'section-home': 'الصفحة الرئيسية',
                 'section-updates': 'آخر تحديثات الدليل ونظام المتابعة الأسبوعية',
-                'section-journey': 'رحلة الباحث نحو التعاون البحثي الدولي',
+                'section-journey': 'رحلة الباحث وتقييم الشريك البحثي المحتمل',
                 'section-opportunities': 'فرص التعاون البحثي والمنح والتمويل',
                 'section-open-resources': 'مصادر البحث العلمي المفتوحة',
                 'section-identity': 'الهوية الأكاديمية والتواصل العلمي الدولي',
@@ -1734,6 +2049,11 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openPartnerEvaluatorDirectly() {
+            navigateTo('section-journey');
+            selectJourneyStep(3);
         }
 
         function goBack() {
@@ -1850,16 +2170,10 @@
                 if (!response.ok) throw new Error("Network response was not ok");
                 const data = await response.json();
 
-                if (data && data.error) {
-                    throw new Error(data.error);
-                }
+                if (data && data.error) throw new Error(data.error);
 
-                if (data && data.items && data.items.length > 0) {
-                    liveUpdatesStore = data.items;
-                }
-                if (data && data.logs && data.logs.length > 0) {
-                    updateLogsStore = data.logs;
-                }
+                if (data && data.items && data.items.length > 0) liveUpdatesStore = data.items;
+                if (data && data.logs && data.logs.length > 0) updateLogsStore = data.logs;
                 if (data && data.lastSuccessfulSync) {
                     syncLabel.textContent = data.lastSuccessfulSync + " (توقيت شرق أوروبا الرسمي)";
                     document.getElementById('adminLastSyncStat').textContent = data.lastSuccessfulSync;
@@ -1907,7 +2221,7 @@
                         <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">ينتهي في: ${escapeHTML(u.deadline)}</span>
                         <div class="font-extrabold text-psu-navy mt-1">${escapeHTML(u.title)}</div>
                     </div>
-                    <a href="${sanitizeUrl(u.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold shrink-0">التفاصيل</a>
+                    <a href="${sanitizeUrl(u.url) || '#'}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold shrink-0">التفاصيل</a>
                 </div>
             `).join('');
         }
@@ -1959,7 +2273,7 @@
                                 <span>المصدر: <strong>${escapeHTML(item.sourceType)}</strong> (${escapeHTML(item.trustLevel)})</span>
                                 <span>آخر تحقق: <strong class="en-text">${escapeHTML(item.updatedAt || item.pubDate)}</strong> | الموعد: <strong>${escapeHTML(item.deadline)}</strong></span>
                             </div>
-                            <a href="${sanitizeUrl(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-4 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-bold transition gap-1.5">
+                            <a href="${sanitizeUrl(item.url) || '#'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-4 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-bold transition gap-1.5">
                                 <span>فتح الرابط الرسمي للمصدر</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
@@ -1983,7 +2297,6 @@
             }
         }
 
-        // التحقق الأمني من رمز الإدارة عبر الخادم (Server-Side Verification) مع حماية ضد التخمين
         async function unlockAdminPanel() {
             const errEl = document.getElementById('adminPassError');
             const btn = document.getElementById('btnUnlockAdmin');
@@ -2101,7 +2414,474 @@
             `).join('');
         }
 
-        // 6. INTERACTIVE COMPONENTS RENDERING
+        // 6. RESEARCH PARTNER EVALUATION ENGINE (100-POINT SYSTEM + CONFIDENCE)
+        let lastEvaluatedPartnerObj = null;
+        let savedPartnersList = [];
+        try {
+            savedPartnersList = JSON.parse(localStorage.getItem("psu_evaluated_partners_v1") || "[]");
+        } catch (e) {
+            savedPartnersList = [];
+        }
+
+        function renderPartnerCriteriaMatrix() {
+            const grid = document.getElementById('partnerCriteriaMatrixGrid');
+            if (!grid) return;
+
+            grid.innerHTML = partnerEvaluationCriteria.map(c => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-psu-navy">${c.title}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-psu-blue text-[11px] font-extrabold shrink-0">الوزن: ${c.weight} نقطة</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+                        <select id="pe-score-${c.id}" onchange="updateSingleCriterionPreview('${c.id}', ${c.weight})" class="flex-1 p-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:border-psu-teal focus:outline-none">
+                            <option value="0">0 = لا توجد معلومات أو أدلة</option>
+                            <option value="1">1 = ضعيف جدًا</option>
+                            <option value="2">2 = ضعيف</option>
+                            <option value="3" selected>3 = متوسط</option>
+                            <option value="4">4 = جيد</option>
+                            <option value="5">5 = ممتاز</option>
+                        </select>
+                        <span id="pe-pts-${c.id}" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-psu-teal shrink-0">
+                            ${(c.weight * 3 / 5).toFixed(1)} / ${c.weight}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateSingleCriterionPreview(cid, weight) {
+            const val = parseFloat(document.getElementById(`pe-score-${cid}`).value || "0");
+            const pts = (weight * val) / 5;
+            document.getElementById(`pe-pts-${cid}`).textContent = `${Number.isInteger(pts) ? pts : pts.toFixed(1)} / ${weight}`;
+        }
+
+        function fillSamplePartnerDemo() {
+            document.getElementById('peName').value = "Prof. Dr. Henrik Lindqvist";
+            document.getElementById('peInstitution').value = "Chalmers University of Technology";
+            document.getElementById('peCountry').value = "السويد (Sweden)";
+            document.getElementById('peMainField').value = "الهندسة البحرية وحماية البيئة الساحلية";
+            document.getElementById('peSubFields').value = "الموانئ الخضراء، تقليل انبعاثات السفن، النمذجة البحرية";
+            document.getElementById('peProjectTopic').value = "تطوير مؤشرات الاستدامة البيئية للموانئ الذكية وتقليل الانبعاثات البحرية في شرق المتوسط";
+            document.getElementById('peCollabType').value = "بحث مشترك (Joint Research)";
+            document.getElementById('peUrlOfficial').value = "https://www.chalmers.se/en/";
+            document.getElementById('peUrlOrcid').value = "https://orcid.org/0000-0002-1825-0097";
+            document.getElementById('peUrlScholar').value = "https://scholar.google.com/";
+            document.getElementById('peUrlScopus').value = "";
+            document.getElementById('peUrlWos').value = "";
+            document.getElementById('peNotes').value = "منسق لمشروعات بحثية ممولة من Horizon Europe وبريده الجامعي الرسمي متاح على صفحة القسم.";
+
+            const demoScores = { c1: 5, c2: 4, c3: 4, c4: 5, c5: 4, c6: 4, c7: 5, c8: 4 };
+            Object.keys(demoScores).forEach(k => {
+                const sel = document.getElementById(`pe-score-${k}`);
+                if (sel) {
+                    sel.value = demoScores[k];
+                    const w = partnerEvaluationCriteria.find(item => item.id === k).weight;
+                    updateSingleCriterionPreview(k, w);
+                }
+            });
+            showToast("تمت تعبئة نموذج تجريبي لشريك بحثي — اضغط «ابدأ تقييم الشريك» لعرض التقرير.");
+        }
+
+        function resetPartnerForm() {
+            ['peName', 'peInstitution', 'peCountry', 'peMainField', 'peSubFields', 'peProjectTopic',
+             'peUrlOfficial', 'peUrlOrcid', 'peUrlScholar', 'peUrlScopus', 'peUrlWos', 'peNotes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            partnerEvaluationCriteria.forEach(c => {
+                const sel = document.getElementById(`pe-score-${c.id}`);
+                if (sel) {
+                    sel.value = "0";
+                    updateSingleCriterionPreview(c.id, c.weight);
+                }
+            });
+            document.getElementById('partnerEvaluationReportBox').classList.add('hidden');
+            document.getElementById('peValidationError').classList.add('hidden');
+            showToast("تم مسح البيانات وبدء نموذج تقييم جديد.");
+        }
+
+        function runPartnerEvaluation() {
+            const name = document.getElementById('peName').value.trim();
+            const institution = document.getElementById('peInstitution').value.trim();
+            const country = document.getElementById('peCountry').value.trim() || "غير محدد";
+            const mainField = document.getElementById('peMainField').value.trim();
+            const subFields = document.getElementById('peSubFields').value.trim();
+            const projectTopic = document.getElementById('peProjectTopic').value.trim();
+            const collabType = document.getElementById('peCollabType').value;
+            const notes = document.getElementById('peNotes').value.trim();
+
+            const errBox = document.getElementById('peValidationError');
+            if (!name || !institution || !mainField || !projectTopic) {
+                errBox.textContent = "يرجى إدخال البيانات الأساسية الأربعة (اسم الشريك، الجامعة/المؤسسة، التخصص الرئيسي، وموضوع المشروع المقترح).";
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+
+            // التحقق من الروابط المدخلة (بدون اشتراط وجودها جميعًا)
+            const rawLinks = [
+                { label: "الصفحة الرسمية", val: document.getElementById('peUrlOfficial').value.trim() },
+                { label: "ORCID", val: document.getElementById('peUrlOrcid').value.trim() },
+                { label: "Google Scholar", val: document.getElementById('peUrlScholar').value.trim() },
+                { label: "Scopus", val: document.getElementById('peUrlScopus').value.trim() },
+                { label: "Web of Science", val: document.getElementById('peUrlWos').value.trim() }
+            ];
+
+            const validLinks = [];
+            const invalidLinks = [];
+            rawLinks.forEach(l => {
+                if (!l.val) return;
+                const clean = sanitizeUrl(l.val);
+                if (clean) validLinks.push({ label: l.label, url: clean });
+                else invalidLinks.push(l.label);
+            });
+
+            // احتساب النقاط لكل معيار من 100
+            let totalScore = 0;
+            let unknownCriteriaCount = 0;
+            let lowScoreCriteriaCount = 0;
+            const breakdown = [];
+            const strengths = [];
+            const gaps = [];
+
+            if (invalidLinks.length > 0) {
+                gaps.push(`تنبيه تنسيق رابط: الرابط المدخل لـ (${invalidLinks.join("، ")}) غير مكتمل (يجب أن يبدأ بـ https://).`);
+            }
+
+            partnerEvaluationCriteria.forEach(c => {
+                const rating = parseInt(document.getElementById(`pe-score-${c.id}`).value || "0", 10);
+                const earned = (c.weight * rating) / 5;
+                totalScore += earned;
+
+                breakdown.push({
+                    id: c.id,
+                    title: c.title,
+                    weight: c.weight,
+                    rating: rating,
+                    earned: earned
+                });
+
+                if (rating === 0) {
+                    unknownCriteriaCount++;
+                    gaps.push(`لا توجد معلومات متاحة حول «${c.title.replace(/^\d+\.\s*/, '')}» — يُنصح بالتحقق منها قبل الجزم بالنتيجة.`);
+                } else if (rating <= 2) {
+                    lowScoreCriteriaCount++;
+                    gaps.push(`مؤشر منخفض (${rating}/5) في «${c.title.replace(/^\d+\.\s*/, '')}» — يحتاج إلى مراجعة دقيقة لمدى ملاءمته لمتطلبات مشروعك.`);
+                } else if (rating >= 4) {
+                    const evidenceNote = validLinks.length > 0 ? ` (مدعوم بالروابط المرفقة: ${validLinks.map(v => v.label).join("، ")})` : " (وفق تقييمك للبيانات المتاحة)";
+                    strengths.push(`أداء مرتفع (${rating}/5 — ${earned} من ${c.weight} نقطة) في «${c.title.replace(/^\d+\.\s*/, '')}»${evidenceNote}.`);
+                }
+            });
+
+            totalScore = Math.round(totalScore * 10) / 10;
+
+            // تصنيف النتيجة النهائية (4 مستويات)
+            let tierBadge = "";
+            let tierColorClass = "";
+            let tierDesc = "";
+            if (totalScore >= 85) {
+                tierBadge = "🟢 شريك مناسب جدًا مبدئيًا";
+                tierColorClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
+                tierDesc = "المؤشرات تشير إلى توافق قوي جدًا، ويمكن التفكير في التواصل معه بعد استكمال التحقق النهائي من المعلومات.";
+            } else if (totalScore >= 70) {
+                tierBadge = "🔵 شريك مناسب";
+                tierColorClass = "bg-blue-50 border-blue-300 text-blue-950";
+                tierDesc = "يوجد توافق جيد مع أهداف المشروع، مع وجود بعض النقاط التي يُنصح بمراجعتها قبل بدء التواصل.";
+            } else if (totalScore >= 50) {
+                tierBadge = "🟠 شريك محتمل يحتاج إلى مزيد من التحقق";
+                tierColorClass = "bg-amber-50 border-amber-300 text-amber-950";
+                tierDesc = "يوجد قدر معقول من التوافق، ولكن توجد معلومات أو جوانب غير مكتملة تحتاج إلى استكمال البحث عنها.";
+            } else {
+                tierBadge = "🔴 توافق محدود وفق البيانات المتاحة";
+                tierColorClass = "bg-rose-50 border-rose-300 text-rose-950";
+                tierDesc = "قد يكون من الأفضل مراجعة اختيار الشريك أو البحث عن بدائل أكثر ارتباطًا باحتياجات مشروعك قبل اتخاذ القرار.";
+            }
+
+            // حساب مؤشر «مستوى الثقة في المعلومات» بشكل مستقل عن الدرجة!
+            let confidenceLevel = "";
+            let confidenceColor = "";
+            let confidenceNote = "";
+            const verifiedProfileCount = validLinks.length;
+
+            if (unknownCriteriaCount === 0 && verifiedProfileCount >= 2) {
+                confidenceLevel = "ثقة مرتفعة";
+                confidenceColor = "bg-emerald-100 text-emerald-900 border-emerald-300";
+                confidenceNote = `معظم البيانات مدعومة بمصادر رسمية/أكاديمية واضحة (${verifiedProfileCount} روابط موثقة) ولا توجد معايير مجهولة.`;
+            } else if (unknownCriteriaCount <= 2 && (verifiedProfileCount >= 1 || unknownCriteriaCount === 0)) {
+                confidenceLevel = "ثقة متوسطة";
+                confidenceColor = "bg-amber-100 text-amber-900 border-amber-300";
+                confidenceNote = `توجد بيانات جيدة (${verifiedProfileCount} روابط مرفقة)، لكن هناك (${unknownCriteriaCount}) معيارًا بلا معلومات مؤكدة.`;
+            } else {
+                confidenceLevel = "ثقة منخفضة";
+                confidenceColor = "bg-rose-100 text-rose-900 border-rose-300";
+                confidenceNote = `بيانات غير كافية (${unknownCriteriaCount} معايير بلا معلومات، و${verifiedProfileCount} روابط موثقة). يجب التمييز بين «عدم توفر البيانات» و«ضعف الباحث».`;
+            }
+
+            // التوصية النهائية وخطوات العمل
+            let recommendationTitle = "";
+            let recommendationReason = "";
+            let nextSteps = [];
+
+            if (totalScore >= 75 && confidenceLevel === "ثقة مرتفعة") {
+                recommendationTitle = "التواصل مع الشريك";
+                recommendationReason = "حقق الشريك درجة توافق مرتفعة مدعومة بمصادر أكاديمية موثقة تبرر الانتقال لمرحلة المراسلة الاحترافية.";
+                nextSteps = [
+                    "مراجعة أحدث ورقتين بحثيتين للشريك للإشارة إليهما بدقة في رسالتك.",
+                    "تحديث ملفك الشخصي في ORCID وGoogle Scholar بالانتماء الموحد لجامعة بورسعيد.",
+                    "إرسال رسالة التواصل الأكاديمية المخصصة أدناه مرفقًا بها ملخص موجز لفكرة التعاون."
+                ];
+            } else if (totalScore >= 55 && confidenceLevel !== "ثقة مرتفعة") {
+                recommendationTitle = "التواصل بعد استكمال بعض المعلومات";
+                recommendationReason = `درجة التوافق (${totalScore}/100) واعدة، لكن مستوى الثقة في المعلومات (${confidenceLevel}) يتطلب استكمال التحقق من المصادر الناقصة قبل المراسلة.`;
+                nextSteps = [
+                    "البحث عن اسم الباحث في OpenAlex وORCID وصفحة جامعته الرسمية لاستكمال البيانات المجهولة.",
+                    "التحقق من البريد الجامعي الرسمي للشريك وتحديث درجات المعايير الناقصة.",
+                    "إرسال رسالة تعريفية استكشافية قصيرة بعد التأكد من تطابق الاهتمام البحثي."
+                ];
+            } else if (totalScore >= 45) {
+                recommendationTitle = "استكمال التحقق قبل اتخاذ القرار";
+                recommendationReason = "توجد فجوات في المعلومات أو تباين جزئي في التخصص؛ يُنصح بمزيد من الفحص قبل تخصيص وقت للتواصل.";
+                nextSteps = [
+                    "فحص سجل النشر الحديث للشريك خلال آخر سنتين عبر Scopus أو Google Scholar.",
+                    "مقارنة هذا الشريك مع باحثين آخرين في نفس التخصص باستخدام أداة المقارنة أدناه.",
+                    "اتخاذ القرار النهائي بناءً على مدى توفر تكامل حقيقي في المنهجية أو البيانات."
+                ];
+            } else {
+                recommendationTitle = "البحث عن شريك آخر أكثر توافقًا";
+                recommendationReason = "المؤشرات المتاحة تُظهر توافقًا محدودًا مع موضوع مشروعك البحثي أو نوع التعاون المطلوب.";
+                nextSteps = [
+                    "استخدام منصات OpenAlex أو Elsevier LeapSpace للبحث بالكلمات المفتاحية الدقيقة لمشروعك.",
+                    "مراجعة قسم «دليل التخصصات» بالمنصة لاختيار كلمات مفتاحية دولية أكثر دقة.",
+                    "تقييم مرشحين جدد ومقارنتهم موضوعيًا قبل بدء المراسلات."
+                ];
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("لم يتم تسجيل مؤشرات مرتفعة (4 أو 5) بعد؛ قد يعود ذلك لنقص البيانات المتاحة حاليًا عن الشريك.");
+            }
+            if (gaps.length === 0) {
+                gaps.push("تم استيفاء جميع المعايير الثمانية ببيانات واضحة ومؤشرات إيجابية.");
+            }
+
+            // حفظ الكائن للاستخدام في المقارنة والنسخ
+            lastEvaluatedPartnerObj = {
+                id: "PE-" + Date.now(),
+                name,
+                institution,
+                country,
+                mainField,
+                subFields,
+                projectTopic,
+                collabType,
+                validLinks,
+                totalScore,
+                tierBadge,
+                confidenceLevel,
+                recommendationTitle,
+                breakdown,
+                evaluatedAt: new Date().toLocaleDateString('ar-EG')
+            };
+
+            // تعبئة واجهة التقرير
+            const linksHtml = validLinks.length > 0
+                ? validLinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-psu-blue border border-blue-200 text-[11px] font-bold inline-flex items-center gap-1">${escapeHTML(l.label)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>`).join('')
+                : `<span class="text-[11px] text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">لم تُرفق روابط أكاديمية (تم التقييم يدويًا)</span>`;
+
+            document.getElementById('peReportHeaderCards').innerHTML = `
+                <div class="lg:col-span-6 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <span class="text-[11px] font-bold text-psu-blue">1. بطاقة تعريف الشريك المحتمل</span>
+                    <h4 class="text-lg font-extrabold text-psu-navy">${escapeHTML(name)}</h4>
+                    <div class="text-xs text-slate-700 space-y-1">
+                        <div><strong>المؤسسة:</strong> ${escapeHTML(institution)} (${escapeHTML(country)})</div>
+                        <div><strong>التخصص الرئيسي:</strong> ${escapeHTML(mainField)} ${subFields ? `| <strong>الفرعي:</strong> ${escapeHTML(subFields)}` : ''}</div>
+                        <div><strong>نوع التعاون:</strong> ${escapeHTML(collabType)}</div>
+                        <div><strong>المشروع المقترح:</strong> ${escapeHTML(projectTopic)}</div>
+                    </div>
+                    <div class="pt-2 flex flex-wrap gap-1.5">${linksHtml}</div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-5 rounded-2xl border ${tierColorClass} flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold opacity-80">2. درجة ملاءمة الشريك</span>
+                            <div class="text-3xl font-extrabold mt-1">${totalScore} <span class="text-sm font-bold">/ 100</span></div>
+                            <div class="text-xs font-extrabold mt-2">${tierBadge}</div>
+                        </div>
+                        <p class="text-[11px] mt-2 leading-relaxed">${tierDesc}</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border ${confidenceColor} flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold opacity-80">مستوى الثقة في المعلومات</span>
+                            <div class="text-xl font-extrabold mt-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-check"></i>
+                                <span>${confidenceLevel}</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] mt-2 leading-relaxed">${confidenceNote}</p>
+                    </div>
+                </div>
+            `;
+
+            // رسم المخطط المرئي للمعايير
+            document.getElementById('peCriteriaBarsContainer').innerHTML = breakdown.map(b => {
+                const pct = Math.round((b.earned / b.weight) * 100);
+                const barColor = b.rating === 0 ? "bg-slate-400" : (pct >= 80 ? "bg-emerald-500" : (pct >= 60 ? "bg-psu-blue" : "bg-amber-500"));
+                return `
+                    <div class="space-y-1 text-xs">
+                        <div class="flex items-center justify-between font-bold">
+                            <span class="text-slate-700">${b.title}</span>
+                            <span class="text-psu-navy">${Number.isInteger(b.earned) ? b.earned : b.earned.toFixed(1)} / ${b.weight} نقطة ${b.rating === 0 ? '<span class="text-[10px] text-amber-700">(غير متوفر)</span>' : ''}</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('peStrengthsList').innerHTML = strengths.map(s => `<li>${escapeHTML(s)}</li>`).join('');
+            document.getElementById('peGapsList').innerHTML = gaps.map(g => `<li>${escapeHTML(g)}</li>`).join('');
+
+            document.getElementById('peAlignmentSummary').textContent =
+                `يركز مشروعك على «${projectTopic}» ضمن إطار «${collabType}»، بينما يتركز تخصص ${name} في «${mainField}». حصل الشريك على ${totalScore} نقطة مع مستوى ثقة (${confidenceLevel})${notes ? `، مع مراعاة ملاحظتك: ${notes}` : ''}.`;
+
+            document.getElementById('peFinalRecommendationBadge').textContent = recommendationTitle;
+            document.getElementById('peRecommendationReason').textContent = recommendationReason;
+            document.getElementById('peNextStepsList').innerHTML = nextSteps.map(st => `<li>${escapeHTML(st)}</li>`).join('');
+
+            // توليد رسالة التواصل الأكاديمية المخصصة بالإنجليزية + الترجمة العربية
+            const enSubject = `Academic Collaboration Inquiry: ${projectTopic} – Port Said University`;
+            const enBody = `Dear ${name},\n\nI hope this message finds you well.\n\nI am writing to you from Port Said University (Egypt), where my research focuses on areas closely aligned with your work in ${mainField}${subFields ? ` (particularly ${subFields})` : ''}.\n\nI am currently developing a research initiative on "${projectTopic}" and am exploring opportunities for ${collabType}. Given your academic expertise at ${institution}, I believe a collaboration between our teams could produce meaningful scientific outcomes.\n\nIf you are open to this idea, I would be delighted to share a brief concept note or schedule a short online meeting at your convenience.\n\nMy ORCID Profile: [Insert Your ORCID Link]\n\nBest regards,\n[Your Full Name]\n[Your Academic Title], Port Said University, Egypt`;
+
+            const arTranslation = `عزيزي/عزيزتي ${name}،\n\nتحية طيبة من جامعة بورسعيد (مصر).\nأراسلكم نظرًا لتوافق اهتماماتي البحثية مع خبراتكم المتميزة في مجال «${mainField}».\nأعمل حاليًا على مبادرة بحثية حول «${projectTopic}»، وأتطلع إلى استكشاف فرص «${collabType}» مع مجموعتكم البحثية في «${institution}».\nفي حال ترحيبكم بالفكرة، يسعدني مشاركة ملخص موجز للمقترح أو ترتيب لقاء افتراضي قصير في الوقت المناسب لكم.\n\nمع خالص التقدير،\n[اسمك الكامل] – جامعة بورسعيد، مصر`;
+
+            document.getElementById('peGeneratedEmailSubject').textContent = enSubject;
+            document.getElementById('peGeneratedEmailBody').value = enBody;
+            document.getElementById('peArabicEmailTranslation').textContent = arTranslation;
+
+            const reportBox = document.getElementById('partnerEvaluationReportBox');
+            reportBox.classList.remove('hidden');
+            reportBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleArabicEmailPreview() {
+            const enCol = document.getElementById('peEnEmailCol');
+            const arCol = document.getElementById('peArEmailCol');
+            if (arCol.classList.contains('hidden')) {
+                arCol.classList.remove('hidden');
+                enCol.className = "lg:col-span-6 space-y-2";
+            } else {
+                arCol.classList.add('hidden');
+                enCol.className = "lg:col-span-12 space-y-2";
+            }
+        }
+
+        function copyGeneratedOutreachEmail() {
+            const subj = document.getElementById('peGeneratedEmailSubject').textContent.trim();
+            const body = document.getElementById('peGeneratedEmailBody').value;
+            copyToClipboard(`Subject: ${subj}\n\n${body}`, "تم نسخ رسالة التواصل المخصصة بنجاح!");
+        }
+
+        function copyFullEvaluationReport() {
+            if (!lastEvaluatedPartnerObj) return;
+            const p = lastEvaluatedPartnerObj;
+            const lines = [
+                `تقرير تقييم الشريك البحثي المحتمل – جامعة بورسعيد`,
+                `اسم الشريك: ${p.name} | المؤسسة: ${p.institution} (${p.country})`,
+                `التخصص: ${p.mainField} | المشروع: ${p.projectTopic}`,
+                `النتيجة الإجمالية: ${p.totalScore} / 100 (${p.tierBadge})`,
+                `مستوى الثقة في المعلومات: ${p.confidenceLevel}`,
+                `التوصية النهائية: ${p.recommendationTitle}`,
+                `--- تفصيل المعايير ---`,
+                ...p.breakdown.map(b => `- ${b.title}: ${b.earned}/${b.weight}`)
+            ].join('\n');
+            copyToClipboard(lines, "تم نسخ ملخص تقرير التقييم بالكامل!");
+        }
+
+        function savePartnerToComparison() {
+            if (!lastEvaluatedPartnerObj) return;
+            // تحديث أو إضافة الشريك في القائمة المحلية
+            const idx = savedPartnersList.findIndex(item => item.name.toLowerCase() === lastEvaluatedPartnerObj.name.toLowerCase());
+            if (idx >= 0) savedPartnersList[idx] = lastEvaluatedPartnerObj;
+            else savedPartnersList.push(lastEvaluatedPartnerObj);
+
+            localStorage.setItem("psu_evaluated_partners_v1", JSON.stringify(savedPartnersList));
+            renderPartnerComparisonTable();
+            showToast("تم حفظ تقييم الشريك محليًا في جهازك وإضافته لجدول المقارنة!");
+        }
+
+        function clearSavedPartners() {
+            savedPartnersList = [];
+            localStorage.removeItem("psu_evaluated_partners_v1");
+            renderPartnerComparisonTable();
+            showToast("تم مسح قائمة المقارنة المحفوظة محليًا.");
+        }
+
+        function renderPartnerComparisonTable() {
+            const container = document.getElementById('partnerComparisonContainer');
+            if (!container) return;
+
+            if (!savedPartnersList || savedPartnersList.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 text-center">لم تقم بحفظ أي شركاء للمقارنة بعد. بعد تقييم أي شريك، اضغط على زر <strong>«إضافة للمقارنة وحفظ محليًا»</strong> لعرض المقارنة جنبًا إلى جنب هنا.</div>`;
+                return;
+            }
+
+            const headerCols = savedPartnersList.map(p => `
+                <th class="p-3 text-right min-w-[200px] border-r border-blue-800">
+                    <div class="font-extrabold text-sm text-white">${escapeHTML(p.name)}</div>
+                    <div class="text-[11px] text-sky-200 font-normal">${escapeHTML(p.institution)}</div>
+                </th>
+            `).join('');
+
+            const criteriaRows = partnerEvaluationCriteria.map((c, idx) => {
+                const cells = savedPartnersList.map(p => {
+                    const item = p.breakdown[idx];
+                    const scoreTxt = item ? `${item.earned} / ${c.weight}` : '-';
+                    const noteTxt = (item && item.rating === 0) ? ' (بيانات غير متوفرة)' : '';
+                    return `<td class="p-2.5 border-r border-slate-200 font-semibold">${scoreTxt}<span class="text-[10px] text-amber-700">${noteTxt}</span></td>`;
+                }).join('');
+                return `<tr class="hover:bg-slate-50"><td class="p-2.5 font-bold text-slate-700 bg-slate-100/70">${c.title}</td>${cells}</tr>`;
+            }).join('');
+
+            container.innerHTML = `
+                <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden bg-white">
+                    <thead class="bg-psu-navy text-white">
+                        <tr>
+                            <th class="p-3 min-w-[180px]">وجه المقارنة / المعيار</th>
+                            ${headerCols}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <td class="p-2.5 font-bold bg-slate-100/70">التخصص الرئيسي</td>
+                            ${savedPartnersList.map(p => `<td class="p-2.5 border-r border-slate-200">${escapeHTML(p.mainField)}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-2.5 font-bold bg-slate-100/70">نوع التعاون</td>
+                            ${savedPartnersList.map(p => `<td class="p-2.5 border-r border-slate-200">${escapeHTML(p.collabType)}</td>`).join('')}
+                        </tr>
+                        ${criteriaRows}
+                        <tr class="bg-blue-50/70 font-extrabold">
+                            <td class="p-3 text-psu-navy">النتيجة الاسترشادية ومستوى الثقة</td>
+                            ${savedPartnersList.map(p => `
+                                <td class="p-3 border-r border-slate-200">
+                                    <div class="text-psu-navy">${p.totalScore} / 100 (${escapeHTML(p.tierBadge)})</div>
+                                    <div class="text-[11px] text-teal-800 mt-0.5">مستوى الثقة: ${escapeHTML(p.confidenceLevel)}</div>
+                                    <div class="text-[11px] text-amber-800 mt-0.5">التوصية: ${escapeHTML(p.recommendationTitle)}</div>
+                                </td>
+                            `).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // 7. OTHER INTERACTIVE COMPONENTS RENDERING
         function selectJourneyStep(stepNum) {
             document.querySelectorAll('.journey-btn').forEach(b => {
                 b.classList.remove('tab-active');
@@ -2147,39 +2927,6 @@
                     </a>
                 </div>
             `).join('');
-        }
-
-        function renderPartnerChecklist() {
-            const container = document.getElementById('partnerChecklistContainer');
-            container.innerHTML = partnerCriteriaList.map((item, idx) => `
-                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 cursor-pointer text-xs">
-                    <input type="checkbox" onchange="calculatePartnerScore()" class="partner-chk mt-0.5 rounded text-psu-teal focus:ring-psu-teal" id="pchk-${idx}">
-                    <span class="text-slate-700 font-semibold">${item}</span>
-                </label>
-            `).join('');
-        }
-
-        function calculatePartnerScore() {
-            const total = partnerCriteriaList.length;
-            const checked = document.querySelectorAll('.partner-chk:checked').length;
-            document.getElementById('partnerScoreValue').textContent = `${checked} / ${total}`;
-
-            const label = document.getElementById('partnerScoreLabel');
-            const advice = document.getElementById('partnerScoreAdvice');
-
-            if (checked >= 8) {
-                label.textContent = "شريك استراتيجي مثالي (درجة ملاءمة مرتفعة جدًا)";
-                label.className = "text-xs text-emerald-300 mt-2 font-extrabold";
-                advice.textContent = "هذا الشريك يحقق أعلى معايير الموثوقية والتكامل العلمي. يُنصح بالبدء فورًا بإرسال رسالة تعريفية احترافية.";
-            } else if (checked >= 5) {
-                label.textContent = "شريك واعد (درجة ملاءمة جيدة)";
-                label.className = "text-xs text-amber-300 mt-2 font-extrabold";
-                advice.textContent = "تتوفر مقومات جيدة للتعاون؛ تأكد من استكمال النقاط المتبقية ووضوح الأدوار قبل بدء المشروع.";
-            } else {
-                label.textContent = "يحتاج إلى مزيد من التحقق والبحث";
-                label.className = "text-xs text-rose-300 mt-2 font-extrabold";
-                advice.textContent = "يُفضل فحص سجل النشر الحديث للشريك عبر OpenAlex أو Scopus قبل مراسلته.";
-            }
         }
 
         function switchOppTab(tab) {
@@ -2324,9 +3071,7 @@
 
         function copyTemplateById(id) {
             const el = document.getElementById(id);
-            if (el) {
-                copyToClipboard(el.value || el.textContent, "تم نسخ نص الرسالة بعد التعديل بنجاح!");
-            }
+            if (el) copyToClipboard(el.value || el.textContent, "تم نسخ نص الرسالة بعد التعديل بنجاح!");
         }
 
         function renderPublishingSection() {
@@ -2414,9 +3159,16 @@
             `).join('');
         }
 
-        // 7. GLOBAL SEARCH & RULE-BASED RESEARCH ASSISTANT
+        // 8. GLOBAL SEARCH & RULE-BASED RESEARCH ASSISTANT
         function buildGlobalSearchIndex() {
-            const index = [];
+            const index = [
+                {
+                    cat: "اكتشاف الباحثين",
+                    title: "أداة تقييم الشريك البحثي المحتمل (100 نقطة)",
+                    desc: "تقييم مدى توافق الشريك الدولي وخبرته وإنتاجه العلمي ومستوى الثقة في البيانات مع توليد رسالة تواصل مخصصة.",
+                    actionFn: "openPartnerEvaluatorDirectly()"
+                }
+            ];
             fundingProgramsData.forEach(f => index.push({ cat: "المنح والتمويل", title: f.name, desc: f.desc + " (" + f.org + ")", url: f.siteUrl }));
             researcherToolsData.forEach(t => index.push({ cat: "اكتشاف الباحثين", title: t.name, desc: t.desc, url: t.url }));
             openResourcesData.forEach(r => index.push({ cat: "المصادر المفتوحة", title: r.name, desc: r.desc, url: r.url }));
@@ -2454,25 +3206,33 @@
                 resultsBox.innerHTML = `
                     <div class="col-span-2 p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-1">
                         <div class="text-sm font-extrabold text-amber-900">لم يتم العثور على نتائج مطابقة لعبارة البحث</div>
-                        <p class="text-xs text-slate-600">جرّب استخدام كلمات مفتاحية أكثر عمومية (مثل: منح، ORCID، Scopus، مجلة، بحار) أو اختر «جميع أقسام الدليل».</p>
+                        <p class="text-xs text-slate-600">جرّب استخدام كلمات مفتاحية أكثر عمومية (مثل: منح، ORCID، تقييم شريك، Scopus، مجلة، بحار) أو اختر «جميع أقسام الدليل».</p>
                     </div>
                 `;
                 return;
             }
 
-            resultsBox.innerHTML = matches.slice(0, 20).map(m => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                    <div>
-                        <span class="px-2 py-0.5 rounded bg-blue-100 text-psu-blue text-[10px] font-bold">${escapeHTML(m.cat)}</span>
-                        <h4 class="text-sm font-extrabold text-psu-navy mt-1">${escapeHTML(m.title)}</h4>
-                        <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(m.desc)}</p>
+            resultsBox.innerHTML = matches.slice(0, 20).map(m => {
+                let btnHtml = "";
+                if (m.actionFn) {
+                    btnHtml = `<button onclick="${m.actionFn}" class="px-3 py-1.5 rounded-lg bg-psu-teal text-white text-xs font-bold shrink-0">فتح الأداة</button>`;
+                } else if (m.url) {
+                    btnHtml = `<a href="${sanitizeUrl(m.url) || '#'}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-psu-teal text-white text-xs font-bold shrink-0">فتح الرابط</a>`;
+                } else {
+                    btnHtml = `<button onclick="navigateTo('${m.sectionTarget}')" class="px-3 py-1.5 rounded-lg bg-psu-navy text-white text-xs font-bold shrink-0">انتقال</button>`;
+                }
+
+                return `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-blue-100 text-psu-blue text-[10px] font-bold">${escapeHTML(m.cat)}</span>
+                            <h4 class="text-sm font-extrabold text-psu-navy mt-1">${escapeHTML(m.title)}</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(m.desc)}</p>
+                        </div>
+                        ${btnHtml}
                     </div>
-                    ${m.url
-                        ? `<a href="${sanitizeUrl(m.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-psu-teal text-white text-xs font-bold shrink-0">فتح الرابط</a>`
-                        : `<button onclick="navigateTo('${m.sectionTarget}')" class="px-3 py-1.5 rounded-lg bg-psu-navy text-white text-xs font-bold shrink-0">انتقال</button>`
-                    }
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function askAssistant(question) {
@@ -2483,9 +3243,12 @@
                     <ol class="list-decimal pr-5 mt-1.5 space-y-1 text-slate-700">
                         <li>جهّز ملفك البحثي على <strong>ORCID</strong> و<strong>Google Scholar</strong> بالبريد الجامعي الرسمي (<span class="en-text">@psu.edu.eg</span>).</li>
                         <li>استخدم <strong>OpenAlex</strong> أو <strong>LeapSpace</strong> لتحديد الباحثين الأكثر نشرًا في تخصصك الدقيق.</li>
-                        <li>قيّم مدى ملاءمة الشريك عبر مصفوفة الـ 10 معايير في قسم «رحلة الباحث».</li>
-                        <li>أرسل رسالة تعريفية موجزة ومخصصة باستخدام القوالب الجاهزة في قسم «الهوية والتواصل».</li>
+                        <li>قيّم مدى ملاءمة الشريك عبر <strong>أداة تقييم الشريك المحتمل (100 نقطة)</strong> في قسم «رحلة الباحث».</li>
+                        <li>أرسل رسالة تعريفية موجزة ومخصصة باستخدام القوالب الجاهزة.</li>
                     </ol>`,
+                'كيف أقيّم شريكًا بحثيًا قبل مراسلته؟': `
+                    <strong class="text-psu-teal">استخدم أداة «تقييم الشريك البحثي المحتمل» في الخطوة 3 من رحلة الباحث:</strong>
+                    <p class="mt-1 text-slate-700">تتيح لك الأداة إدخال بيانات الشريك وروابطه الأكاديمية (ORCID، Scopus، الصفحة الجامعية) وتقييمه عبر <strong>8 معايير موزونة من 100 نقطة</strong>، مع فصل «عدم توفر البيانات» عن «ضعف المؤشرات» وإصدار <strong>مؤشر ثقة مستقل</strong> ورسالة تواصل مخصصة. <button onclick="openPartnerEvaluatorDirectly()" class="text-psu-blue underline font-bold mr-1">افتح الأداة الآن ←</button></p>`,
                 'كيف أتحقق من أن المجلة غير مفترسة؟': `
                     <strong class="text-rose-800">قاعدة ذهبية لفحص المجلات قبل الإرسال:</strong>
                     <p class="mt-1 text-slate-700">لا تعتمد أبدًا على الروابط المرسلة في رسائل البريد العشوائية، وتحقق مباشرة من استمرار فهرسة المجلة عبر <strong>Scopus Sources</strong> أو <strong>Web of Science Master Journal List</strong> أو <strong>DOAJ</strong>، وطبّق قائمة الفحص المكونة من 15 معيارًا في قسم «النشر الآمن».</p>`,
@@ -2494,19 +3257,17 @@
                     <p class="mt-1 text-slate-700">يمثل <strong>Q1</strong> أعلى 25% من المجلات تأثيرًا ضمن فئة تخصصية محددة، بينما يمثل <strong>Q2</strong> الشريحة من 25% إلى 50%. يجب دائمًا ذكر <strong>سنة التصنيف والفئة التخصصية والمصدر</strong> (Scopus أو Clarivate) لأن تصنيف المجلة قد يختلف من تخصص لآخر ومن سنة لأخرى.</p>`,
                 'ما هي أهم منصات المنح والتمويل؟': `
                     <strong class="text-amber-900">أبرز بوابات التمويل الدولية المتاحة لباحثي جامعة بورسعيد:</strong>
-                    <p class="mt-1 text-slate-700">تُعد <strong>هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)</strong>، وبوابة <strong>EURAXESS</strong>، وبرنامج <strong>Horizon Europe</strong>، وزمالات <strong>MSCA</strong>، ومنح <strong>DAAD</strong> الألمانية، وهيئة <strong>Fulbright Egypt</strong> من أهم المنصات الدائمة التي توفر فرصًا للمشروعات المشتركة والزيارات البحثية.</p>`,
-                'كيف أوحد اسمي وانتمائي لجامعة بورسعيد؟': `
-                    <strong class="text-purple-900">توحيد الانتماء المؤسسي لرفع تصنيف الجامعة:</strong>
-                    <p class="mt-1 text-slate-700">استخدم دائمًا الصيغة الإنجليزية الموحدة في جميع أبحاثك: <span class="en-text font-bold text-psu-navy">Department of [...], Faculty of [...], Port Said University, Port Said, Egypt</span>، واربط حسابك في <strong>Scopus</strong> برقم <strong>ORCID</strong> الخاص بك.</p>`
+                    <p class="mt-1 text-slate-700">تُعد <strong>هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)</strong>، وبوابة <strong>EURAXESS</strong>، وبرنامج <strong>Horizon Europe</strong>، وزمالات <strong>MSCA</strong>، ومنح <strong>DAAD</strong> الألمانية، وهيئة <strong>Fulbright Egypt</strong> من أهم المنصات الدائمة التي توفر فرصًا للمشروعات المشتركة والزيارات البحثية.</p>`
             };
 
             box.innerHTML = answers[question] || `<p>يرجى استخدام محرك البحث أعلاه لاستكشاف جميع أقسام الدليل.</p>`;
         }
 
-        // 8. INITIALIZATION ON PAGE LOAD
+        // 9. INITIALIZATION ON PAGE LOAD
         document.addEventListener("DOMContentLoaded", () => {
             renderResearcherDiscovery();
-            renderPartnerChecklist();
+            renderPartnerCriteriaMatrix();
+            renderPartnerComparisonTable();
             renderFundingPrograms();
             renderCollaborationTypes();
             renderOpenResources();

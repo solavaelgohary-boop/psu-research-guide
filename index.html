@@ -83,7 +83,6 @@
             transform: translateY(-3px);
             box-shadow: 0 12px 24px -8px rgba(15, 41, 74, 0.14);
         }
-        /* إخفاء شريط Google Translate العلوي بالكامل */
         .goog-te-banner-frame.skiptranslate,
         iframe.goog-te-banner-frame,
         .VIpgJd-ZVi9od-ORHb-OEVmcd,
@@ -153,7 +152,6 @@
             margin-right: 0 !important;
             margin-left: 0.375rem !important;
         }
-        /* تنسيقات الطباعة لتقرير تقييم الشريك */
         @media print {
             body * {
                 visibility: hidden;
@@ -183,10 +181,8 @@
     <!-- Top Institutional Header & Sticky Navigation -->
     <header class="sticky top-0 z-50 bg-[#0f294a] text-white shadow-lg border-b-4 border-amber-500">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Top Identity Bar -->
             <div class="flex flex-wrap items-center justify-between py-3 gap-3 border-b border-blue-900/80">
                 <div onclick="navigateTo('section-home')" class="cursor-pointer flex items-center gap-3">
-                    <!-- شعار جامعة بورسعيد الرسمي -->
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 flex items-center justify-center shadow-md border-2 border-amber-400 shrink-0 overflow-hidden">
                         <img src="6A98B44A-05F1-4D0A-BF46-9F52479710DE.png" 
                              onerror="this.onerror=null; this.src='https://psu.edu.eg/wp-content/uploads/2021/01/logo.png';" 
@@ -208,7 +204,6 @@
                     </div>
                 </div>
 
-                <!-- Quick Controls -->
                 <div class="flex items-center gap-2">
                     <button onclick="toggleLanguageMode()" id="langToggleBtn" class="px-3 py-1.5 rounded-lg bg-blue-900/90 hover:bg-blue-800 text-xs font-bold text-white border border-blue-700 transition flex items-center gap-1.5" title="تبديل لغة الواجهة بالكامل بين العربية والإنجليزية">
                         <i class="fa-solid fa-globe text-sky-300"></i>
@@ -226,7 +221,6 @@
                 </div>
             </div>
 
-            <!-- Horizontal Scrollable Section Navigation -->
             <nav aria-label="أقسام الدليل" class="py-2 overflow-x-auto no-scrollbar">
                 <ul class="flex items-center gap-1.5 min-w-max text-xs sm:text-sm font-semibold">
                     <li><button onclick="navigateTo('section-home')" data-target="section-home" class="nav-pill active px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-house text-amber-400"></i> الرئيسية</button></li>
@@ -259,14 +253,13 @@
         </div>
     </div>
 
-    <!-- Main Container (Shows ONE active independent view at a time) -->
+    <!-- Main Container -->
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
 
         <!-- ========================================================= -->
         <!-- VIEW 1: HOME & HERO & OVERVIEW                            -->
         <!-- ========================================================= -->
         <section id="section-home" class="guide-section space-y-8 animate-fadeIn">
-            <!-- Hero Banner -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-[#0a2540] via-[#134e9b] to-[#0284c7] text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-sky-400/30">
                 <div class="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"></div>
                 <div class="absolute right-10 -bottom-24 w-80 h-80 rounded-full bg-cyan-300/15 blur-3xl pointer-events-none"></div>
@@ -289,7 +282,6 @@
                             منصة إرشادية تفاعلية مصممة خصيصًا لأعضاء هيئة التدريس، والهيئة المعاونة، وطلاب الدراسات العليا، والباحثين بجامعة بورسعيد؛ لترشدك خطوة بخطوة من تحديد الفكرة البحثية إلى اكتشاف الشركاء الدوليين وتقييمهم، والوصول إلى المنح والمصادر المفتوحة، والنشر العلمي الآمن.
                         </p>
 
-                        <!-- Quick Global Search in Hero -->
                         <div class="pt-1">
                             <div class="flex flex-col sm:flex-row gap-2 bg-white/15 p-2 rounded-2xl border border-white/25 backdrop-blur-md shadow-lg">
                                 <div class="relative flex-1">
@@ -304,7 +296,6 @@
                             </div>
                         </div>
 
-                        <!-- Primary Action Buttons -->
                         <div class="flex flex-wrap gap-3 pt-1">
                             <button onclick="navigateTo('section-journey')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
                                 <i class="fa-solid fa-rocket"></i> ابدأ رحلتك البحثية الآن
@@ -318,7 +309,6 @@
                         </div>
                     </div>
 
-                    <!-- خريطة التدويل والتعاون البحثي المتحركة -->
                     <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
                         <div class="relative w-72 h-72 sm:w-80 sm:h-80 globe-float flex items-center justify-center">
                             <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-sky-400/30 via-cyan-300/20 to-amber-300/25 blur-xl"></div>
@@ -414,7 +404,7 @@
                         </div>
                         <h4 class="text-lg font-extrabold text-psu-navy mb-1">2. فرص التعاون البحثي والمنح</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            استكشف 10 هيئات ومنصات تمويل دولية كبرى، وتعرّف على 12 نوعًا من برامج التبادل والتمويل البحثي.
+                            استكشف 10 هيئات ومنصات تمويل دولية كبرى، وتعرّف على 12 مسارًا تفاعليًا للتعاون والجهات الداعمة لكل مسار.
                         </p>
                         <span class="text-xs font-bold text-amber-700 flex items-center gap-1">استعراض المنح والهيئات <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
@@ -553,7 +543,6 @@
                     </div>
                 </div>
 
-                <!-- Last Sync Banner -->
                 <div class="mt-4 p-3.5 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
@@ -568,7 +557,6 @@
                     </div>
                 </div>
 
-                <!-- Urgent Deadlines Radar -->
                 <div id="urgentDeadlinesBox" class="mt-5 p-4 rounded-2xl bg-gradient-to-l from-amber-50 to-rose-50/60 border border-amber-200">
                     <div class="flex items-center justify-between mb-2">
                         <h3 class="text-sm font-extrabold text-amber-900 flex items-center gap-2">
@@ -580,7 +568,6 @@
                     <div id="urgentDeadlinesList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
                 </div>
 
-                <!-- Filters for Updates -->
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث في التحديثات:</label>
@@ -620,10 +607,8 @@
                     </div>
                 </div>
 
-                <!-- Updates Cards Grid -->
                 <div id="liveUpdatesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <!-- ADMIN PANEL -->
                 <div id="adminPanelContainer" class="hidden mt-8 pt-6 border-t-2 border-dashed border-slate-300">
                     <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl text-center space-y-4">
                         <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mx-auto">
@@ -730,7 +715,6 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">انتقل بين الخطوات الأربع لتطبيق الإرشادات العملية واستخدام الأدوات التفاعلية المساعدة.</p>
                 </div>
 
-                <!-- Stepper Buttons -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                     <button onclick="selectJourneyStep(1)" id="step-btn-1" class="journey-btn tab-active p-3.5 rounded-2xl border text-right transition">
                         <div class="text-[11px] opacity-80 font-bold">الخطوة الأولى</div>
@@ -812,9 +796,8 @@
                     <div id="researcherDiscoveryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Step 3 Content: COMPREHENSIVE RESEARCH PARTNER EVALUATION TOOL -->
+                <!-- Step 3 Content: RESEARCH PARTNER EVALUATION TOOL -->
                 <div id="journey-panel-3" class="journey-panel hidden space-y-6 animate-fadeIn">
-                    <!-- Tool Header Banner -->
                     <div class="rounded-2xl bg-gradient-to-l from-[#0f294a] via-[#1e3a8a] to-[#0d9488] text-white p-5 sm:p-6 shadow-md">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
@@ -837,7 +820,6 @@
                             </div>
                         </div>
 
-                        <!-- Privacy & Verification Notice -->
                         <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-100">
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-user-lock text-amber-300"></i>
@@ -847,7 +829,6 @@
                         </div>
                     </div>
 
-                    <!-- Step 3A: Partner Profile & Links Form -->
                     <div class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                             <h4 class="text-base font-extrabold text-psu-navy flex items-center gap-2">
@@ -898,7 +879,6 @@
                             </div>
                         </div>
 
-                        <!-- Academic Verification Links (Optional) -->
                         <div class="pt-3 border-t border-slate-200 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h5 class="text-xs font-extrabold text-psu-navy flex items-center gap-1.5">
@@ -942,7 +922,6 @@
                         </div>
                     </div>
 
-                    <!-- Step 3B: 8 Weighted Criteria Scoring Matrix (100 Points Total) -->
                     <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                             <div>
@@ -970,9 +949,7 @@
                         </div>
                     </div>
 
-                    <!-- Step 3C: Comprehensive Evaluation Report Output -->
                     <div id="partnerEvaluationReportBox" class="hidden space-y-6 bg-white p-6 sm:p-8 rounded-3xl border-2 border-psu-navy/20 shadow-xl animate-fadeIn">
-                        <!-- Report Action Toolbar -->
                         <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
                             <span class="text-xs font-extrabold text-psu-teal flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-contract"></i> تقرير تقييم الشريك البحثي المحتمل
@@ -993,10 +970,8 @@
                             </div>
                         </div>
 
-                        <!-- 1. Partner Identity Card & 2. Score + Confidence Banner -->
                         <div id="peReportHeaderCards" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
 
-                        <!-- 3. Visual Criteria Breakdown Chart -->
                         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
                             <h5 class="text-sm font-extrabold text-psu-navy flex items-center gap-2">
                                 <i class="fa-solid fa-bars-progress text-psu-blue"></i>
@@ -1005,7 +980,6 @@
                             <div id="peCriteriaBarsContainer" class="space-y-2.5"></div>
                         </div>
 
-                        <!-- 4. Strengths & 5. Verification Gaps -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
                                 <h5 class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
@@ -1023,7 +997,6 @@
                             </div>
                         </div>
 
-                        <!-- 6. Project Alignment, 7. Final Recommendation, 8. Next 3 Steps -->
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
                             <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
                                 <h5 class="text-sm font-extrabold text-psu-navy">6. مدى التوافق مع مشروعك البحثي</h5>
@@ -1040,7 +1013,6 @@
                             </div>
                         </div>
 
-                        <!-- 9. Customized Outreach Email (English + Arabic Translation) -->
                         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h5 class="text-sm font-extrabold text-psu-navy flex items-center gap-2">
@@ -1071,13 +1043,11 @@
                             </div>
                         </div>
 
-                        <!-- Disclaimer Footer inside Report -->
                         <div class="text-[11px] text-slate-500 text-center pt-2 border-t border-slate-100">
                             ملاحظة منهجية: هذا التقرير أداة مساعدة استرشادية صادرة عن <strong>دليل التعاون البحثي الدولي – جامعة بورسعيد</strong>، ولا يُعد تقييمًا رسميًا أو حكمًا قطعيًا على قيمة الباحث أو المؤسسة.
                         </div>
                     </div>
 
-                    <!-- Step 3D: Objective Side-by-Side Comparison Workspace -->
                     <div id="partnerComparisonSection" class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -1133,7 +1103,7 @@
                     <div>
                         <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">القسم الثالث • فرص وبرامج التمويل</span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">فرص التعاون البحثي الدولي والمنح والتمويل</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">دليل شامل لأنواع التعاون الأكاديمي (12 مسارًا) وأهم هيئات التمويل الدولية المفتوحة للباحثين المصريين.</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">دليل شامل لأهم هيئات التمويل الدولية (10 جهات) وأنواع التعاون الأكاديمي التفاعلية (12 مسارًا).</p>
                     </div>
                 </div>
 
@@ -1157,7 +1127,33 @@
                     <div id="fundingAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <div id="opp-panel-types" class="opp-panel hidden mt-6">
+                <!-- Interactive 12 Collaboration Types Panel -->
+                <div id="opp-panel-types" class="opp-panel hidden mt-6 space-y-6">
+                    <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-hand-pointer text-psu-teal text-base"></i>
+                            <span><strong>دليل تفاعلي عملي:</strong> اضغط على أي نوع من أنواع التعاون الاثني عشر أدناه لعرض <strong>الجهات والمنصات الرسمية الداعمة له</strong> وخطوات الاستفادة الفورية.</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Drawer showing Supporting Agencies & Platforms for the selected Collaboration Type -->
+                    <div id="collabTypeDetailDrawer" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 to-[#0f294a] text-white p-5 sm:p-6 shadow-xl border-2 border-psu-teal animate-fadeIn space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-white/15">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-[11px] font-bold">
+                                    الجهات والمنصات الداعمة لهذا المسار
+                                </span>
+                                <h3 id="drawerCollabTitle" class="text-lg sm:text-xl font-extrabold text-white mt-1"></h3>
+                                <p id="drawerCollabHowTo" class="text-xs text-sky-200 mt-1 leading-relaxed"></p>
+                            </div>
+                            <button onclick="closeCollabDrawer()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">
+                                <i class="fa-solid fa-xmark ml-1"></i> إغلاق
+                            </button>
+                        </div>
+
+                        <div id="drawerCollabAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+
                     <div id="collabTypesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
@@ -1513,7 +1509,6 @@
     <!-- JAVASCRIPT: COMPLETE DATA & INTERACTIVE ENGINE            -->
     <!-- ========================================================= -->
     <script>
-        // 1. CLOUD SYNC & SECURITY CONFIGURATION
         let cloudApiUrl = localStorage.getItem("psu_guide_cloud_api_url") || "https://script.google.com/macros/s/AKfycbzk31P88B9w9K0N_yP-Z-C-3tD4z0q-vM1B0lF82b4k5C_hY-F_9wR-L8pT7W0-yJ4s/exec";
         let adminSessionToken = sessionStorage.getItem("psu_admin_session_token") || "";
         let failedLoginAttempts = 0;
@@ -1621,7 +1616,6 @@
             }
         ];
 
-        // 2. VERIFIED DATASETS
         const researcherToolsData = [
             {
                 name: "OpenAlex",
@@ -1673,56 +1667,15 @@
             }
         ];
 
-        // 8 Weighted Criteria for Partner Evaluation (100 Points Total)
         const partnerEvaluationCriteria = [
-            {
-                id: "c1",
-                title: "1. التوافق العلمي والبحثي",
-                weight: 25,
-                desc: "مدى توافق تخصص الشريك وأبحاثه واهتماماته مع موضوع البحث المقترح."
-            },
-            {
-                id: "c2",
-                title: "2. الخبرة والتخصص العلمي",
-                weight: 20,
-                desc: "الخبرة العلمية والتخصصية ومدى امتلاك الشريك للخبرات والمنهجيات المطلوبة لإنجاز المشروع."
-            },
-            {
-                id: "c3",
-                title: "3. الإنتاج البحثي الحديث والمرتبط بالموضوع",
-                weight: 15,
-                desc: "مراجعة الأبحاث المنشورة حديثًا ومدى ارتباطها بموضوع التعاون، مع مراعاة طبيعة التخصص وعدم الاعتماد فقط على العدد."
-            },
-            {
-                id: "c4",
-                title: "4. التحقق من الهوية والانتماء المؤسسي",
-                weight: 10,
-                desc: "التحقق من انتماء الباحث الفعلي للمؤسسة المذكورة عبر صفحة الجامعة الرسمية أو ORCID أو Scopus."
-            },
-            {
-                id: "c5",
-                title: "5. الخبرة في التعاون البحثي الدولي",
-                weight: 10,
-                desc: "الخبرات السابقة في المشروعات المشتركة، النشر الدولي المشترك، أو الإشراف والتبادل الأكاديمي."
-            },
-            {
-                id: "c6",
-                title: "6. توافق أهداف التعاون وإمكانياته",
-                weight: 10,
-                desc: "مدى ملاءمة إمكانات الشريك وبيئته البحثية لنوع التعاون المطلوب (نشر، إشراف، منحة، زيارة)."
-            },
-            {
-                id: "c7",
-                title: "7. سهولة التواصل المهني",
-                weight: 5,
-                desc: "توافر بريد إلكتروني جامعي رسمي أو صفحة اتصال مؤسسية موثوقة."
-            },
-            {
-                id: "c8",
-                title: "8. الموثوقية المهنية والالتزام بالأخلاقيات",
-                weight: 5,
-                desc: "وضوح السجل المهني والنشر في قنوات علمية رصينة وموثقة."
-            }
+            { id: "c1", title: "1. التوافق العلمي والبحثي", weight: 25, desc: "مدى توافق تخصص الشريك وأبحاثه واهتماماته مع موضوع البحث المقترح." },
+            { id: "c2", title: "2. الخبرة والتخصص العلمي", weight: 20, desc: "الخبرة العلمية والتخصصية ومدى امتلاك الشريك للخبرات والمنهجيات المطلوبة لإنجاز المشروع." },
+            { id: "c3", title: "3. الإنتاج البحثي الحديث والمرتبط بالموضوع", weight: 15, desc: "مراجعة الأبحاث المنشورة حديثًا ومدى ارتباطها بموضوع التعاون، مع مراعاة طبيعة التخصص وعدم الاعتماد فقط على العدد." },
+            { id: "c4", title: "4. التحقق من الهوية والانتماء المؤسسي", weight: 10, desc: "التحقق من انتماء الباحث الفعلي للمؤسسة المذكورة عبر صفحة الجامعة الرسمية أو ORCID أو Scopus." },
+            { id: "c5", title: "5. الخبرة في التعاون البحثي الدولي", weight: 10, desc: "الخبرات السابقة في المشروعات المشتركة، النشر الدولي المشترك، أو الإشراف والتبادل الأكاديمي." },
+            { id: "c6", title: "6. توافق أهداف التعاون وإمكانياته", weight: 10, desc: "مدى ملاءمة إمكانات الشريك وبيئته البحثية لنوع التعاون المطلوب (نشر، إشراف، منحة، زيارة)." },
+            { id: "c7", title: "7. سهولة التواصل المهني", weight: 5, desc: "توافر بريد إلكتروني جامعي رسمي أو صفحة اتصال مؤسسية موثوقة." },
+            { id: "c8", title: "8. الموثوقية المهنية والالتزام بالأخلاقيات", weight: 5, desc: "وضوح السجل المهني والنشر في قنوات علمية رصينة وموثقة." }
         ];
 
         const fundingProgramsData = [
@@ -1858,19 +1811,140 @@
             }
         ];
 
+        // 12 Interactive Collaboration Types WITH Specific Actionable Agencies & Platforms
         const collaborationTypesData = [
-            { title: "1. التأليف والنشر المشترك (Co-Authorship)", desc: "التعاون في كتابة ونشر أوراق بحثية في مجلات دولية مفهرسة لتبادل الخبرات ورفع معامل الاستشهاد." },
-            { title: "2. المشروعات البحثية الممولة دوليًا", desc: "تكوين تحالفات بحثية بين جامعات من دول مختلفة للتقدم لمنح تنافسية كبرى." },
-            { title: "3. الإشراف المشترك على الرسائل (Co-Supervision)", desc: "إشراف مشترك بين أستاذ بجامعة بورسعيد وأستاذ بجامعة أجنبية على رسائل الماجستير والدكتوراه." },
-            { title: "4. الزيارات البحثية القصيرة (Research Visits)", desc: "سفر الباحث لفترة محددة لإجراء تجارب أو استخدام أجهزة متخصصة في مختبر دولي." },
-            { title: "5. زمالات ما بعد الدكتوراه (Postdoctoral Fellowships)", desc: "فرص تفرغ بحثي ممولة بعد الحصول على الدكتوراه لتطوير مسار بحثي مستقل." },
-            { title: "6. تبادل أعضاء هيئة التدريس والطلاب", desc: "برامج حراك أكاديمي لتبادل المحاضرات والخبرات التدريسية والبحثية." },
-            { title: "7. المختبرات والمجموعات البحثية الافتراضية", desc: "تعاون بحثي عن بُعد في تحليل البيانات والنمذجة والمراجعات المنهجية دون تكلفة سفر." },
-            { title: "8. مشاركة البيانات والعينات البحثية", desc: "التكامل بين البيانات البيئية أو السريرية المحلية والتقنيات التحليلية المتقدمة بالخارج." },
-            { title: "9. تنظيم المؤتمرات وورش العمل الدولية", desc: "عقد ندوات ومؤتمرات علمية مشتركة تجمع باحثي الجامعة بنظرائهم الدوليين." },
-            { title: "10. التحكيم العلمي وهيئات التحرير الدولية", desc: "الانضمام لهيئات تحرير المجلات الدولية ولجان تحكيم المشروعات البحثية." },
-            { title: "11. نقل التكنولوجيا وبراءات الاختراع المشتركة", desc: "تحويل مخرجات البحث التطبيقي إلى ابتكارات وبراءات اختراع ذات مردود اقتصادي." },
-            { title: "12. الشبكات والجمعيات العلمية الدولية", desc: "العضوية الفاعلة في الاتحادات العلمية التخصصية وبناء علاقات مهنية مستدامة." }
+            {
+                id: "ct-1",
+                title: "1. التأليف والنشر المشترك (Co-Authorship)",
+                desc: "التعاون في كتابة ونشر أوراق بحثية في مجلات دولية مفهرسة لتبادل الخبرات ورفع معامل الاستشهاد.",
+                howToStart: "اكتشف الباحثين الأكثر نشرًا في تخصصك عبر OpenAlex أو LeapSpace، ثم تواصل معهم بقالب «طلب تعاون في ورقة بحثية مشتركة»، واستفد من اتفاقيات النشر المفتوح ببنك المعرفة المصري.",
+                supportingEntities: [
+                    { name: "OpenAlex (اكتشاف المؤلفين الدوليين)", role: "تحديد الباحثين المتخصصين في موضوعك بدقة", url: "https://openalex.org/" },
+                    { name: "Elsevier LeapSpace™", role: "اقتراح المتعاونين وتحليل الأدبيات الموثقة", url: "https://www.elsevier.com/products/leapspace" },
+                    { name: "بنك المعرفة المصري (EKB – اتفاقيات النشر)", role: "دعم رسوم النشر المفتوح (APCs) للباحثين المصريين", url: "https://www.ekb.eg/" }
+                ]
+            },
+            {
+                id: "ct-2",
+                title: "2. المشروعات البحثية الممولة دوليًا",
+                desc: "تكوين تحالفات بحثية بين جامعات من دول مختلفة للتقدم لمنح تنافسية كبرى.",
+                howToStart: "كوّن فريقًا بحثيًا مشتركًا مع باحث رئيسي (PI) في الدولة الشريكة وتقدموا لأحد برامج التمويل الدولية المفتوحة التالية:",
+                supportingEntities: [
+                    { name: "هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)", role: "تمويل المشروعات الدولية المشتركة (مصر–ألمانيا/فرنسا/اليابان/الصين)", url: "https://stdf.eg/web/grants/open" },
+                    { name: "Horizon Europe (المفوضية الأوروبية)", role: "أضخم برنامج أوروبي لتمويل التحالفات البحثية الدولية", url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" },
+                    { name: "EURAXESS Partnering", role: "منصة البحث عن شركاء ومؤسسات لتكوين تحالفات", url: "https://euraxess.ec.europa.eu/partnering" }
+                ]
+            },
+            {
+                id: "ct-3",
+                title: "3. الإشراف المشترك على الرسائل (Co-Supervision)",
+                desc: "إشراف مشترك بين أستاذ بجامعة بورسعيد وأستاذ بجامعة أجنبية على رسائل الماجستير والدكتوراه.",
+                howToStart: "احصل على موافقة مبدئية من مشرف أجنبي عبر قالب «طلب إشراف مشترك»، ثم تقدم لإحدى جهات تمويل الإشراف المشترك:",
+                supportingEntities: [
+                    { name: "الإدارة المركزية للبعثات (وزارة التعليم العالي)", role: "برامج الإشراف المشترك والبعثات لطلاب الدراسات العليا", url: "https://cdm.edu.eg/" },
+                    { name: "DAAD – الهيئة الألمانية للتبادل العلمي", role: "منح الإشراف المشترك (GERSS / Bi-nationally Supervised)", url: "https://www.daad.eg/en/" },
+                    { name: "Fulbright Egypt – هيئة فولبرايت مصر", role: "منح أبحاث الدكتوراه والإشراف المشترك بالولايات المتحدة", url: "https://fulbright-egypt.org/programs/" }
+                ]
+            },
+            {
+                id: "ct-4",
+                title: "4. الزيارات البحثية القصيرة (Research Visits)",
+                desc: "سفر الباحث لفترة محددة لإجراء تجارب أو استخدام أجهزة متخصصة في مختبر دولي.",
+                howToStart: "راسل مدير المختبر الدولي للحصول على خطاب دعوة (Invitation Letter)، ثم قدم للحصول على منحة سفر وإقامة من:",
+                supportingEntities: [
+                    { name: "DAAD Research Stays (ألمانيا)", role: "تمويل زيارات بحثية من 1 إلى 3 أشهر لأعضاء هيئة التدريس", url: "https://www.daad.eg/en/" },
+                    { name: "Fulbright Egyptian Scholar Program", role: "منح زيارات بحثية لما بعد الدكتوراه بالجامعات الأمريكية", url: "https://fulbright-egypt.org/programs/" },
+                    { name: "البعثات والمهمات العلمية (مصر)", role: "تمويل المهمات العلمية قصيرة الأجل لأعضاء هيئة التدريس", url: "https://cdm.edu.eg/" }
+                ]
+            },
+            {
+                id: "ct-5",
+                title: "5. زمالات ما بعد الدكتوراه (Postdoctoral Fellowships)",
+                desc: "فرص تفرغ بحثي ممولة بعد الحصول على الدكتوراه لتطوير مسار بحثي مستقل.",
+                howToStart: "تصفح النداءات المفتوحة لزمالات ما بعد الدكتوراه المرموقة عالميًا وتقدم بمقترح بحثي بالتنسيق مع المؤسسة المستضيفة:",
+                supportingEntities: [
+                    { name: "Marie Skłodowska-Curie (MSCA Postdoctoral)", role: "أشهر زمالة أوروبية ممولة بالكامل لما بعد الدكتوراه", url: "https://marie-sklodowska-curie-actions.ec.europa.eu/calls" },
+                    { name: "Alexander von Humboldt Foundation", role: "زمالات بحثية رفيعة المستوى في ألمانيا على مدار العام", url: "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes" },
+                    { name: "EURAXESS Jobs & Fellowships", role: "قاعدة بيانات يومية لآلاف وظائف وزمالات ما بعد الدكتوراه", url: "https://euraxess.ec.europa.eu/jobs" }
+                ]
+            },
+            {
+                id: "ct-6",
+                title: "6. تبادل أعضاء هيئة التدريس والطلاب",
+                desc: "برامج حراك أكاديمي لتبادل المحاضرات والخبرات التدريسية والبحثية.",
+                howToStart: "تواصل مع مكتب العلاقات الدولية بجامعة بورسعيد للاستفادة من الاتفاقيات الثنائية وبرامج الحراك الأكاديمي التالية:",
+                supportingEntities: [
+                    { name: "Erasmus+ International Credit Mobility", role: "تمويل تبادل أعضاء هيئة التدريس والطلاب بين مصر وأوروبا", url: "https://erasmus-plus.ec.europa.eu/" },
+                    { name: "البوابة الرسمية لجامعة بورسعيد (العلاقات الدولية)", role: "متابعة الاتفاقيات الجامعية المفعلة وفرص التبادل", url: "https://psu.edu.eg/" },
+                    { name: "MSCA Staff Exchanges", role: "تبادل الكوادر البحثية والإدارية ضمن مشروعات مشتركة", url: "https://marie-sklodowska-curie-actions.ec.europa.eu/" }
+                ]
+            },
+            {
+                id: "ct-7",
+                title: "7. المختبرات والمجموعات البحثية الافتراضية",
+                desc: "تعاون بحثي عن بُعد في تحليل البيانات والنمذجة والمراجعات المنهجية دون تكلفة سفر.",
+                howToStart: "ابدأ التعاون فورًا دون الحاجة لتمويل سفر عبر مشاركة المراجع والملفات في البيئات البحثية السحابية المفتوحة:",
+                supportingEntities: [
+                    { name: "Zotero Groups (إدارة مكتبة مراجع مشتركة)", role: "مشاركة الأبحاث والملاحظات بين الفريق الدولي مجانًا", url: "https://www.zotero.org/" },
+                    { name: "ResearchGate (الشبكة العلمية)", role: "العمل ضمن مشاريع بحثية مشتركة وطرح النقاشات العلمية", url: "https://www.researchgate.net/" },
+                    { name: "OpenAIRE Explore", role: "الوصول المشترك للأبحاث والنتائج الممولة مفتوحة المصدر", url: "https://explore.openaire.eu/" }
+                ]
+            },
+            {
+                id: "ct-8",
+                title: "8. مشاركة البيانات والعينات البحثية",
+                desc: "التكامل بين البيانات البيئية أو السريرية المحلية والتقنيات التحليلية المتقدمة بالخارج.",
+                howToStart: "استخدم المستودعات المعتمدة عالميًا لإيداع البيانات وتوثيقها برقم DOI قبل أو أثناء التعاون الدولي:",
+                supportingEntities: [
+                    { name: "Zenodo (مستودع البيانات المفتوح – CERN)", role: "رفع ومشاركة قواعد البيانات والبرمجيات برقم DOI مجانًا", url: "https://zenodo.org/" },
+                    { name: "Dryad / OpenAIRE Data", role: "اكتشاف ومشاركة البيانات البحثية المرتبطة بالأوراق العلمية", url: "https://explore.openaire.eu/" },
+                    { name: "COPE (ضوابط أخلاقيات مشاركة البيانات)", role: "مراجعة معايير حقوق الملكية والموافقات الأخلاقية للبيانات", url: "https://publicationethics.org/" }
+                ]
+            },
+            {
+                id: "ct-9",
+                title: "9. تنظيم المؤتمرات وورش العمل الدولية",
+                desc: "عقد ندوات ومؤتمرات علمية مشتركة تجمع باحثي الجامعة بنظرائهم الدوليين.",
+                howToStart: "استفد من برامج دعم ورش العمل والمدارس الصيفية والندوات العلمية الدولية المشتركة:",
+                supportingEntities: [
+                    { name: "British Council (برامج الورش والروابط البحثية)", role: "دعم تنظيم ورش عمل بحثية مشتركة بين مصر وبريطانيا", url: "https://www.britishcouncil.org.eg/en" },
+                    { name: "STDF (دعم المؤتمرات وورش العمل العلمية)", role: "تمويل تنظيم الفعاليات العلمية الدولية داخل مصر", url: "https://stdf.eg/" },
+                    { name: "جامعة بورسعيد (قطاع الدراسات العليا والبحوث)", role: "الاعتماد المؤسسي واستضافة المؤتمرات والندوات الدولية", url: "https://psu.edu.eg/" }
+                ]
+            },
+            {
+                id: "ct-10",
+                title: "10. التحكيم العلمي وهيئات التحرير الدولية",
+                desc: "الانضمام لهيئات تحرير المجلات الدولية ولجان تحكيم المشروعات البحثية.",
+                howToStart: "وثّق سجل تحكيمك العلمي رسميًا وتواصل مع رؤساء تحرير المجلات المفهرسة في تخصصك:",
+                supportingEntities: [
+                    { name: "Web of Science Reviewer Recognition", role: "توثيق شهادات التحكيم العلمي وربطها بملفك الرسمي", url: "https://www.webofscience.com/" },
+                    { name: "ORCID (قسم Peer Review)", role: "إظهار نشاطك كمحكّم علمي دولي في سيرتك الرقمية", url: "https://orcid.org/" },
+                    { name: "COPE (لجنة أخلاقيات النشر)", role: "أدلة إرشادية معتمدة للمحكمين وأعضاء هيئات التحرير", url: "https://publicationethics.org/" }
+                ]
+            },
+            {
+                id: "ct-11",
+                title: "11. نقل التكنولوجيا وبراءات الاختراع المشتركة",
+                desc: "تحويل مخرجات البحث التطبيقي إلى ابتكارات وبراءات اختراع ذات مردود اقتصادي.",
+                howToStart: "ابحث في قواعد براءات الاختراع العالمية وتعاون مع مكاتب نقل التكنولوجيا لدعم الابتكار المشترك:",
+                supportingEntities: [
+                    { name: "Lens.org (براءات الاختراع والأبحاث)", role: "ربط الأبحاث العلمية ببراءات الاختراع والمبتكرين عالميًا", url: "https://www.lens.org/" },
+                    { name: "هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)", role: "منح الابتكار والتطوير التكنولوجي والربط بالصناعة", url: "https://stdf.eg/" },
+                    { name: "جامعة بورسعيد (مكتب التايكو TICO)", role: "دعم تسجيل براءات الاختراع وتسويق المخرجات البحثية", url: "https://psu.edu.eg/" }
+                ]
+            },
+            {
+                id: "ct-12",
+                title: "12. الشبكات والجمعيات العلمية الدولية",
+                desc: "العضوية الفاعلة في الاتحادات العلمية التخصصية وبناء علاقات مهنية مستدامة.",
+                howToStart: "انضم للشبكات الأكاديمية العالمية لمتابعة أحدث النداءات والتواصل المباشر مع قادة التخصص:",
+                supportingEntities: [
+                    { name: "EURAXESS Worldwide Network", role: "شبكة تواصل عالمية تربط الباحثين خارج أوروبا بالمؤسسات الأوروبية", url: "https://euraxess.ec.europa.eu/" },
+                    { name: "ResearchGate & LinkedIn Academic", role: "متابعة الجمعيات العلمية والمختبرات الدولية في تخصصك", url: "https://www.researchgate.net/" },
+                    { name: "Marie Curie Alumni Association (MCAA)", role: "شبكة دولية للباحثين والخبراء في مختلف التخصصات", url: "https://marie-sklodowska-curie-actions.ec.europa.eu/" }
+                ]
+            }
         ];
 
         const openResourcesData = [
@@ -2522,7 +2596,6 @@
             }
             errBox.classList.add('hidden');
 
-            // التحقق من الروابط المدخلة (بدون اشتراط وجودها جميعًا)
             const rawLinks = [
                 { label: "الصفحة الرسمية", val: document.getElementById('peUrlOfficial').value.trim() },
                 { label: "ORCID", val: document.getElementById('peUrlOrcid').value.trim() },
@@ -2540,10 +2613,8 @@
                 else invalidLinks.push(l.label);
             });
 
-            // احتساب النقاط لكل معيار من 100
             let totalScore = 0;
             let unknownCriteriaCount = 0;
-            let lowScoreCriteriaCount = 0;
             const breakdown = [];
             const strengths = [];
             const gaps = [];
@@ -2569,7 +2640,6 @@
                     unknownCriteriaCount++;
                     gaps.push(`لا توجد معلومات متاحة حول «${c.title.replace(/^\d+\.\s*/, '')}» — يُنصح بالتحقق منها قبل الجزم بالنتيجة.`);
                 } else if (rating <= 2) {
-                    lowScoreCriteriaCount++;
                     gaps.push(`مؤشر منخفض (${rating}/5) في «${c.title.replace(/^\d+\.\s*/, '')}» — يحتاج إلى مراجعة دقيقة لمدى ملاءمته لمتطلبات مشروعك.`);
                 } else if (rating >= 4) {
                     const evidenceNote = validLinks.length > 0 ? ` (مدعوم بالروابط المرفقة: ${validLinks.map(v => v.label).join("، ")})` : " (وفق تقييمك للبيانات المتاحة)";
@@ -2579,7 +2649,6 @@
 
             totalScore = Math.round(totalScore * 10) / 10;
 
-            // تصنيف النتيجة النهائية (4 مستويات)
             let tierBadge = "";
             let tierColorClass = "";
             let tierDesc = "";
@@ -2601,7 +2670,6 @@
                 tierDesc = "قد يكون من الأفضل مراجعة اختيار الشريك أو البحث عن بدائل أكثر ارتباطًا باحتياجات مشروعك قبل اتخاذ القرار.";
             }
 
-            // حساب مؤشر «مستوى الثقة في المعلومات» بشكل مستقل عن الدرجة!
             let confidenceLevel = "";
             let confidenceColor = "";
             let confidenceNote = "";
@@ -2621,7 +2689,6 @@
                 confidenceNote = `بيانات غير كافية (${unknownCriteriaCount} معايير بلا معلومات، و${verifiedProfileCount} روابط موثقة). يجب التمييز بين «عدم توفر البيانات» و«ضعف الباحث».`;
             }
 
-            // التوصية النهائية وخطوات العمل
             let recommendationTitle = "";
             let recommendationReason = "";
             let nextSteps = [];
@@ -2667,7 +2734,6 @@
                 gaps.push("تم استيفاء جميع المعايير الثمانية ببيانات واضحة ومؤشرات إيجابية.");
             }
 
-            // حفظ الكائن للاستخدام في المقارنة والنسخ
             lastEvaluatedPartnerObj = {
                 id: "PE-" + Date.now(),
                 name,
@@ -2686,7 +2752,6 @@
                 evaluatedAt: new Date().toLocaleDateString('ar-EG')
             };
 
-            // تعبئة واجهة التقرير
             const linksHtml = validLinks.length > 0
                 ? validLinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-psu-blue border border-blue-200 text-[11px] font-bold inline-flex items-center gap-1">${escapeHTML(l.label)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>`).join('')
                 : `<span class="text-[11px] text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">لم تُرفق روابط أكاديمية (تم التقييم يدويًا)</span>`;
@@ -2727,7 +2792,6 @@
                 </div>
             `;
 
-            // رسم المخطط المرئي للمعايير
             document.getElementById('peCriteriaBarsContainer').innerHTML = breakdown.map(b => {
                 const pct = Math.round((b.earned / b.weight) * 100);
                 const barColor = b.rating === 0 ? "bg-slate-400" : (pct >= 80 ? "bg-emerald-500" : (pct >= 60 ? "bg-psu-blue" : "bg-amber-500"));
@@ -2754,7 +2818,6 @@
             document.getElementById('peRecommendationReason').textContent = recommendationReason;
             document.getElementById('peNextStepsList').innerHTML = nextSteps.map(st => `<li>${escapeHTML(st)}</li>`).join('');
 
-            // توليد رسالة التواصل الأكاديمية المخصصة بالإنجليزية + الترجمة العربية
             const enSubject = `Academic Collaboration Inquiry: ${projectTopic} – Port Said University`;
             const enBody = `Dear ${name},\n\nI hope this message finds you well.\n\nI am writing to you from Port Said University (Egypt), where my research focuses on areas closely aligned with your work in ${mainField}${subFields ? ` (particularly ${subFields})` : ''}.\n\nI am currently developing a research initiative on "${projectTopic}" and am exploring opportunities for ${collabType}. Given your academic expertise at ${institution}, I believe a collaboration between our teams could produce meaningful scientific outcomes.\n\nIf you are open to this idea, I would be delighted to share a brief concept note or schedule a short online meeting at your convenience.\n\nMy ORCID Profile: [Insert Your ORCID Link]\n\nBest regards,\n[Your Full Name]\n[Your Academic Title], Port Said University, Egypt`;
 
@@ -2805,7 +2868,6 @@
 
         function savePartnerToComparison() {
             if (!lastEvaluatedPartnerObj) return;
-            // تحديث أو إضافة الشريك في القائمة المحلية
             const idx = savedPartnersList.findIndex(item => item.name.toLowerCase() === lastEvaluatedPartnerObj.name.toLowerCase());
             if (idx >= 0) savedPartnersList[idx] = lastEvaluatedPartnerObj;
             else savedPartnersList.push(lastEvaluatedPartnerObj);
@@ -2988,14 +3050,56 @@
             `).join('');
         }
 
+        // Render 12 Interactive Collaboration Types Cards
         function renderCollaborationTypes() {
             const grid = document.getElementById('collabTypesGrid');
             grid.innerHTML = collaborationTypesData.map(c => `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
-                    <h4 class="text-sm font-extrabold text-psu-navy mb-1.5">${c.title}</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed">${c.desc}</p>
+                <div onclick="openCollabTypeDetails('${c.id}')" class="cursor-pointer p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-psu-teal card-hover flex flex-col justify-between space-y-3 group">
+                    <div>
+                        <h4 class="text-sm font-extrabold text-psu-navy group-hover:text-psu-teal transition mb-1.5">${c.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-200/80 flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold text-psu-blue group-hover:text-psu-teal flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>اعرض الجهات والمنصات الداعمة (${c.supportingEntities.length})</span>
+                        </span>
+                        <span class="w-7 h-7 rounded-full bg-blue-100 group-hover:bg-psu-teal group-hover:text-white text-psu-blue flex items-center justify-center text-xs transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function openCollabTypeDetails(typeId) {
+            const item = collaborationTypesData.find(c => c.id === typeId);
+            if (!item) return;
+
+            document.getElementById('drawerCollabTitle').textContent = item.title;
+            document.getElementById('drawerCollabHowTo').textContent = item.howToStart;
+
+            const entitiesGrid = document.getElementById('drawerCollabAgenciesGrid');
+            entitiesGrid.innerHTML = item.supportingEntities.map(ent => `
+                <div class="p-4 rounded-xl bg-white/10 border border-white/15 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="text-sm font-extrabold text-amber-300">${escapeHTML(ent.name)}</div>
+                        <p class="text-xs text-slate-200 mt-1 leading-relaxed">${escapeHTML(ent.role)}</p>
+                    </div>
+                    <a href="${sanitizeUrl(ent.url) || '#'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-3 rounded-lg bg-psu-teal hover:bg-teal-500 text-white text-xs font-extrabold transition gap-1.5">
+                        <span>فتح البوابة الرسمية</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `).join('');
+
+            const drawer = document.getElementById('collabTypeDetailDrawer');
+            drawer.classList.remove('hidden');
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeCollabDrawer() {
+            document.getElementById('collabTypeDetailDrawer').classList.add('hidden');
         }
 
         function renderOpenResources() {
@@ -3170,6 +3274,7 @@
                 }
             ];
             fundingProgramsData.forEach(f => index.push({ cat: "المنح والتمويل", title: f.name, desc: f.desc + " (" + f.org + ")", url: f.siteUrl }));
+            collaborationTypesData.forEach(c => index.push({ cat: "المنح والتمويل", title: c.title, desc: c.desc + " – اضغط لعرض الجهات الداعمة", sectionTarget: "section-opportunities" }));
             researcherToolsData.forEach(t => index.push({ cat: "اكتشاف الباحثين", title: t.name, desc: t.desc, url: t.url }));
             openResourcesData.forEach(r => index.push({ cat: "المصادر المفتوحة", title: r.name, desc: r.desc, url: r.url }));
             academicProfilesData.forEach(p => index.push({ cat: "الهوية الأكاديمية", title: p.name + " – " + p.role, desc: p.desc, url: p.url }));

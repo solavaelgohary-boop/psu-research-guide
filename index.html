@@ -175,7 +175,6 @@
 </head>
 <body class="antialiased selection:bg-teal-600 selection:text-white flex flex-col min-h-screen">
 
-    <!-- عنصر مخفي لمحرك الترجمة الفوري الشامل -->
     <div id="google_translate_element" style="display:none;"></div>
 
     <!-- Top Institutional Header & Sticky Navigation -->
@@ -524,6 +523,191 @@
                     <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center justify-between text-[11px] font-bold text-amber-900">
                         <span>الإدارة العامة للمكتبات</span>
                         <span class="en-text">PSU Libraries</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: LIVE WEEKLY UPDATES & ADMIN PANEL                 -->
+        <!-- ========================================================= -->
+        <section id="section-updates" class="guide-section hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-psu-teal text-xs font-extrabold border border-teal-200 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-teal-500 live-dot"></span>
+                            <span>التحديث الدوري المنضبط • متابعة أسبوعية</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy">آخر تحديثات الدليل</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            رصد مستمر للفرص والنداءات الرسمية والمصادر البحثية المعتمدة؛ مع توثيق تاريخ كل تحديث ومصدره الرسمي.
+                        </p>
+                    </div>
+
+                    <div id="adminSecretButtonWrapper" class="hidden flex flex-wrap items-center gap-2">
+                        <button onclick="toggleAdminPanel()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-amber-400"></i>
+                            <span>إدارة التحديث السحابي (للمسؤولين)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl text-xs">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-amber-400"></i>
+                        <span>آخر مزامنة ناجحة مع قاعدة البيانات السحابية:</span>
+                        <strong id="lastGlobalSyncLabel" class="text-teal-300 en-text">جاري التحقق...</strong>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="syncSourceBadge" class="px-2.5 py-0.5 rounded-full bg-blue-950 text-sky-300 border border-blue-700 font-bold">
+                            مصدر البيانات: سحابي + مدمج موثق
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Urgent Deadlines Radar -->
+                <div id="urgentDeadlinesBox" class="rounded-2xl bg-gradient-to-l from-amber-50 via-orange-50 to-rose-50/60 border border-amber-300 p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half text-amber-600"></i>
+                            رادار الفرص ذات المواعيد القريبة (أقل من 30 يومًا)
+                        </h3>
+                        <span class="text-[11px] font-bold text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-full border border-amber-200">
+                            مراجعة دورية للمواعيد المؤكدة فقط
+                        </span>
+                    </div>
+                    <div id="urgentDeadlinesList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث في التحديثات:</label>
+                        <input type="text" id="updateSearchInput" oninput="renderLiveUpdates()" placeholder="اكتب كلمة مفتاحية..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">القسم:</label>
+                        <select id="updateSectionFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="ALL">جميع الأقسام</option>
+                            <option value="المنح والتمويل">المنح والتمويل</option>
+                            <option value="جامعة بورسعيد">جامعة بورسعيد</option>
+                            <option value="مصادر البحث العلمي المفتوحة">مصادر البحث المفتوحة</option>
+                            <option value="النشر العلمي وفحص المجلات">النشر وفحص المجلات</option>
+                            <option value="أدوات الذكاء الاصطناعي للبحث العلمي">الذكاء الاصطناعي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">حالة الفرصة:</label>
+                        <select id="updateStatusFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="ALL">جميع الحالات</option>
+                            <option value="جديد">جديد</option>
+                            <option value="تم التحديث">تم التحديث</option>
+                            <option value="موعد غير مؤكد">برامج دائمة / موعد غير مؤكد</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">النطاق الزمني:</label>
+                        <select id="updateDateFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="ALL">كل التحديثات المعتمدة</option>
+                            <option value="7">آخر 7 أيام</option>
+                            <option value="30">آخر 30 يومًا</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Updates Cards Grid -->
+                <div id="liveUpdatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Collapsible Admin Control Panel -->
+                <div id="adminPanelContainer" class="hidden mt-6 pt-6 border-t-2 border-dashed border-slate-300">
+                    <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-amber-400 font-extrabold text-sm">
+                                <i class="fa-solid fa-user-shield text-lg"></i>
+                                <span>تسجيل دخول مسؤول تحديث الدليل</span>
+                            </div>
+                            <button onclick="toggleAdminPanel()" class="text-slate-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-300">أدخل رمز الإدارة المعتمد من الإدارة العامة للمكتبات للوصول إلى أدوات المزامنة السحابية.</p>
+                        <div class="flex gap-2">
+                            <input type="password" id="adminPassInput" onkeyup="if(event.key==='Enter') unlockAdminPanel()" placeholder="أدخل رمز الإدارة السري..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400">
+                            <button id="btnUnlockAdmin" onclick="unlockAdminPanel()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">تحقق ودخول</button>
+                        </div>
+                        <p id="adminPassError" class="hidden text-xs text-rose-400 font-bold"></p>
+                    </div>
+
+                    <div id="adminDashboardContent" class="hidden bg-slate-50 border border-slate-300 rounded-2xl p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-psu-navy flex items-center gap-2">
+                                    <i class="fa-solid fa-sliders text-psu-teal"></i>
+                                    لوحة إدارة التحديث الأسبوعي السحابي (Google Sheets & Apps Script)
+                                </h3>
+                                <p class="text-xs text-slate-600">الجدول التلقائي مضبوط للعمل كل يوم <strong>إثنين الساعة 9:00 صباحًا</strong> بتوقيت القاهرة (<span class="en-text">Africa/Cairo</span>).</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="triggerManualSyncNow()" id="btnManualSync" class="px-4 py-2 rounded-xl bg-psu-teal hover:bg-teal-700 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    <span>تحديث المحتوى الآن</span>
+                                </button>
+                                <button onclick="lockAdminPanel()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                                    قفل اللوحة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <label class="block text-xs font-extrabold text-psu-navy">رابط نقطة الاتصال السحابية (Google Apps Script Web App URL):</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="cloudApiUrlInput" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="en-block flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50">
+                                <button onclick="saveCloudApiUrl()" class="px-4 py-2 rounded-xl bg-psu-blue hover:bg-blue-800 text-white text-xs font-bold shrink-0">
+                                    حفظ الرابط ومزامنة البيانات
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+                            <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                <div class="text-slate-500">حالة الجدولة</div>
+                                <div class="font-extrabold text-emerald-700 mt-1">مفعّلة (كل إثنين 9 ص)</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                <div class="text-slate-500">إجمالي السجلات النشطة</div>
+                                <div id="adminTotalItemsStat" class="font-extrabold text-psu-navy mt-1">5</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                <div class="text-slate-500">المصادر المعتمدة المراقبة</div>
+                                <div class="font-extrabold text-psu-blue mt-1">9 مصادر رسمية</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                <div class="text-slate-500">آخر تشغيل مسجل</div>
+                                <div id="adminLastSyncStat" class="font-extrabold text-amber-700 mt-1 en-text">2026-12-08</div>
+                            </div>
+                        </div>
+
+                        <div id="adminSyncMessage" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+                        <div>
+                            <h4 class="text-xs font-extrabold text-psu-navy mb-2">سجل عمليات التحديث الأخيرة (Update Logs):</h4>
+                            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+                                <table class="w-full text-right text-[11px]">
+                                    <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                        <tr>
+                                            <th class="p-2.5">التاريخ والوقت</th>
+                                            <th class="p-2.5">نوع التشغيل</th>
+                                            <th class="p-2.5">الحالة</th>
+                                            <th class="p-2.5">مضاف</th>
+                                            <th class="p-2.5">محدث</th>
+                                            <th class="p-2.5">روابط مفحوصة</th>
+                                            <th class="p-2.5">مؤرشف</th>
+                                            <th class="p-2.5">ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminLogsTableBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1070,7 +1254,7 @@
                     </button>
                 </div>
 
-                <!-- NEW CENTRAL OPPORTUNITIES DATABASE PANEL (Data Dictionary v2.0) -->
+                <!-- CENTRAL OPPORTUNITIES DATABASE PANEL (Data Dictionary v2.0) -->
                 <div id="opp-panel-calls" class="opp-panel mt-6 space-y-5">
                     <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
@@ -1080,7 +1264,6 @@
                         <span id="centralOppsSyncBadge" class="px-2.5 py-1 rounded-lg bg-white border border-teal-300 font-bold text-[11px]">مرتبط بقاعدة البيانات المركزية</span>
                     </div>
 
-                    <!-- 7 Comprehensive Filters -->
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                             <div>
@@ -1177,7 +1360,111 @@
                     <div id="centralOpportunitiesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
                 </div>
 
+                <!-- 10 Permanent Funding Agencies Panel -->
                 <div id="opp-panel-funding" class="opp-panel hidden mt-6 space-y-4">
+                    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base"></i>
+                        <span><strong>ضابط الدقة الزمنية:</strong> كافة الجهات أدناه هي برامج ومصادر فرص دائمة؛ لا يتم وضع مواعيد إغلاق ثابتة دون التحقق من الإعلان الرسمي المفتوح حاليًا عبر الرابط المباشر لكل جهة.</span>
+                    </div>
+                    <div id="fundingAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- 12 Collaboration Types Panel -->
+                <div id="opp-panel-types" class="opp-panel hidden mt-6 space-y-5">
+                    <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-psu-navy flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-hand-pointer text-psu-blue text-base"></i>
+                            <span><strong>مسارات تفاعلية ذكية:</strong> انقر على أي مسار من مسارات التعاون الـ 12 لعرض الجهات الدولية والوطنية الداعمة له وروابط التقديم الرسمية مباشرة.</span>
+                        </div>
+                    </div>
+
+                    <div id="collabTypeDetailDrawer" class="hidden rounded-2xl bg-gradient-to-l from-[#0f294a] to-[#1e3a8a] text-white p-5 sm:p-6 shadow-xl border border-sky-400/30 animate-fadeIn">
+                        <div class="flex items-start justify-between gap-3 pb-3 border-b border-white/15">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-300 text-[11px] font-bold">الجهات والمنصات الداعمة لهذا المسار</span>
+                                <h3 id="drawerCollabTitle" class="text-lg sm:text-xl font-extrabold text-white mt-1"></h3>
+                            </div>
+                            <button onclick="closeCollabDrawer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition shrink-0">
+                                <i class="fa-solid fa-xmark ml-1"></i> إغلاق
+                            </button>
+                        </div>
+                        <p id="drawerCollabHowTo" class="text-xs sm:text-sm text-sky-100 mt-3 leading-relaxed"></p>
+                        <div id="drawerCollabAgenciesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4"></div>
+                    </div>
+
+                    <div id="collabTypesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Quick Comparison Matrix Panel -->
+                <div id="opp-panel-matrix" class="opp-panel hidden mt-6 overflow-x-auto">
+                    <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
+                        <thead class="bg-psu-navy text-white">
+                            <tr>
+                                <th class="p-3">البرنامج / الجهة</th>
+                                <th class="p-3">الجهة المانحة</th>
+                                <th class="p-3">نوع التمويل</th>
+                                <th class="p-3">الفئة المستفيدة</th>
+                                <th class="p-3">النطاق الجغرافي</th>
+                                <th class="p-3">حالة الإعلان</th>
+                                <th class="p-3">الرابط الرسمي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fundingMatrixTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 5: OPEN ACCESS SCIENTIFIC RESOURCES                  -->
+        <!-- ========================================================= -->
+        <section id="section-open-resources" class="guide-section hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-extrabold border border-emerald-200">القسم الرابع • المعرفة الحرة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">مصادر البحث العلمي المفتوحة (11 قاعدة بيانات عالمية)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">قواعد بيانات ومستودعات رقمية مفتوحة الوصول تتيح النصوص الكاملة للأبحاث والكتب والرسائل والبيانات مجانًا وبصورة قانونية.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <input type="text" id="openResSearch" oninput="renderOpenResources()" placeholder="ابحث باسم القاعدة أو التخصص..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                    <select id="openResTypeFilter" onchange="renderOpenResources()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <option value="ALL">جميع أنواع المصادر</option>
+                        <option value="مجلات">دليل مجلات (Journals)</option>
+                        <option value="كتب">كتب أكاديمية (Books)</option>
+                        <option value="أبحاث">أبحاث ورسائل (Papers & Theses)</option>
+                        <option value="بيانات">بيانات بحثية (Datasets)</option>
+                        <option value="مسودات">مسودات أولية (Preprints)</option>
+                    </select>
+                    <select id="openResDomainFilter" onchange="renderOpenResources()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <option value="ALL">جميع المجالات العلمية</option>
+                        <option value="متعدد التخصصات">متعدد التخصصات</option>
+                        <option value="العلوم الطبية">العلوم الطبية والحيوية</option>
+                        <option value="العلوم والهندسة">العلوم والهندسة والحاسب</option>
+                    </select>
+                </div>
+
+                <div id="openResourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 6: ACADEMIC IDENTITY & OUTREACH TEMPLATES            -->
+        <!-- ========================================================= -->
+        <section id="section-identity" class="guide-section hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-extrabold border border-purple-200">القسم الخامس • التمثيل الدولي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">الهوية الأكاديمية والتواصل العلمي الدولي</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">توحيد ملفاتك البحثية بالانتماء الرسمي لجامعة بورسعيد يزيد من موثوقيتك أمام الشركاء الدوليين ويرفع مؤشرات الاستشهاد.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-extrabold text-psu-navy flex items-center gap-2">
+                        <i class="fa-solid fa-id-card-clip text-purple-600"></i>
+                        أولاً: المنصات الست لبناء وتوحيد هويتك البحثية
+                    </h3>
+                    <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <strong>الصيغة الموحدة للانتماء المؤسسي باللغة الإنجليزية:</strong>
                             <span class="en-text font-bold bg-white px-2.5 py-0.5 rounded border border-purple-300 mr-2">Department of [...], Faculty of [...], Port Said University, Port Said, Egypt</span>
@@ -1359,6 +1646,7 @@
                         </div>
                         <select id="globalCategoryFilter" onchange="runGlobalSearch()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                             <option value="ALL">جميع أقسام الدليل</option>
+                            <option value="الشراكات الدولية">الشراكات الدولية</option>
                             <option value="المنح والتمويل">المنح والتمويل</option>
                             <option value="اكتشاف الباحثين">اكتشاف الباحثين</option>
                             <option value="المصادر المفتوحة">المصادر المفتوحة</option>
@@ -1601,9 +1889,7 @@
             }
         ];
 
-        // =========================================================================
         // VERIFIED PARTNERSHIPS DATABASE (STAGE 2 APPROVED - 15 RECORDS + 4 ACTIVITIES)
-        // =========================================================================
         let partnershipsStore = [
             {
                 id: "PART-01",
@@ -1901,9 +2187,7 @@
             }
         ];
 
-        // =========================================================================
         // CENTRAL FUNDING OPPORTUNITIES DATABASE (DATA DICTIONARY v2.0 COMPLIANT)
-        // =========================================================================
         let centralOpportunitiesStore = [
             {
                 Opportunity_ID: "OPP-2027-001",
@@ -2166,6 +2450,17 @@
                 Source_URL: "https://www.unesco.org/en/fellowships",
                 Last_Checked: "2026-12-10"
             }
+        ];
+
+        const researcherToolsData = [
+            { name: "OpenAlex", badge: "مفتوح ومجاني بالكامل", desc: "فهرس عالمي مفتوح يضم أكثر من 250 مليون عمل بحثي وملايين المؤلفين والمؤسسات، مثالي لاكتشاف الباحثين الأكثر نشرًا في تخصصك.", url: "https://openalex.org/" },
+            { name: "Elsevier LeapSpace™", badge: "ذكاء اصطناعي موثوق", desc: "مساحة عمل بحثية مدعومة ببيانات Scopus توفر ميزة اكتشاف المتعاونين الدوليين (Collaborator Discovery) وتحليل نقاط القوة البحثية بدقة.", url: "https://www.elsevier.com/products/leapspace" },
+            { name: "ORCID Registry", badge: "الهوية البحثية الدائمة", desc: "ابحث بالاسم أو الكلمات المفتاحية للوصول إلى السجل الرسمي للباحثين، أبحاثهم الموثقة، وانتماءاتهم الجامعية الحقيقية.", url: "https://orcid.org/orcid-search/search" },
+            { name: "Semantic Scholar", badge: "مدعوم بالذكاء الاصطناعي", desc: "محرك بحث أكاديمي يحدد الباحثين المؤثرين والأوراق المحورية في كل مجال مع ملخصات ذكية.", url: "https://www.semanticscholar.org/" },
+            { name: "EURAXESS Partnering", badge: "شبكة الباحثين الأوروبية", desc: "منصة رسمية تابعة للمفوضية الأوروبية للبحث عن شركاء ومؤسسات بحثية لتكوين تحالفات لمشروعات التمويل.", url: "https://euraxess.ec.europa.eu/partnering" },
+            { name: "ResearchGate", badge: "شبكة تواصل علمي", desc: "شبكة اجتماعية للباحثين تتيح متابعة المختبرات البحثية، قراءة الملخصات، والتواصل المباشر مع المؤلفين.", url: "https://www.researchgate.net/" },
+            { name: "Dimensions.ai (Free)", badge: "تحليل المنح والأبحاث", desc: "قاعدة بيانات تتيح استكشاف الأبحاث، المنح الممولة، وبراءات الاختراع لتحديد الجهات النشطة في مجالك.", url: "https://app.dimensions.ai/discover/publication" },
+            { name: "Lens.org", badge: "الأبحاث وبراءات الاختراع", desc: "منصة مفتوحة تربط الإنتاج العلمي ببراءات الاختراع والمؤسسات المبتكرة حول العالم.", url: "https://www.lens.org/" }
         ];
 
         const partnerEvaluationCriteria = [
@@ -2778,20 +3073,6 @@
             renderAdminLogs();
             renderCentralOpportunities();
             renderPartnershipsSection();
-        }
-
-                sourceBadge.textContent = "متصل بقاعدة البيانات السحابية (Google Sheets)";
-                sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold";
-            } catch (err) {
-                syncLabel.textContent = "2026-12-08 12:10 (توقيت القاهرة)";
-                sourceBadge.textContent = "البيانات الموثقة المدمجة (جاهزة للعمل)";
-                sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-blue-950 text-sky-300 border border-blue-700 font-bold";
-                if (forceTrigger) throw err;
-            }
-
-            renderLiveUpdates();
-            renderUrgentDeadlines();
-            renderAdminLogs();
         }
 
         function renderUrgentDeadlines() {
@@ -3904,9 +4185,7 @@
             box.innerHTML = answers[question] || `<p>يرجى استخدام محرك البحث أعلاه لاستكشاف جميع أقسام الدليل.</p>`;
         }
 
-        // =========================================================================
         // RENDER ENGINE: PARTNERSHIPS SECTION & CENTRAL OPPORTUNITIES DATABASE
-        // =========================================================================
         function renderPartnershipsSection() {
             const grid = document.getElementById('partnershipsGrid');
             const actGrid = document.getElementById('partnershipActivitiesGrid');
@@ -4037,7 +4316,6 @@
             const dlVal = document.getElementById('oppDeadlineFilter')?.value || "ALL";
 
             const filtered = centralOpportunitiesStore.filter(o => {
-                // ضابط صارم: لا تُعرض الفرص المصنفة Ineligible كبرامج متاحة للمستفيدين
                 if (o.PSU_Availability_Status === "Ineligible") return false;
 
                 const matchQ = !q || (o.Title_AR + " " + o.Title_EN + " " + o.Funding_Agency + " " + o.Parent_Program + " " + o.Disciplines_Summary).toLowerCase().includes(q);
@@ -4185,7 +4463,6 @@
             runGlobalSearch();
             fetchCloudUpdates(false);
 
-            // تفعيل الوصول السري للمسؤول عبر الرابط (?admin=1) أو اختصار (Ctrl + Shift + A)
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('admin') === '1' || adminSessionToken) {
                 openSecretAdminAccess();

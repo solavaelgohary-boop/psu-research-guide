@@ -225,8 +225,9 @@
                 <ul class="flex items-center gap-1.5 min-w-max text-xs sm:text-sm font-semibold">
                     <li><button onclick="navigateTo('section-home')" data-target="section-home" class="nav-pill active px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-house text-amber-400"></i> الرئيسية</button></li>
                     <li><button onclick="navigateTo('section-updates')" data-target="section-updates" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5 text-teal-200"><i class="fa-solid fa-bolt text-teal-400"></i> آخر تحديثات الدليل</button></li>
+                    <li><button onclick="navigateTo('section-partnerships')" data-target="section-partnerships" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5 text-amber-200"><i class="fa-solid fa-handshake text-amber-400"></i> الشراكات الدولية</button></li>
+                    <li><button onclick="navigateTo('section-opportunities')" data-target="section-opportunities" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar text-amber-300"></i> فرص التمويل والمنح</button></li>
                     <li><button onclick="navigateTo('section-journey')" data-target="section-journey" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-route text-sky-300"></i> رحلة الباحث (4 خطوات)</button></li>
-                    <li><button onclick="navigateTo('section-opportunities')" data-target="section-opportunities" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar text-amber-300"></i> فرص التعاون والمنح</button></li>
                     <li><button onclick="navigateTo('section-open-resources')" data-target="section-open-resources" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-book-open text-emerald-300"></i> المصادر المفتوحة</button></li>
                     <li><button onclick="navigateTo('section-identity')" data-target="section-identity" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-id-card text-purple-300"></i> الهوية والتواصل</button></li>
                     <li><button onclick="navigateTo('section-publishing')" data-target="section-publishing" class="nav-pill px-3 py-1.5 rounded-lg transition hover:bg-blue-800/80 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-rose-300"></i> النشر الآمن والمجلات</button></li>
@@ -300,11 +301,14 @@
                             <button onclick="navigateTo('section-journey')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
                                 <i class="fa-solid fa-rocket"></i> ابدأ رحلتك البحثية الآن
                             </button>
-                            <button onclick="openPartnerEvaluatorDirectly()" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
-                                <i class="fa-solid fa-bullseye"></i> تقييم شريك بحثي محتمل
+                            <button onclick="navigateTo('section-partnerships')" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-handshake"></i> الشراكات الدولية لجامعة بورسعيد
                             </button>
-                            <button onclick="navigateTo('section-opportunities')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2 backdrop-blur-sm">
-                                <i class="fa-solid fa-hand-holding-dollar"></i> استكشف المنح والتمويل
+                            <button onclick="navigateTo('section-opportunities')" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-hand-holding-dollar"></i> بوابة فرص التمويل والمنح
+                            </button>
+                            <button onclick="openPartnerEvaluatorDirectly()" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2 backdrop-blur-sm">
+                                <i class="fa-solid fa-bullseye"></i> تقييم شريك بحثي محتمل
                             </button>
                         </div>
                     </div>
@@ -387,33 +391,50 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div onclick="navigateTo('section-partnerships')" class="cursor-pointer bg-white rounded-2xl p-6 border-2 border-amber-300/80 shadow-sm card-hover group">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl group-hover:bg-amber-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">مُحدّث وموثق</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">الشراكات والتعاون البحثي الدولي</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            سجل الجامعات والهيئات الدولية المتعاونة مع جامعة بورسعيد، الاتفاقيات ومذكرات التفاهم والعضويات، والأنشطة المنفذة.
+                        </p>
+                        <span class="text-xs font-bold text-amber-700 flex items-center gap-1">استعراض الشراكات والاتفاقيات <i class="fa-solid fa-arrow-left"></i></span>
+                    </div>
+
+                    <div onclick="navigateTo('section-opportunities')" class="cursor-pointer bg-white rounded-2xl p-6 border-2 border-teal-300/80 shadow-sm card-hover group">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-teal-100 text-psu-teal flex items-center justify-center text-xl group-hover:bg-psu-teal group-hover:text-white transition">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 text-[10px] font-extrabold">قاعدة مركزية</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">فرص التمويل والمنح البحثية</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                            بوابة تفاعلية لنداءات التمويل والمنح الدولية المصنفة حسب الكلية والتخصص والأهلية وحالة التقديم، مع 10 هيئات دائمة.
+                        </p>
+                        <span class="text-xs font-bold text-psu-teal flex items-center gap-1">استكشف الفرص والمنح الآن <i class="fa-solid fa-arrow-left"></i></span>
+                    </div>
+
                     <div onclick="navigateTo('section-journey')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-psu-blue flex items-center justify-center text-xl mb-4 group-hover:bg-psu-blue group-hover:text-white transition">
                             <i class="fa-solid fa-route"></i>
                         </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">1. رحلة الباحث وتقييم الشريك</h4>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">رحلة الباحث وتقييم الشريك</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
                             دليل عملي من 4 خطوات: تحديد الفكرة، اكتشاف الشركاء، <strong>أداة تقييم الشريك المحتمل (100 نقطة)</strong>، وخطة التواصل.
                         </p>
                         <span class="text-xs font-bold text-psu-blue flex items-center gap-1">ابدأ الرحلة وأداة التقييم <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
 
-                    <div onclick="navigateTo('section-opportunities')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition">
-                            <i class="fa-solid fa-hand-holding-dollar"></i>
-                        </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">2. فرص التعاون البحثي والمنح</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            استكشف 10 هيئات ومنصات تمويل دولية كبرى، وتعرّف على 12 مسارًا تفاعليًا للتعاون والجهات الداعمة لكل مسار.
-                        </p>
-                        <span class="text-xs font-bold text-amber-700 flex items-center gap-1">استعراض المنح والهيئات <i class="fa-solid fa-arrow-left"></i></span>
-                    </div>
-
                     <div onclick="navigateTo('section-open-resources')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
                         <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
                             <i class="fa-solid fa-book-open-reader"></i>
                         </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">3. مصادر البحث العلمي المفتوحة</h4>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">مصادر البحث العلمي المفتوحة</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
                             11 قاعدة بيانات ومستودعًا رقميًا عالميًا مفتوح الوصول للأبحاث والكتب والبيانات مع فلاتر بحث متقدمة.
                         </p>
@@ -424,7 +445,7 @@
                         <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
                             <i class="fa-solid fa-id-badge"></i>
                         </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">4. الهوية الأكاديمية والتواصل الدولي</h4>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">الهوية الأكاديمية والتواصل الدولي</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
                             إعداد ملفات ORCID وScopus وGoogle Scholar باحترافية، مع 6 نماذج رسائل إنجليزية قابلة للتعديل والنسخ.
                         </p>
@@ -435,22 +456,11 @@
                         <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4 group-hover:bg-rose-600 group-hover:text-white transition">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">5. النشر العلمي الآمن وفحص المجلات</h4>
+                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">النشر الآمن والذكاء الاصطناعي</h4>
                         <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            فهم تصنيفات Q1–Q4، التحقق عبر Scopus وClarivate وDOAJ، وقائمة فحص تفاعلية ضد المجلات المفترسة.
+                            فحص المجلات (Q1–Q4) ضد المجلات المفترسة، و13 أداة ذكاء اصطناعي بحثية، ودليل التخصصات الـ 19 بالجامعة.
                         </p>
-                        <span class="text-xs font-bold text-rose-700 flex items-center gap-1">افحص مجلتك الآن <i class="fa-solid fa-arrow-left"></i></span>
-                    </div>
-
-                    <div onclick="navigateTo('section-ai')" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm card-hover group">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-4 group-hover:bg-cyan-600 group-hover:text-white transition">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                        <h4 class="text-lg font-extrabold text-psu-navy mb-1">6. الذكاء الاصطناعي ودليل التخصصات</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                            13 أداة ذكاء اصطناعي بحثية وضوابط الأخلاقيات، بالإضافة إلى دليل التخصصات الأكاديمية بجامعة بورسعيد.
-                        </p>
-                        <span class="text-xs font-bold text-cyan-700 flex items-center gap-1">استكشف الأدوات والتخصصات <i class="fa-solid fa-arrow-left"></i></span>
+                        <span class="text-xs font-bold text-rose-700 flex items-center gap-1">افحص مجلتك والأدوات <i class="fa-solid fa-arrow-left"></i></span>
                     </div>
                 </div>
             </div>
@@ -473,12 +483,12 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                            <div class="text-2xl font-extrabold text-psu-navy">39</div>
-                            <div class="text-xs font-bold text-slate-600 mt-1">رابطًا ومصدرًا رسميًا</div>
+                            <div class="text-2xl font-extrabold text-psu-navy">15</div>
+                            <div class="text-xs font-bold text-slate-600 mt-1">مؤسسة وشبكة شريكة</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
-                            <div class="text-2xl font-extrabold text-psu-blue">10</div>
-                            <div class="text-xs font-bold text-slate-600 mt-1">هيئات منح دولية</div>
+                            <div class="text-2xl font-extrabold text-psu-blue">10+</div>
+                            <div class="text-xs font-bold text-slate-600 mt-1">هيئات وبرامج تمويل</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
                             <div class="text-2xl font-extrabold text-emerald-700">13</div>
@@ -520,187 +530,120 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 2: WEEKLY LIVE UPDATES & CLOUD SYNC                  -->
+        <!-- NEW VIEW: INTERNATIONAL RESEARCH COLLABORATION            -->
         <!-- ========================================================= -->
-        <section id="section-updates" class="guide-section hidden space-y-6 animate-fadeIn">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <section id="section-partnerships" class="guide-section hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
                 <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200 mb-2">
-                            <span class="w-2 h-2 rounded-full bg-teal-600 live-dot"></span>
-                            <span>نظام المتابعة الأسبوعية التلقائية (كل إثنين 9:00 صباحًا – توقيت القاهرة)</span>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-extrabold border border-amber-200 mb-2">
+                            <i class="fa-solid fa-handshake text-amber-600"></i>
+                            <span>سجل التعاون المؤسسي الموثق • جامعة بورسعيد</span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy">
-                            آخر تحديثات الدليل <span class="text-base font-bold text-slate-500 en-text">(Weekly Live Updates)</span>
+                            الشراكات والتعاون البحثي الدولي <span class="text-base font-bold text-slate-500 en-text">(International Research Collaboration)</span>
                         </h2>
-                    </div>
-
-                    <!-- زر لوحة الإدارة مخفي افتراضيًا عن الزوار ويظهر للمسؤول فقط -->
-                    <div id="adminSecretButtonWrapper" class="hidden flex flex-wrap items-center gap-2">
-                        <button onclick="toggleAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow transition flex items-center gap-2">
-                            <i class="fa-solid fa-lock text-amber-400"></i>
-                            <span>لوحة إدارة التحديثات (للمسؤول)</span>
-                        </button>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-4xl leading-relaxed">
+                            حصر موثق للجامعات والهيئات والشبكات الدولية المرتبطة بجامعة بورسعيد (اتفاقيات تعاون، مذكرات تفاهم، عضويات، وأنشطة تنفيذية)، مع التمييز الصريح بين <strong>العلاقات المثبتة والمعلنة رسميًا</strong> وبين <strong>المباحثات والمقترحات قيد الإعداد أو التحقق</strong>.
+                        </p>
                     </div>
                 </div>
 
-                <div class="mt-4 p-3.5 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
-                        <span class="font-bold">آخر تحديث شامل للدليل:</span>
-                        <span id="lastGlobalSyncLabel" class="text-sky-300 font-extrabold en-text">جاري التحميل...</span>
+                <!-- Summary KPIs for Partnerships -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-2xl font-extrabold text-psu-navy">15</div>
+                        <div class="font-bold text-slate-600 mt-0.5">إجمالي الجهات والشبكات</div>
                     </div>
-                    <div class="flex items-center gap-2 text-slate-300">
-                        <span>مصدر البيانات:</span>
-                        <span id="syncSourceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">
-                            قاعدة البيانات السحابية الموثقة (Google Sheets)
-                        </span>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <div class="text-2xl font-extrabold text-emerald-700">4</div>
+                        <div class="font-bold text-emerald-900 mt-0.5">اتفاقيات تعاون موقعة</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+                        <div class="text-2xl font-extrabold text-psu-blue">3</div>
+                        <div class="font-bold text-blue-900 mt-0.5">مذكرات تفاهم (MoUs)</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <div class="text-2xl font-extrabold text-purple-700">2</div>
+                        <div class="font-bold text-purple-900 mt-0.5">بروتوكول وعضوية شبكة</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 col-span-2 sm:col-span-1">
+                        <div class="text-2xl font-extrabold text-amber-700">6</div>
+                        <div class="font-bold text-amber-900 mt-0.5">مباحثات ومقترحات قيد الإعداد</div>
                     </div>
                 </div>
 
-                <div id="urgentDeadlinesBox" class="mt-5 p-4 rounded-2xl bg-gradient-to-l from-amber-50 to-rose-50/60 border border-amber-200">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-sm font-extrabold text-amber-900 flex items-center gap-2">
-                            <i class="fa-solid fa-bell text-amber-600"></i>
-                            رادار الفرص العاجلة (مواعيد إغلاق مؤكدة خلال 7 / 14 / 30 يومًا)
-                        </h3>
-                        <span class="text-[11px] text-amber-800 font-semibold">* لا يتم عرض أي تنبيه لموعد غير مؤكد</span>
+                <!-- Legal Verification Disclaimer Banner -->
+                <div class="p-4 rounded-2xl bg-slate-900 text-white text-xs flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-scale-balanced text-amber-400 text-lg mt-0.5"></i>
+                        <div>
+                            <div class="font-extrabold text-amber-300">ضابط الدقة القانونية والشفافية المؤسسية:</div>
+                            <p class="text-slate-300 mt-0.5 leading-relaxed">
+                                يتم التمييز بوضوح في كل بطاقة بين <strong>«العلاقات الموقعة والمعلنة رسميًا»</strong> وبين <strong>«المباحثات والمقترحات غير المؤكدة تعاقديًا»</strong>. ولا يعني وجود مذكرة تفاهم أو مباحثات وجود تمويل تلقائي دون التقدم لنداء تمويل رسمي.
+                            </p>
+                        </div>
                     </div>
-                    <div id="urgentDeadlinesList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
                 </div>
 
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <!-- Search & Filters Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث باسم الجامعة أو الجهة أو التخصص:</label>
+                        <input type="text" id="partnerSearchInput" oninput="renderPartnershipsSection()" placeholder="مثال: غنت، الهند، باتراس، ذكاء اصطناعي، Téthys..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
+                    </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث في التحديثات:</label>
-                        <input type="text" id="updateSearchInput" oninput="renderLiveUpdates()" placeholder="ابحث بالعنوان أو الملخص..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">تصفية حسب القسم:</label>
-                        <select id="updateSectionFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
-                            <option value="ALL">جميع الأقسام السبعة</option>
-                            <option value="المنح والتمويل">المنح والتمويل</option>
-                            <option value="مصادر البحث العلمي المفتوحة">مصادر البحث العلمي المفتوحة</option>
-                            <option value="اكتشاف الباحثين والشركاء">اكتشاف الباحثين والشركاء</option>
-                            <option value="الهوية الأكاديمية والتواصل">الهوية الأكاديمية والتواصل</option>
-                            <option value="النشر العلمي وفحص المجلات">النشر العلمي وفحص المجلات</option>
-                            <option value="أدوات الذكاء الاصطناعي للبحث العلمي">أدوات الذكاء الاصطناعي للبحث العلمي</option>
-                            <option value="جامعة بورسعيد">جامعة بورسعيد</option>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">تصفية حسب الدولة:</label>
+                        <select id="partnerCountryFilter" onchange="renderPartnershipsSection()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="ALL">جميع الدول</option>
+                            <option value="الهند">الهند</option>
+                            <option value="فرنسا">فرنسا</option>
+                            <option value="بلجيكا">بلجيكا</option>
+                            <option value="اليونان">اليونان</option>
+                            <option value="ألمانيا">ألمانيا</option>
+                            <option value="سلوفاكيا">سلوفاكيا</option>
+                            <option value="الأردن">الأردن</option>
+                            <option value="إيطاليا">إيطاليا</option>
+                            <option value="الصين">الصين</option>
+                            <option value="دولي / مصر">دولي / مصر</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">حالة التحديث / الفرصة:</label>
-                        <select id="updateStatusFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">نوع العلاقة القانونية:</label>
+                        <select id="partnerTypeFilter" onchange="renderPartnershipsSection()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="ALL">جميع أنواع العلاقات</option>
+                            <option value="اتفاقية تعاون رسمية موقعة">اتفاقيات تعاون موقعة</option>
+                            <option value="مذكرة تفاهم (MoU)">مذكرات تفاهم (MoU)</option>
+                            <option value="بروتوكول تعاون">بروتوكولات تعاون</option>
+                            <option value="عضوية في اتحاد أو شبكة دولية">عضويات وشبكات دولية</option>
+                            <option value="مباحثات ومقترحات قيد الإعداد">مباحثات ومقترحات غير مؤكدة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">حالة التحقق والتوثيق:</label>
+                        <select id="partnerStatusFilter" onchange="renderPartnershipsSection()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
                             <option value="ALL">جميع الحالات</option>
-                            <option value="جديد">جديد</option>
-                            <option value="تم التحديث">تم التحديث</option>
-                            <option value="قريبة الإغلاق">قريبة الإغلاق</option>
-                            <option value="مفتوحة">مفتوحة</option>
-                            <option value="موعد غير مؤكد">موعد غير مؤكد (برامج دائمة)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">تاريخ التحديث:</label>
-                        <select id="updateDateFilter" onchange="renderLiveUpdates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:border-psu-teal">
-                            <option value="ALL">جميع التواريخ (أحدث 10 تحديثات)</option>
-                            <option value="7">آخر 7 أيام</option>
-                            <option value="30">آخر 30 يومًا</option>
+                            <option value="CONFIRMED">علاقات موقعة / معلنة رسميًا</option>
+                            <option value="PENDING">مباحثات / قيد التحقق</option>
                         </select>
                     </div>
                 </div>
 
-                <div id="liveUpdatesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="partnershipsCountBadge" class="text-xs font-extrabold text-psu-navy"></div>
 
-                <div id="adminPanelContainer" class="hidden mt-8 pt-6 border-t-2 border-dashed border-slate-300">
-                    <div id="adminLoginBox" class="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-2xl shadow-xl text-center space-y-4">
-                        <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mx-auto">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="text-lg font-extrabold">الدخول إلى لوحة إدارة التحديثات</h3>
-                        <p class="text-xs text-slate-300">مخصصة لمسؤولي الإدارة العامة للمكتبات – جامعة بورسعيد (التحقق عبر الخادم)</p>
-                        <div class="flex gap-2">
-                            <input type="password" id="adminPassInput" autocomplete="off" onkeyup="if(event.key==='Enter') unlockAdminPanel()" placeholder="أدخل رمز الإدارة السري..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm text-center focus:outline-none focus:border-amber-400">
-                            <button onclick="unlockAdminPanel()" id="btnUnlockAdmin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
-                                تحقق ودخول
-                            </button>
-                        </div>
-                        <p id="adminPassError" class="hidden text-xs text-rose-400 font-bold"></p>
+                <!-- Partnerships Cards Grid -->
+                <div id="partnershipsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <!-- Executed Activities & Announced Programs Sub-section -->
+                <div class="pt-6 border-t border-slate-200 space-y-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-psu-navy flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check text-psu-teal"></i>
+                            الأنشطة البحثية المنفذة والبرامج المشتركة المعلنة (4 سجلات موثقة)
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-0.5">رصد مستقل للزيارات العلمية، استقبال الباحثين، والمنح الطلابية المنبثقة عن الشراكات الدولية.</p>
                     </div>
-
-                    <div id="adminDashboardContent" class="hidden space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-300">
-                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
-                            <div>
-                                <h3 class="text-lg font-extrabold text-psu-navy flex items-center gap-2">
-                                    <i class="fa-solid fa-sliders text-psu-teal"></i>
-                                    لوحة التحكم في نظام التحديث الأسبوعي وقاعدة البيانات
-                                </h3>
-                                <p class="text-xs text-slate-600">تشغيل التحديث الفوري، مراقبة السجلات، وإدارة المصادر المعتمدة</p>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="triggerManualSyncNow()" id="btnManualSync" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow flex items-center gap-2 transition">
-                                    <i class="fa-solid fa-rotate"></i>
-                                    <span>تحديث المحتوى الآن</span>
-                                </button>
-                                <button onclick="lockAdminPanel()" class="px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
-                                    قفل اللوحة
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="adminSyncMessage" class="hidden p-3 rounded-xl text-xs font-bold"></div>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-xs text-slate-500">آخر تحديث ناجح</div>
-                                <div id="adminLastSyncStat" class="text-sm font-extrabold text-psu-navy mt-1 en-text">-</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-xs text-slate-500">العناصر النشطة</div>
-                                <div id="adminTotalItemsStat" class="text-lg font-extrabold text-teal-700 mt-1">0</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-xs text-slate-500">المصادر المعتمدة</div>
-                                <div id="adminSourcesCountStat" class="text-lg font-extrabold text-psu-blue mt-1">9</div>
-                            </div>
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-xs text-slate-500">الجدول الزمني</div>
-                                <div class="text-xs font-extrabold text-amber-700 mt-1">كل إثنين 9:00 ص</div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                            <div class="px-4 py-3 bg-psu-navy text-white text-xs font-bold flex items-center justify-between">
-                                <span>سجل التحديثات السابقة (Update Logs)</span>
-                                <span class="text-sky-200">يعرض آخر 10 عمليات تشغيل</span>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-right text-xs">
-                                    <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                                        <tr>
-                                            <th class="p-2.5">التاريخ والوقت</th>
-                                            <th class="p-2.5">نوع التشغيل</th>
-                                            <th class="p-2.5">الحالة</th>
-                                            <th class="p-2.5">جديد</th>
-                                            <th class="p-2.5">مُحدّث</th>
-                                            <th class="p-2.5">روابط مفحوصة</th>
-                                            <th class="p-2.5">مؤرشف</th>
-                                            <th class="p-2.5">ملاحظات</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="adminLogsTableBody" class="divide-y divide-slate-100"></tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
-                            <label class="block text-xs font-extrabold text-psu-navy">رابط واجهة Google Apps Script Web App المتصل بقاعدة البيانات:</label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="url" id="cloudApiUrlInput" dir="ltr" class="en-block flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 text-slate-700">
-                                <button onclick="saveCloudApiUrl()" class="px-4 py-2 rounded-xl bg-psu-blue hover:bg-blue-800 text-white text-xs font-bold shrink-0">
-                                    حفظ الرابط ومزامنة البيانات
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="partnershipActivitiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
         </section>
@@ -1102,139 +1045,139 @@
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">القسم الثالث • فرص وبرامج التمويل</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">فرص التعاون البحثي الدولي والمنح والتمويل</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">دليل شامل لأهم هيئات التمويل الدولية (10 جهات) وأنواع التعاون الأكاديمي التفاعلية (12 مسارًا).</p>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">بوابة الفرص المركزية • Data Dictionary v2.0</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">
+                            فرص التمويل والمنح البحثية <span class="text-base font-bold text-slate-500 en-text">(Research Funding & Opportunities)</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            تصفح النداءات وفرص التمويل الدولية المصنفة وفق أهلية جامعة بورسعيد، وحالة التقديم، والكليات والتخصصات المناسبة، بالإضافة إلى 10 هيئات دائمة و12 مسارًا للتعاون.
+                        </p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap gap-2 mt-5">
-                    <button onclick="switchOppTab('funding')" id="opp-tab-funding" class="opp-tab tab-active px-4 py-2.5 rounded-xl border text-sm font-bold transition">
-                        <i class="fa-solid fa-coins ml-1"></i> هيئات المنح والتمويل الدولية (10 جهات)
+                    <button onclick="switchOppTab('calls')" id="opp-tab-calls" class="opp-tab tab-active px-4 py-2.5 rounded-xl border text-sm font-bold transition">
+                        <i class="fa-solid fa-bullhorn ml-1"></i> بوابة النداءات والمنح الموثقة (قاعدة البيانات)
+                    </button>
+                    <button onclick="switchOppTab('funding')" id="opp-tab-funding" class="opp-tab bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 px-4 py-2.5 rounded-xl border text-sm font-bold transition">
+                        <i class="fa-solid fa-coins ml-1"></i> هيئات المنح الدائمة (10 جهات)
                     </button>
                     <button onclick="switchOppTab('types')" id="opp-tab-types" class="opp-tab bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 px-4 py-2.5 rounded-xl border text-sm font-bold transition">
-                        <i class="fa-solid fa-layer-group ml-1"></i> أنواع فرص التعاون الدولي (12 نوعًا)
+                        <i class="fa-solid fa-layer-group ml-1"></i> مسارات التعاون الدولي (12 نوعًا)
                     </button>
                     <button onclick="switchOppTab('matrix')" id="opp-tab-matrix" class="opp-tab bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 px-4 py-2.5 rounded-xl border text-sm font-bold transition">
-                        <i class="fa-solid fa-table ml-1"></i> قاعدة الفرص القابلة للتحديث
+                        <i class="fa-solid fa-table ml-1"></i> الجدول المقارن السريع
                     </button>
                 </div>
 
-                <div id="opp-panel-funding" class="opp-panel mt-6 space-y-4">
-                    <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-info text-psu-blue text-base"></i>
-                        <span><strong>التزام الشفافية والدقة:</strong> البرامج المعروضة أدناه هي برامج ومنصات تمويل دولية دائمة؛ يجب دائمًا مراجعة أحدث النداءات الرسمية وشروط الأهلية ومواعيد الإغلاق عبر الروابط الرسمية المرفقة.</span>
-                    </div>
-                    <div id="fundingAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-                </div>
-
-                <!-- Interactive 12 Collaboration Types Panel -->
-                <div id="opp-panel-types" class="opp-panel hidden mt-6 space-y-6">
-                    <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 flex items-center justify-between gap-2">
+                <!-- NEW CENTRAL OPPORTUNITIES DATABASE PANEL (Data Dictionary v2.0) -->
+                <div id="opp-panel-calls" class="opp-panel mt-6 space-y-5">
+                    <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-hand-pointer text-psu-teal text-base"></i>
-                            <span><strong>دليل تفاعلي عملي:</strong> اضغط على أي نوع من أنواع التعاون الاثني عشر أدناه لعرض <strong>الجهات والمنصات الرسمية الداعمة له</strong> وخطوات الاستفادة الفورية.</span>
+                            <i class="fa-solid fa-shield-check text-psu-teal text-base"></i>
+                            <span><strong>ضابط الحوكمة والأهلية:</strong> لا تُعرض أي فرصة باعتبارها مؤهلة لجامعة بورسعيد دون دليل رسمي. الفرص قيد المراجعة تظهر بوضوح تحت تصنيف <strong>«قيد التحقق (Verification pending)»</strong>.</span>
                         </div>
+                        <span id="centralOppsSyncBadge" class="px-2.5 py-1 rounded-lg bg-white border border-teal-300 font-bold text-[11px]">مرتبط بقاعدة البيانات المركزية</span>
                     </div>
 
-                    <div id="collabTypeDetailDrawer" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 to-[#0f294a] text-white p-5 sm:p-6 shadow-xl border-2 border-psu-teal animate-fadeIn space-y-4">
-                        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-white/15">
+                    <!-- 7 Comprehensive Filters -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                             <div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-[11px] font-bold">
-                                    الجهات والمنصات الداعمة لهذا المسار
-                                </span>
-                                <h3 id="drawerCollabTitle" class="text-lg sm:text-xl font-extrabold text-white mt-1"></h3>
-                                <p id="drawerCollabHowTo" class="text-xs text-sky-200 mt-1 leading-relaxed"></p>
+                                <label class="block font-bold text-slate-600 mb-1">بحث بالاسم أو البرنامج أو الكلمات المفتاحية:</label>
+                                <input type="text" id="oppCallSearch" oninput="renderCentralOpportunities()" placeholder="مثال: MSCA، Erasmus، STDF، PRIMA، غنت..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                             </div>
-                            <button onclick="closeCollabDrawer()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">
-                                <i class="fa-solid fa-xmark ml-1"></i> إغلاق
-                            </button>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">الكلية / القطاع البحثي:</label>
+                                <select id="oppFacultyFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع كليات وتخصصات الجامعة</option>
+                                    <option value="الهندسة">الهندسة والعلوم البحرية والطاقة</option>
+                                    <option value="العلوم">العلوم الأساسية وعلوم البحار</option>
+                                    <option value="الطب">الطب والصيدلة والتمريض</option>
+                                    <option value="التجارة">التجارة وتكنولوجيا الإدارة ونظم المعلومات</option>
+                                    <option value="الآداب">الآداب والتربية والحقوق والسياحة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">الدولة / النطاق الجغرافي:</label>
+                                <select id="oppCountryFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع الدول والأقاليم</option>
+                                    <option value="الاتحاد الأوروبي">الاتحاد الأوروبي</option>
+                                    <option value="حوض البحر المتوسط">حوض البحر المتوسط</option>
+                                    <option value="بلجيكا">بلجيكا</option>
+                                    <option value="فرنسا">فرنسا</option>
+                                    <option value="ألمانيا">ألمانيا</option>
+                                    <option value="دولي">دولي / متعدد الدول</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">الجهة الممولة:</label>
+                                <select id="oppAgencyFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع الجهات الممولة</option>
+                                    <option value="المفوضية الأوروبية">المفوضية الأوروبية (Horizon / MSCA / Erasmus+)</option>
+                                    <option value="STDF">هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)</option>
+                                    <option value="PRIMA">مبادرة بريما (PRIMA)</option>
+                                    <option value="Ghent">جامعة غنت (Ghent BOF)</option>
+                                    <option value="TWAS">أكاديمية العلوم العالمية (TWAS)</option>
+                                    <option value="UNESCO">منظمة اليونسكو (UNESCO)</option>
+                                    <option value="Humboldt">مؤسسة ألكسندر فون هومبولت (Humboldt)</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <div id="drawerCollabAgenciesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-1">
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">نوع التمويل (Funding Type):</label>
+                                <select id="oppTypeFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع أنواع التمويل التسعة</option>
+                                    <option value="مشروع بحثي مشترك">مشروع بحثي مشترك</option>
+                                    <option value="منحة تمويل بحث فردي">منحة تمويل بحث فردي</option>
+                                    <option value="زمالة ما بعد الدكتوراه">زمالة ما بعد الدكتوراه</option>
+                                    <option value="منحة دراسات عليا">منحة دراسات عليا</option>
+                                    <option value="إشراف مشترك">إشراف مشترك</option>
+                                    <option value="حراك وتبادل أكاديمي/بحثي">حراك وتبادل أكاديمي/بحثي</option>
+                                    <option value="بناء قدرات وتطوير مؤسسي">بناء قدرات وتطوير مؤسسي</option>
+                                    <option value="برامج توظيف ومسار مهني بحثي">برامج توظيف ومسار مهني بحثي</option>
+                                    <option value="تنظيم فعاليات وورش عمل علمية">تنظيم فعاليات وورش عمل علمية</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">حالة الفرصة دوليًا (International Status):</label>
+                                <select id="oppStatusFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع الحالات (Open / Future / Periodic / Closed / Suspended)</option>
+                                    <option value="Open">Open – مفتوحة للتقديم</option>
+                                    <option value="Future">Future – مستقبلية</option>
+                                    <option value="Periodic">Periodic – دورية</option>
+                                    <option value="Closed">Closed – مغلقة</option>
+                                    <option value="Suspended or Unannounced">Suspended or Unannounced – معلقة أو غير معلنة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">أهلية جامعة بورسعيد (PSU Eligibility):</label>
+                                <select id="oppPsuEligibilityFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع حالات الأهلية الموثقة</option>
+                                    <option value="Eligible">Eligible – مؤهلة بدليل رسمي</option>
+                                    <option value="Eligible with conditions">Eligible with conditions – مؤهلة بشروط</option>
+                                    <option value="Verification pending">Verification pending – قيد التحقق</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-600 mb-1">الموعد النهائي (Deadline):</label>
+                                <select id="oppDeadlineFilter" onchange="renderCentralOpportunities()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                                    <option value="ALL">جميع المواعيد</option>
+                                    <option value="FIXED">مواعيد محددة معلنة (Fixed)</option>
+                                    <option value="ROLLING">تقديم مستمر (Rolling)</option>
+                                    <option value="UNANNOUNCED">غير معلن بعد (Unannounced)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
-                    <div id="collabTypesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="centralOppsStatsBar" class="text-xs font-extrabold text-psu-navy"></div>
+                    <div id="centralOpportunitiesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
                 </div>
 
-                <div id="opp-panel-matrix" class="opp-panel hidden mt-6 overflow-x-auto">
-                    <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
-                        <thead class="bg-psu-navy text-white">
-                            <tr>
-                                <th class="p-3">اسم البرنامج / الجهة</th>
-                                <th class="p-3">الجهة المانحة</th>
-                                <th class="p-3">نوع الدعم</th>
-                                <th class="p-3">الفئة المستفيدة</th>
-                                <th class="p-3">النطاق الجغرافي</th>
-                                <th class="p-3">الحالة</th>
-                                <th class="p-3">الرابط الرسمي</th>
-                            </tr>
-                        </thead>
-                        <tbody id="fundingMatrixTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- VIEW 5: OPEN SCIENTIFIC RESOURCES (11 DATABASES)          -->
-        <!-- ========================================================= -->
-        <section id="section-open-resources" class="guide-section hidden space-y-6 animate-fadeIn">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-                <div class="mb-5">
-                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-extrabold border border-emerald-200">القسم الرابع • الوصول الحر للمعرفة</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">مصادر البحث العلمي المفتوحة (11 منصة ومستودعًا عالميًا)</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">قواعد بيانات ومستودعات رقمية موثوقة توفر ملايين الأبحاث والكتب والبيانات العلمية مجانًا دون اشتراك.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">بحث باسم المنصة أو المحتوى:</label>
-                        <input type="text" id="openResSearch" oninput="renderOpenResources()" placeholder="مثال: DOAJ، كتب، أطروحات، بيانات..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">نوع المحتوى العلمي:</label>
-                        <select id="openResTypeFilter" onchange="renderOpenResources()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-                            <option value="ALL">جميع أنواع المحتوى</option>
-                            <option value="مجلات">مجلات علمية محكمة</option>
-                            <option value="أبحاث">أبحاث ومقالات مفتوحة</option>
-                            <option value="كتب">كتب أكاديمية مفتوحة</option>
-                            <option value="مسودات">مسودات بحثية (Preprints)</option>
-                            <option value="بيانات">بيانات بحثية مفتوحة</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">المجال العلمي:</label>
-                        <select id="openResDomainFilter" onchange="renderOpenResources()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-                            <option value="ALL">جميع التخصصات</option>
-                            <option value="متعدد التخصصات">متعدد التخصصات</option>
-                            <option value="العلوم الطبية">العلوم الطبية والصحية</option>
-                            <option value="العلوم والهندسة">العلوم الأساسية والهندسة</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="openResourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- VIEW 6: ACADEMIC IDENTITY & OUTREACH TEMPLATES            -->
-        <!-- ========================================================= -->
-        <section id="section-identity" class="guide-section hidden space-y-6 animate-fadeIn">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
-                <div>
-                    <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-extrabold border border-purple-200">القسم الخامس • الظهور الدولي والمراسلات</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-psu-navy mt-2">الهوية الأكاديمية والتواصل العلمي الدولي</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">توحيد ملفاتك البحثية الرقمية واستخدام نماذج المراسلة الأكاديمية المعتمدة لبدء شراكات دولية ناجحة.</p>
-                </div>
-
-                <div>
-                    <h3 class="text-lg font-extrabold text-psu-navy mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-id-card-clip text-purple-700"></i>
-                        أولاً: ملفات الباحث الرقمية وتوحيد الانتماء المؤسسي لجامعة بورسعيد
-                    </h3>
-                    <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div id="opp-panel-funding" class="opp-panel hidden mt-6 space-y-4">
                         <div>
                             <strong>الصيغة الموحدة للانتماء المؤسسي باللغة الإنجليزية:</strong>
                             <span class="en-text font-bold bg-white px-2.5 py-0.5 rounded border border-purple-300 mr-2">Department of [...], Faculty of [...], Port Said University, Port Said, Egypt</span>
@@ -1499,6 +1442,23 @@
         </div>
     </footer>
 
+    <!-- Opportunity Details Modal -->
+    <div id="opportunityDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
+                <div>
+                    <span id="modalOppIdBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-psu-blue text-[11px] font-extrabold en-text"></span>
+                    <h3 id="modalOppTitleAr" class="text-lg sm:text-xl font-extrabold text-psu-navy mt-1"></h3>
+                    <p id="modalOppTitleEn" class="text-xs text-slate-500 en-text mt-0.5"></p>
+                </div>
+                <button onclick="closeOpportunityModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalOppBody" class="space-y-4 text-xs text-slate-700"></div>
+        </div>
+    </div>
+
     <!-- Copy Toast Notification -->
     <div id="globalToast" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-teal-500 text-xs font-bold flex items-center gap-2">
         <i class="fa-solid fa-circle-check text-teal-400 text-base"></i>
@@ -1641,54 +1601,570 @@
             }
         ];
 
-        const researcherToolsData = [
+        // =========================================================================
+        // VERIFIED PARTNERSHIPS DATABASE (STAGE 2 APPROVED - 15 RECORDS + 4 ACTIVITIES)
+        // =========================================================================
+        let partnershipsStore = [
             {
-                name: "OpenAlex",
-                desc: "فهرس عالمي مفتوح بالكامل يضم أكثر من 250 مليون عمل بحثي وملايين الباحثين والمؤسسات، يتيح معرفة أكثر الباحثين نشرًا في تخصصك.",
-                url: "https://openalex.org/",
-                badge: "مجاني بالكامل • مفتوح المصدر"
+                id: "PART-01",
+                nameAr: "جامعة باتراس",
+                nameEn: "University of Patras",
+                country: "اليونان",
+                city: "باتراس",
+                relationType: "اتفاقية تعاون رسمية موقعة",
+                isConfirmed: true,
+                signDate: "يونيو 2026",
+                validity: "غير منشور (يحتاج صورة الاتفاقية)",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "معلن رسميًا دون توفر نص الاتفاقية",
+                disciplines: "الهندسة، العلوم، التعاون الأكاديمي المشترك",
+                activities: "توقيع اتفاقية تعاون إطارية لتعزيز التبادل الأكاديمي والبحثي المشترك.",
+                evidenceUrl: "https://psu.edu.eg/psu-partners-with-university-of-patras/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "Elsevier LeapSpace™",
-                desc: "مساحة عمل بحثية مدعومة بالذكاء الاصطناعي الموثوق تتيح اكتشاف الباحثين المتعاونين والخبراء وفرص التمويل بناءً على أكثر من 100 مليون سجل مفهرس في Scopus.",
-                url: "https://www.elsevier.com/products/leapspace",
-                badge: "اكتشاف المتعاونين والتمويل"
+                id: "PART-02",
+                nameAr: "جامعة غنت",
+                nameEn: "Ghent University (Universiteit Gent)",
+                country: "بلجيكا",
+                city: "غنت",
+                relationType: "اتفاقية تعاون رسمية موقعة",
+                isConfirmed: true,
+                signDate: "غير منشور (تجديد تعاون 2026)",
+                validity: "غير منشور (توجد أنشطة تنفيذية مرصودة)",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "مثبت جزئيًا ويحتاج مستندًا داخليًا",
+                disciplines: "الطب، علوم البحار، الهندسة، الدراسات العليا",
+                activities: "استقبال باحثين من جامعة غنت بجامعة بورسعيد + إعلان منحة التدريب الإكلينيكي لطلاب الطب (صيف 2027).",
+                evidenceUrl: "https://psu.edu.eg/psu-ghent-university-partnership/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "ORCID Search & Registry",
-                desc: "البحث في السجل الدولي للباحثين باستخدام الاسم أو التخصص أو المؤسسة للوصول إلى السجل الرسمي الموثق للباحث.",
-                url: "https://orcid.org/orcid-search/search",
-                badge: "هوية بحثية موثقة"
+                id: "PART-03",
+                nameAr: "معهد الدراسات الشرقية – أكاديمية العلوم السلوفاكية",
+                nameEn: "Institute of Oriental Studies, Slovak Academy of Sciences",
+                country: "سلوفاكيا",
+                city: "براتيسلافا",
+                relationType: "اتفاقية تعاون رسمية موقعة",
+                isConfirmed: true,
+                signDate: "نوفمبر 2026",
+                validity: "غير منشور",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "معلن رسميًا دون توفر نص الاتفاقية",
+                disciplines: "الآداب، الدراسات الشرقية، العلوم الإنسانية والتراث",
+                activities: "توقيع اتفاقية شراكة استراتيجية للتعاون البحثي والنشر العلمي المشترك.",
+                evidenceUrl: "https://psu.edu.eg/pcu-signs-strategic-partnership-in-slovakia/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "Semantic Scholar",
-                desc: "محرك بحث أكاديمي مدعوم بالذكاء الاصطناعي يحلل الأوراق البحثية ويُظهر شبكة المؤلفين والباحثين المرتبطين بكل موضوع.",
-                url: "https://www.semanticscholar.org/",
-                badge: "تحليل شبكات المؤلفين"
+                id: "PART-04",
+                nameAr: "جامعة العقبة",
+                nameEn: "Aqaba University (Jordan)",
+                country: "الأردن",
+                city: "العقبة",
+                relationType: "اتفاقية تعاون رسمية موقعة",
+                isConfirmed: true,
+                signDate: "30 نوفمبر 2026",
+                validity: "غير منشور",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "معلن رسميًا دون توفر نص الاتفاقية",
+                disciplines: "العلوم البحرية، التكنولوجيا، الإدارة والتبادل الأكاديمي",
+                activities: "توقيع اتفاقية تعاون استراتيجية لتبادل الخبرات الأكاديمية والبحثية.",
+                evidenceUrl: "https://psu.edu.eg/en/port-said-university-signs-strategic-cooperation-agreement-with-aqaba-university-jordan/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "Google Scholar Profiles",
-                desc: "استعراض ملفات الباحثين المصنفة حسب الكلمات المفتاحية ومؤشر الاستشهادات (h-index) لمتابعة أحدث أعمالهم.",
-                url: "https://scholar.google.com/",
-                badge: "سهل وسريع"
+                id: "PART-05",
+                nameAr: "المعهد الهندي للتكنولوجيا غانديناغار",
+                nameEn: "Indian Institute of Technology Gandhinagar (IIT Gandhinagar)",
+                country: "الهند",
+                city: "غانديناغار",
+                relationType: "مذكرة تفاهم (MoU)",
+                isConfirmed: true,
+                signDate: "أغسطس 2026",
+                validity: "غير منشور",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "مثبت بمصدر رسمي مباشر (جامعة بورسعيد + بيان PIB الهندي)",
+                disciplines: "الهندسة، التكنولوجيا، العلوم الأساسية، تنمية القدرات",
+                activities: "زيارة وفد من أعضاء هيئة التدريس لبرنامج تنمية القدرات (FDP) بالهند + ندوات برامج الماجستير والدكتوراه.",
+                evidenceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2300618",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "EURAXESS Partnering",
-                desc: "منصة المفوضية الأوروبية للبحث عن شركاء دوليين ومؤسسات بحثية ترغب في تكوين تحالفات لمشروعات ممولة.",
-                url: "https://euraxess.ec.europa.eu/partnering",
-                badge: "تحالفات ومشروعات أوروبية"
+                id: "PART-06",
+                nameAr: "جامعة شاردا",
+                nameEn: "Sharda University",
+                country: "الهند",
+                city: "نويدا الكبرى",
+                relationType: "مذكرة تفاهم (MoU)",
+                isConfirmed: true,
+                signDate: "24 أغسطس 2026",
+                validity: "غير منشور",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "معلن رسميًا دون توفر نص الاتفاقية",
+                disciplines: "متعدد التخصصات، التبادل الطلابي والأكاديمي",
+                activities: "توقيع مذكرة تفاهم للتعاون الأكاديمي والبحثي المشترك.",
+                evidenceUrl: "https://psu.edu.eg/psu-india-academic-partnership/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "ResearchGate",
-                desc: "شبكة تواصل علمي تتيح متابعة المختبرات البحثية والباحثين وطلب نسخ الأبحاث والتواصل المباشر معهم.",
-                url: "https://www.researchgate.net/",
-                badge: "تواصل أكاديمي مباشر"
+                id: "PART-07",
+                nameAr: "جامعة شتاينبايس للعلوم التطبيقية",
+                nameEn: "Steinbeis University (Steinbeis-Hochschule)",
+                country: "ألمانيا",
+                city: "برلين / ساكسونيا-أنهالت",
+                relationType: "مذكرة تفاهم (MoU)",
+                isConfirmed: true,
+                signDate: "2025",
+                validity: "غير منشور",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "معلن رسميًا دون توفر نص الاتفاقية",
+                disciplines: "نقل التكنولوجيا، الابتكار التطبيقي، الإدارة والهندسة",
+                activities: "توقيع مذكرة تفاهم لتعزيز الشراكات التطبيقية ونقل التكنولوجيا.",
+                evidenceUrl: "https://psu.edu.eg/en/port-said-university-expands-its-global-partnerships-with-steinbeis-university-germany/",
+                lastChecked: "2026-12-10"
             },
             {
-                name: "Lens.org",
-                desc: "منصة مفتوحة لربط الأبحاث العلمية ببراءات الاختراع والمؤسسات المبتكرة، مثالية للتعاون التطبيقي والصناعي.",
-                url: "https://www.lens.org/",
-                badge: "أبحاث وبراءات اختراع"
+                id: "PART-08",
+                nameAr: "أكاديمية هواوي لتكنولوجيا المعلومات والاتصالات",
+                nameEn: "Huawei ICT Academy",
+                country: "دولي / مصر",
+                city: "القاهرة / بورسعيد",
+                relationType: "بروتوكول تعاون",
+                isConfirmed: true,
+                signDate: "غير منشور",
+                validity: "عام واحد (وفق جدول البروتوكولات المنشور؛ دون تاريخ بدء/انتهاء)",
+                statusText: "موقعة ومعلنة رسميًا، وحالة السريان تحتاج إلى التحقق",
+                verificationLevel: "مثبت جزئيًا ويحتاج مستندًا داخليًا",
+                disciplines: "هندسة الحاسبات، الشبكات، الذكاء الاصطناعي، تكنولوجيا الإدارة",
+                activities: "تأهيل الطلاب وأعضاء هيئة التدريس في مسارات تكنولوجيا المعلومات والاتصالات.",
+                evidenceUrl: "https://beta.psu.edu.eg/collaboration-protocols/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-09",
+                nameAr: "اتحاد جامعات البحر المتوسط «تيتيس»",
+                nameEn: "Téthys – Consortium of Euro-Mediterranean Universities",
+                country: "فرنسا",
+                city: "مرسيليا (شبكة متوسطية)",
+                relationType: "عضوية في اتحاد أو شبكة دولية",
+                isConfirmed: true,
+                signDate: "ديسمبر 2026",
+                validity: "عضوية شبكة دولية",
+                statusText: "معلنة رسميًا من جامعة بورسعيد، واستكمال سجل العضوية الدولي يحتاج إلى التحقق",
+                verificationLevel: "مثبت جزئيًا ويحتاج مستندًا داخليًا",
+                disciplines: "التعاون الأورومتوسطي، العلوم البحرية، التنمية المستدامة، العلوم الإنسانية",
+                activities: "الانضمام لشبكة الجامعات الأورومتوسطية لتعزيز المشروعات البحثية والحراك الأكاديمي.",
+                evidenceUrl: "https://psu.edu.eg/psu-joins-tethys-network/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-10",
+                nameAr: "كوليج دو باري",
+                nameEn: "Collège de Paris",
+                country: "فرنسا",
+                city: "باريس",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر (زيارة ومباحثات)",
+                validity: "غير متوفر",
+                statusText: "مباحثات وزيارة معلنة دون إثبات اتفاقية موقعة",
+                verificationLevel: "غير مكتمل التحقق (قيد المناقشة)",
+                disciplines: "الإدارة، اللغات، البرامج الأكاديمية المشتركة",
+                activities: "زيارة وفد ومباحثات حول سبل التعاون الأكاديمي (لم يُثبت توقيع اتفاقية نهائية بعد).",
+                evidenceUrl: "https://psu.edu.eg/college-de-paris/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-11",
+                nameAr: "كلية أسينسيا للأعمال",
+                nameEn: "Ascencia Business School",
+                country: "فرنسا",
+                city: "باريس",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر",
+                validity: "غير متوفر",
+                statusText: "مدرجة بالقائمة الرئيسية لبوابة الجامعة دون بيان توقيع أو رابط مستقل",
+                verificationLevel: "غير مكتمل التحقق (يتطلب إفادة العلاقات الدولية)",
+                disciplines: "إدارة الأعمال، التجارة، الاقتصاد",
+                activities: "علاقة معلنة بالقائمة الرئيسية دون تفاصيل تعاقدية منشورة.",
+                evidenceUrl: "",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-12",
+                nameAr: "مدرسة الهندسة والتكنولوجيا بجامعة سيرجي باريس",
+                nameEn: "CY Tech (CY Cergy Paris Université)",
+                country: "فرنسا",
+                city: "سيرجي",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر",
+                validity: "غير متوفر",
+                statusText: "مدرجة بالقائمة الرئيسية لبوابة الجامعة دون بيان توقيع أو رابط مستقل",
+                verificationLevel: "غير مكتمل التحقق (يتطلب إفادة العلاقات الدولية)",
+                disciplines: "الهندسة، علوم البيانات، التكنولوجيا",
+                activities: "علاقة معلنة بالقائمة الرئيسية دون تفاصيل تعاقدية منشورة.",
+                evidenceUrl: "",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-13",
+                nameAr: "جامعة بيمونتي أورينتالي",
+                nameEn: "Università del Piemonte Orientale (UPO)",
+                country: "إيطاليا",
+                city: "فرشيلي / نوفارا",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر (لقاء أكتوبر 2025)",
+                validity: "غير متوفر",
+                statusText: "مباحثات تعاون أكاديمي وبحثي أولية دون توقيع اتفاقية",
+                verificationLevel: "غير مكتمل التحقق (مباحثات أولية)",
+                disciplines: "العلوم، الطب، الدراسات البيئية والإنسانية",
+                activities: "لقاء تنسيقي لبحث آفاق التعاون البحثي وتبادل الباحثين.",
+                evidenceUrl: "https://psu.edu.eg/psu-upo-discuss-partnership/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-14",
+                nameAr: "جامعة جيانغسو للمحيطات",
+                nameEn: "Jiangsu Ocean University (JOU)",
+                country: "الصين",
+                city: "ليانيونقانغ",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر (اجتماع 5 ديسمبر 2026)",
+                validity: "غير متوفر",
+                statusText: "إعداد 8 مقترحات بحثية مشتركة مع الجانب الصيني (دون اتفاقية نهائية بعد)",
+                verificationLevel: "غير مكتمل التحقق (مقترحات قيد الإعداد)",
+                disciplines: "علوم البحار، الثروة السمكية، الهندسة البحرية والموانئ",
+                activities: "صياغة 8 مقترحات مشروعات بحثية مشتركة للتقدم لجهات التمويل الثنائية.",
+                evidenceUrl: "https://psu.edu.eg/psu-china-research-cooperation/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                id: "PART-15",
+                nameAr: "معهد ووهان-بكين للذكاء الاصطناعي",
+                nameEn: "Wuhan-Beijing Institute of Artificial Intelligence",
+                country: "الصين",
+                city: "ووهان / بكين",
+                relationType: "مباحثات ومقترحات قيد الإعداد",
+                isConfirmed: false,
+                signDate: "غير متوفر (اجتماع 5 ديسمبر 2026)",
+                validity: "غير متوفر",
+                statusText: "إعداد مقترحات بحثية مشتركة في الذكاء الاصطناعي (قيد الإعداد)",
+                verificationLevel: "غير مكتمل التحقق (مقترحات قيد الإعداد)",
+                disciplines: "الذكاء الاصطناعي، هندسة الحاسبات، النمذجة الذكية",
+                activities: "التنسيق لإعداد مقترحات بحثية تطبيقية مشتركة في مجالات الذكاء الاصطناعي.",
+                evidenceUrl: "https://psu.edu.eg/psu-china-research-cooperation/",
+                lastChecked: "2026-12-10"
+            }
+        ];
+
+        const partnershipActivitiesData = [
+            {
+                partner: "جامعة غنت (Ghent University – بلجيكا)",
+                title: "استقبال باحثين من جامعة غنت بجامعة بورسعيد",
+                statusBadge: "نشاط منفذ فعليًا",
+                badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-200",
+                desc: "استقبال باحثين من جامعة غنت بجامعة بورسعيد في إطار التعاون العلمي المشترك وتبادل الخبرات الأكاديمية والبحثية بين الجامعتين.",
+                url: "https://psu.edu.eg/psu-ghent-university-partnership/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                partner: "المعهد الهندي للتكنولوجيا غانديناغار (IIT Gandhinagar – الهند)",
+                title: "زيارة وفد أعضاء هيئة التدريس لبرنامج تنمية القدرات (FDP)",
+                statusBadge: "نشاط منفذ فعليًا (سبتمبر 2026)",
+                badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-200",
+                desc: "مشاركة عضوين من هيئة التدريس بجامعة بورسعيد في زيارة أكاديمية وتدريبية لحرم IIT Gandhinagar بالهند ضمن برنامج تنمية قدرات أعضاء هيئة التدريس.",
+                url: "https://psu.edu.eg/en/visit-to-iit-gandhinagar-to-advance-academic-and-research-cooperation/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                partner: "جامعة غنت (Ghent University – بلجيكا)",
+                title: "منحة التدريب الإكلينيكي لطلاب الطب (صيف 2027)",
+                statusBadge: "برنامج معلن للتنفيذ مستقبلًا (صيف 2027)",
+                badgeClass: "bg-blue-100 text-blue-900 border-blue-200",
+                desc: "إعلان مشترك بين كليتي الطب بجامعة بورسعيد وجامعة غنت بشأن منحة التدريب الإكلينيكي المقررة للطلاب خلال صيف 2027.",
+                url: "https://beta.psu.edu.eg/en/12247/",
+                lastChecked: "2026-12-10"
+            },
+            {
+                partner: "المعهد الهندي للتكنولوجيا غانديناغار (IIT Gandhinagar – الهند)",
+                title: "ندوات تعريفية وبرامج الماجستير والدكتوراه (2026–2027)",
+                statusBadge: "برنامج معلن سابقًا (أكتوبر 2026) – أرشيف",
+                badgeClass: "bg-slate-200 text-slate-800 border-slate-300",
+                desc: "عقد ندوات تعريفية لطلاب جامعة بورسعيد حول برامج الماجستير والدكتوراه بالمعهد للفصل الدراسي الثاني 2026–2027.",
+                url: "https://psu.edu.eg/iit-gandhinagar/",
+                lastChecked: "2026-12-10"
+            }
+        ];
+
+        // =========================================================================
+        // CENTRAL FUNDING OPPORTUNITIES DATABASE (DATA DICTIONARY v2.0 COMPLIANT)
+        // =========================================================================
+        let centralOpportunitiesStore = [
+            {
+                Opportunity_ID: "OPP-2027-001",
+                Call_Cycle_Year: "2027",
+                Call_Code: "HORIZON-WIDERA-2027-ERA",
+                Title_AR: "نداءات توسيع المشاركة وتعزيز منطقة البحث الأوروبية (Horizon Europe WIDERA)",
+                Title_EN: "Horizon Europe – Widening Participation and Strengthening the European Research Area (WIDERA 2027)",
+                Funding_Agency: "المفوضية الأوروبية – Horizon Europe",
+                Parent_Program: "Horizon Europe",
+                Funding_Type: "مشروع بحثي مشترك",
+                Geographic_Scope: "الاتحاد الأوروبي",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible",
+                Applicant_Type: "Institutional",
+                PSU_Institutional_Role: "المستفيد أو الشريك الكامل (Beneficiary / Full Partner)",
+                Target_Beneficiaries: "أعضاء هيئة التدريس; الفرق البحثية; الجامعة كمؤسسة",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب", "التجارة", "الآداب"],
+                Disciplines_Summary: "جميع كليات وتخصصات الجامعة (بحسب محور النداء في برنامج العمل 2027)",
+                Eligibility_Summary: "مصر دولة مرتبطة رسميًا ببرنامج Horizon Europe ومؤهلة للتمويل المباشر ضمن تحالف مؤسسي متعدد الدول وفق شروط كل موضوع.",
+                Requires_Intl_Partner: "نعم – تحالف متعدد الدول",
+                Funding_Value_Text: "يختلف حسب محور النداء (ممولة بنسبة تصل إلى 100% للتكاليف المباشرة)",
+                Project_Duration: "24 – 48 شهرًا",
+                Opening_Date: "2026-12-01",
+                Deadline_Date: "2027-03-18",
+                Deadline_Type: "Fixed",
+                Required_Documents: "مقترح مشروع مشترك عبر بوابة Funding & Tenders، رقم PIC لجامعة بورسعيد، وخطة المساواة بين الجنسين (GEP).",
+                Source_URL: "https://research-and-innovation.ec.europa.eu/strategy/strategy-research-and-innovation/europe-world/international-cooperation/association-horizon-europe/egypt_en",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-002",
+                Call_Cycle_Year: "2027",
+                Call_Code: "HORIZON-MSCA-2027-COFUND-01",
+                Title_AR: "التمويل المشترك لبرامج تدريب الدكتوراه وما بعد الدكتوراه (MSCA COFUND 2027)",
+                Title_EN: "MSCA COFUND 2027 – Co-funding of Regional, National and International Programmes",
+                Funding_Agency: "المفوضية الأوروبية – MSCA",
+                Parent_Program: "Marie Skłodowska-Curie Actions (MSCA)",
+                Funding_Type: "برامج توظيف ومسار مهني بحثي",
+                Geographic_Scope: "الاتحاد الأوروبي",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible with conditions",
+                Applicant_Type: "Institutional",
+                PSU_Institutional_Role: "الشريك المنتسب (Associated Partner) / المؤسسة المستضيفة",
+                Target_Beneficiaries: "طلاب الدكتوراه; باحثو ما بعد الدكتوراه; الجامعة كمؤسسة",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب", "التجارة", "الآداب"],
+                Disciplines_Summary: "جميع التخصصات العلمية والإنسانية (Bottom-up)",
+                Eligibility_Summary: "يتطلب برنامجًا مؤسسيًا لتدريب وتوظيف الباحثين مع توفير تمويل مشترك (Co-funding) والتزام كامل بقاعدة الحراك الدولي (Mobility Rule).",
+                Requires_Intl_Partner: "نعم – تحالف متعدد الدول",
+                Funding_Value_Text: "مساهمة شهرية ثابتة لكل باحث وفق دليل MSCA 2027",
+                Project_Duration: "حتى 60 شهرًا",
+                Opening_Date: "2026-12-03",
+                Deadline_Date: "2027-04-06",
+                Deadline_Type: "Fixed",
+                Required_Documents: "مقترح مؤسسي متكامل، خطابات التزام الشركاء، وخطة التدريب والإشراف.",
+                Source_URL: "https://marie-sklodowska-curie-actions.ec.europa.eu/calls",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-003",
+                Call_Cycle_Year: "2027",
+                Call_Code: "ERASMUS-EDU-2027-CBHE",
+                Title_AR: "مشروعات بناء القدرات في التعليم العالي (Erasmus+ CBHE 2027)",
+                Title_EN: "Erasmus+ Capacity Building in Higher Education (CBHE) – Southern Mediterranean",
+                Funding_Agency: "المفوضية الأوروبية – Erasmus+",
+                Parent_Program: "Erasmus+",
+                Funding_Type: "بناء قدرات وتطوير مؤسسي",
+                Geographic_Scope: "الاتحاد الأوروبي",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible with conditions",
+                Applicant_Type: "Institutional",
+                PSU_Institutional_Role: "المستفيد أو الشريك الكامل (Beneficiary / Full Partner)",
+                Target_Beneficiaries: "أعضاء هيئة التدريس; الإداريون; الطلاب; الجامعة كمؤسسة",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب", "التجارة", "الآداب"],
+                Disciplines_Summary: "تطوير المناهج، التحول الرقمي، الاقتصاد الأخضر، والحوكمة الجامعية",
+                Eligibility_Summary: "مصر مؤهلة ضمن إقليم جنوب المتوسط (Region 3) بشرط تكوين تحالف يضم مؤسسات من دول البرنامج ودول شريكة وفق دليل 2027.",
+                Requires_Intl_Partner: "نعم – تحالف متعدد الدول",
+                Funding_Value_Text: "من 200,000 إلى 1,000,000 يورو حسب المسار (Strand 1/2/3)",
+                Project_Duration: "24 – 36 شهرًا",
+                Opening_Date: "2026-11-26",
+                Deadline_Date: "2027-02-09",
+                Deadline_Type: "Fixed",
+                Required_Documents: "رقم OID/PIC، تفويض الممثل القانوني للجامعة (Mandate)، والمقترح المشترك.",
+                Source_URL: "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-organisations",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-004",
+                Call_Cycle_Year: "2027",
+                Call_Code: "",
+                Title_AR: "منح الدكتوراه المشتركة للباحثين من الجنوب العالمي – جامعة غنت (Ghent BOF 2027)",
+                Title_EN: "BOF Doctoral Scholarships for Candidates from the Global South – Ghent University",
+                Funding_Agency: "جامعة غنت (Ghent University – BOF)",
+                Parent_Program: "Special Research Fund (BOF)",
+                Funding_Type: "إشراف مشترك",
+                Geographic_Scope: "بلجيكا",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible with conditions",
+                Applicant_Type: "Joint",
+                PSU_Institutional_Role: "المؤسسة الأم للباحث (Home Institution) وشريك الإشراف المشترك",
+                Target_Beneficiaries: "الهيئة المعاونة; طلاب الدكتوراه",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب", "التجارة", "الآداب"],
+                Disciplines_Summary: "جميع التخصصات المتاحة بجامعة غنت (مع أفضلية للشراكات القائمة مثل جامعة بورسعيد)",
+                Eligibility_Summary: "نظام الإشراف المشترك (Sandwich PhD): تمول جامعة غنت 24 شهرًا في بلجيكا، ويشترط توفر تمويل/راتب محلي كامل للباحث لمدة 24 شهرًا في جامعة بورسعيد.",
+                Requires_Intl_Partner: "نعم – مضيف أو مشرف دولي واحد",
+                Funding_Value_Text: "منحة شهرية طوال فترة الإقامة ببلجيكا (24 شهرًا) + دعم السفر",
+                Project_Duration: "48 شهرًا (24 شهرًا في غنت + 24 شهرًا في بورسعيد)",
+                Opening_Date: "2026-11-01",
+                Deadline_Date: "2027-02-09",
+                Deadline_Type: "Fixed",
+                Required_Documents: "موافقة مشرف من جامعة غنت ومشرف من جامعة بورسعيد، خطة بحث مشتركة، وخطاب التزام بالتمويل المحلي.",
+                Source_URL: "https://www.ugent.be/en/research/funding/bof/dos",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-005",
+                Call_Cycle_Year: "2027",
+                Call_Code: "",
+                Title_AR: "برنامج المنح المصرية الفرنسية لما بعد الدكتوراه (STDF – Institut Français 2027)",
+                Title_EN: "STDF – French Postdoctoral Fellowships Programme in France",
+                Funding_Agency: "هيئة تمويل العلوم والتكنولوجيا والابتكار (STDF)",
+                Parent_Program: "STDF Bilateral Cooperation",
+                Funding_Type: "زمالة ما بعد الدكتوراه",
+                Geographic_Scope: "فرنسا",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible",
+                Applicant_Type: "Individual",
+                PSU_Institutional_Role: "المؤسسة الأم للباحث (Home Institution)",
+                Target_Beneficiaries: "أعضاء هيئة التدريس (المدرسون حديثو الدكتوراه)",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب"],
+                Disciplines_Summary: "العلوم الأساسية، الهندسة، التكنولوجيا، والعلوم الطبية والبيئية",
+                Eligibility_Summary: "مخصص للباحثين المصريين الحاصلين على الدكتوراه خلال آخر 10 سنوات والمنتسبين لجامعة حكومية مصرية (السن لا يتجاوز 45 عامًا).",
+                Requires_Intl_Partner: "نعم – مضيف أو مشرف دولي واحد",
+                Funding_Value_Text: "1,850 يورو شهريًا طوال فترة الإقامة بفرنسا + تذكرة السفر",
+                Project_Duration: "6 أشهر",
+                Opening_Date: "2026-11-15",
+                Deadline_Date: "2027-01-15",
+                Deadline_Type: "Fixed",
+                Required_Documents: "خطاب استضافة رسمي من مختبر فرنسي، مقترح بحثي، وموافقة جهة العمل بجامعة بورسعيد.",
+                Source_URL: "https://stdf.eg/web/grants/open",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-006",
+                Call_Cycle_Year: "2027",
+                Call_Code: "",
+                Title_AR: "زمالات أبحاث ما بعد الدكتوراه – مؤسسة ألكسندر فون هومبولت (Humboldt Research Fellowship)",
+                Title_EN: "Humboldt Research Fellowship for Postdoctoral and Experienced Researchers",
+                Funding_Agency: "مؤسسة ألكسندر فون هومبولت (Humboldt)",
+                Parent_Program: "Humboldt Sponsorship Programmes",
+                Funding_Type: "زمالة ما بعد الدكتوراه",
+                Geographic_Scope: "ألمانيا",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible",
+                Applicant_Type: "Individual",
+                PSU_Institutional_Role: "المؤسسة الأم للباحث (Home Institution)",
+                Target_Beneficiaries: "أعضاء هيئة التدريس; باحثو ما بعد الدكتوراه",
+                Faculties_Tags: ["الهندسة", "العلوم", "الطب", "التجارة", "الآداب"],
+                Disciplines_Summary: "جميع التخصصات الأكاديمية (Bottom-up)",
+                Eligibility_Summary: "مفتوح للباحثين من جميع الدول (بما فيها مصر) ذوي سجل النشر الدولي المتميز مع وجود مضيف أكاديمي في ألمانيا.",
+                Requires_Intl_Partner: "نعم – مضيف أو مشرف دولي واحد",
+                Funding_Value_Text: "2,670 – 3,170 يورو شهريًا حسب الدرجة العلمية والخبرة",
+                Project_Duration: "6 – 24 شهرًا",
+                Opening_Date: "",
+                Deadline_Date: "",
+                Deadline_Type: "Rolling",
+                Required_Documents: "مقترح بحثي مستقل، خطاب موافقة المضيف الألماني، قائمة الأبحاث المنشورة، وتوصيات علمية.",
+                Source_URL: "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-007",
+                Call_Cycle_Year: "2027",
+                Call_Code: "",
+                Title_AR: "منح أبحاث الدكتوراه وما بعد الدكتوراه المشتركة (TWAS – FAPESP 2027)",
+                Title_EN: "TWAS-FAPESP Postdoctoral and Postgraduate Fellowships",
+                Funding_Agency: "أكاديمية العلوم العالمية (TWAS)",
+                Parent_Program: "TWAS Fellowships",
+                Funding_Type: "زمالة ما بعد الدكتوراه",
+                Geographic_Scope: "دولي",
+                International_Status: "Open",
+                Application_Stage_Status: "Full application",
+                PSU_Availability_Status: "Eligible with conditions",
+                Applicant_Type: "Individual",
+                PSU_Institutional_Role: "المؤسسة الأم للباحث (Home Institution)",
+                Target_Beneficiaries: "طلاب الدكتوراه; باحثو ما بعد الدكتوراه",
+                Faculties_Tags: ["العلوم", "الهندسة", "الطب"],
+                Disciplines_Summary: "العلوم الطبيعية، الهندسة، التكنولوجيا، والعلوم الطبية والبيولوجية",
+                Eligibility_Summary: "مخصص لمواطني الدول النامية (ومنها مصر)؛ التقديم الكامل مقصور على من أتموا المرحلة الأولية وحصلوا على قبول مشرف معتمد.",
+                Requires_Intl_Partner: "نعم – مضيف أو مشرف دولي واحد",
+                Funding_Value_Text: "منحة معيشة شهرية ممولة من FAPESP في البرازيل",
+                Project_Duration: "6 – 12 شهرًا (ما بعد الدكتوراه)",
+                Opening_Date: "",
+                Deadline_Date: "2027-05-15",
+                Deadline_Type: "Fixed",
+                Required_Documents: "خطاب القبول المسبق من المشرف المضيف، السيرة الذاتية، ومقترح البحث.",
+                Source_URL: "https://twas.org/opportunities",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-008",
+                Call_Cycle_Year: "2027",
+                Call_Code: "",
+                Title_AR: "نداءات الشراكة البحثية في منطقة البحر المتوسط (PRIMA 2027)",
+                Title_EN: "PRIMA – Partnership for Research and Innovation in the Mediterranean Area (Call 2027)",
+                Funding_Agency: "مبادرة بريما (PRIMA)",
+                Parent_Program: "PRIMA",
+                Funding_Type: "مشروع بحثي مشترك",
+                Geographic_Scope: "حوض البحر المتوسط",
+                International_Status: "Periodic",
+                Application_Stage_Status: "N/A",
+                PSU_Availability_Status: "Verification pending",
+                Applicant_Type: "Institutional",
+                PSU_Institutional_Role: "قيد التحقق من نص النداء",
+                Target_Beneficiaries: "أعضاء هيئة التدريس; الفرق البحثية",
+                Faculties_Tags: ["الهندسة", "العلوم"],
+                Disciplines_Summary: "إدارة المياه، النظم الزراعية والغذائية المستدامة، وسلاسل القيمة في البحر المتوسط",
+                Eligibility_Summary: "مصر دولة مشاركة في مبادرة PRIMA، لكن أهلية كل نداء في دورة 2027 وشروط التمويل الوطني المقابل (STDF/ASRT) قيد التحقق لحين نشر خطة العمل السنوية.",
+                Requires_Intl_Partner: "نعم – تحالف متعدد الدول",
+                Funding_Value_Text: "قيد التحقق (يُعلن في خطة العمل السنوية 2027)",
+                Project_Duration: "36 شهرًا",
+                Opening_Date: "",
+                Deadline_Date: "",
+                Deadline_Type: "Unannounced",
+                Required_Documents: "يُحدد فور صدور دليل المتقدمين لـ PRIMA 2027.",
+                Source_URL: "https://prima-med.org/calls-for-proposals/",
+                Last_Checked: "2026-12-10"
+            },
+            {
+                Opportunity_ID: "OPP-2027-009",
+                Call_Cycle_Year: "2027-2028",
+                Call_Code: "",
+                Title_AR: "زمالة اليونسكو / سور الصين العظيم للدراسات والبحوث (UNESCO / Great Wall 2027–2028)",
+                Title_EN: "UNESCO / People's Republic of China (The Great Wall) Co-Sponsored Fellowships Programme",
+                Funding_Agency: "منظمة اليونسكو (UNESCO)",
+                Parent_Program: "UNESCO Co-Sponsored Fellowships",
+                Funding_Type: "حراك وتبادل أكاديمي/بحثي",
+                Geographic_Scope: "دولي",
+                International_Status: "Suspended or Unannounced",
+                Application_Stage_Status: "Government nomination",
+                PSU_Availability_Status: "Verification pending",
+                Applicant_Type: "Individual",
+                PSU_Institutional_Role: "جهة الترشيح أو الاعتماد",
+                Target_Beneficiaries: "أعضاء هيئة التدريس; طلاب الدراسات العليا",
+                Faculties_Tags: ["الهندسة", "العلوم", "التجارة", "الآداب"],
+                Disciplines_Summary: "التخصصات العلمية والتكنولوجية والإنسانية بالجامعات الصينية",
+                Eligibility_Summary: "يتطلب الترشيح عبر اللجنة الوطنية المصرية لليونسكو، وإدراج مصر في ملحق الدول المدعوة (Annex I) للدورة الجديدة — قيد التحقق.",
+                Requires_Intl_Partner: "اختياري",
+                Funding_Value_Text: "إعفاء من الرسوم + سكن + راتب شهري (تغطي اليونسكو تذاكر السفر)",
+                Project_Duration: "12 شهرًا",
+                Opening_Date: "",
+                Deadline_Date: "",
+                Deadline_Type: "Unannounced",
+                Required_Documents: "استمارة اليونسكو، خطاب ترشيح اللجنة الوطنية، وخطة البحث.",
+                Source_URL: "https://www.unesco.org/en/fellowships",
+                Last_Checked: "2026-12-10"
             }
         ];
 
@@ -2125,8 +2601,9 @@
             const titlesMap = {
                 'section-home': 'الصفحة الرئيسية',
                 'section-updates': 'آخر تحديثات الدليل ونظام المتابعة الأسبوعية',
+                'section-partnerships': 'الشراكات والتعاون البحثي الدولي – جامعة بورسعيد',
                 'section-journey': 'رحلة الباحث وتقييم الشريك البحثي المحتمل',
-                'section-opportunities': 'فرص التعاون البحثي والمنح والتمويل',
+                'section-opportunities': 'بوابة فرص التمويل والمنح البحثية',
                 'section-open-resources': 'مصادر البحث العلمي المفتوحة',
                 'section-identity': 'الهوية الأكاديمية والتواصل العلمي الدولي',
                 'section-publishing': 'النشر العلمي الآمن وفحص المجلات',
@@ -2272,12 +2749,36 @@
 
                 if (data && data.items && data.items.length > 0) liveUpdatesStore = data.items;
                 if (data && data.logs && data.logs.length > 0) updateLogsStore = data.logs;
+                if (data && data.opportunities && data.opportunities.length > 0) {
+                    centralOpportunitiesStore = data.opportunities;
+                    const syncBadge = document.getElementById('centralOppsSyncBadge');
+                    if (syncBadge) syncBadge.textContent = "مُحدّث تلقائيًا من Data Dictionary v2.0 (Google Sheets)";
+                }
+                if (data && data.partnerships && data.partnerships.length > 0) {
+                    partnershipsStore = data.partnerships;
+                }
                 if (data && data.lastSuccessfulSync) {
                     syncLabel.textContent = data.lastSuccessfulSync + " (توقيت شرق أوروبا الرسمي)";
                     document.getElementById('adminLastSyncStat').textContent = data.lastSuccessfulSync;
                 } else {
                     syncLabel.textContent = "2026-12-08 12:10 (توقيت القاهرة)";
                 }
+
+                sourceBadge.textContent = "متصل بقاعدة البيانات السحابية (Google Sheets)";
+                sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold";
+            } catch (err) {
+                syncLabel.textContent = "2026-12-08 12:10 (توقيت القاهرة)";
+                sourceBadge.textContent = "البيانات الموثقة المدمجة (جاهزة للعمل)";
+                sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-blue-950 text-sky-300 border border-blue-700 font-bold";
+                if (forceTrigger) throw err;
+            }
+
+            renderLiveUpdates();
+            renderUrgentDeadlines();
+            renderAdminLogs();
+            renderCentralOpportunities();
+            renderPartnershipsSection();
+        }
 
                 sourceBadge.textContent = "متصل بقاعدة البيانات السحابية (Google Sheets)";
                 sourceBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold";
@@ -3296,6 +3797,18 @@
                     actionFn: "openPartnerEvaluatorDirectly()"
                 }
             ];
+            partnershipsStore.forEach(p => index.push({
+                cat: "الشراكات الدولية",
+                title: `${p.nameAr} (${p.nameEn}) – ${p.country}`,
+                desc: `${p.relationType} | ${p.statusText} | ${p.disciplines}`,
+                sectionTarget: "section-partnerships"
+            }));
+            centralOpportunitiesStore.forEach(o => index.push({
+                cat: "المنح والتمويل",
+                title: `${o.Title_AR} (${o.Title_EN})`,
+                desc: `${o.Funding_Agency} | الحالة: ${o.International_Status} | أهلية الجامعة: ${o.PSU_Availability_Status}`,
+                sectionTarget: "section-opportunities"
+            }));
             fundingProgramsData.forEach(f => index.push({ cat: "المنح والتمويل", title: f.name, desc: f.desc + " (" + f.org + ")", url: f.siteUrl }));
             collaborationTypesData.forEach(c => index.push({ cat: "المنح والتمويل", title: c.title, desc: c.desc + " – اضغط لعرض الجهات الداعمة", sectionTarget: "section-opportunities" }));
             researcherToolsData.forEach(t => index.push({ cat: "اكتشاف الباحثين", title: t.name, desc: t.desc, url: t.url }));
@@ -3391,8 +3904,274 @@
             box.innerHTML = answers[question] || `<p>يرجى استخدام محرك البحث أعلاه لاستكشاف جميع أقسام الدليل.</p>`;
         }
 
+        // =========================================================================
+        // RENDER ENGINE: PARTNERSHIPS SECTION & CENTRAL OPPORTUNITIES DATABASE
+        // =========================================================================
+        function renderPartnershipsSection() {
+            const grid = document.getElementById('partnershipsGrid');
+            const actGrid = document.getElementById('partnershipActivitiesGrid');
+            const countBadge = document.getElementById('partnershipsCountBadge');
+            if (!grid) return;
+
+            const q = (document.getElementById('partnerSearchInput')?.value || "").trim().toLowerCase();
+            const countryVal = document.getElementById('partnerCountryFilter')?.value || "ALL";
+            const typeVal = document.getElementById('partnerTypeFilter')?.value || "ALL";
+            const statusVal = document.getElementById('partnerStatusFilter')?.value || "ALL";
+
+            const filtered = partnershipsStore.filter(p => {
+                const matchQ = !q || (p.nameAr + " " + p.nameEn + " " + p.country + " " + p.disciplines + " " + p.activities).toLowerCase().includes(q);
+                const matchCountry = countryVal === "ALL" || p.country === countryVal;
+                const matchType = typeVal === "ALL" || p.relationType === typeVal;
+                const matchStatus = statusVal === "ALL" || (statusVal === "CONFIRMED" && p.isConfirmed) || (statusVal === "PENDING" && !p.isConfirmed);
+                return matchQ && matchCountry && matchType && matchStatus;
+            });
+
+            if (countBadge) {
+                countBadge.textContent = `عدد الجهات والشراكات المعروضة: ${filtered.length} من أصل ${partnershipsStore.length}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs font-bold text-amber-900">لا توجد شراكات مطابقة لمعايير البحث والتصفية الحالية.</div>`;
+            } else {
+                grid.innerHTML = filtered.map(p => {
+                    const statusBadgeClass = p.isConfirmed
+                        ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                        : "bg-amber-100 text-amber-900 border-amber-300";
+                    const statusIcon = p.isConfirmed ? "fa-circle-check text-emerald-600" : "fa-hourglass-half text-amber-600";
+                    const safeUrl = sanitizeUrl(p.evidenceUrl);
+
+                    return `
+                        <div class="p-5 rounded-2xl bg-slate-50 border ${p.isConfirmed ? 'border-slate-200' : 'border-amber-200/90'} card-hover flex flex-col justify-between space-y-3">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${statusBadgeClass}">
+                                        <i class="fa-solid ${statusIcon} ml-1"></i>${escapeHTML(p.relationType)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-psu-navy">
+                                        ${escapeHTML(p.country)} (${escapeHTML(p.city)})
+                                    </span>
+                                </div>
+                                <h4 class="text-base font-extrabold text-psu-navy">${escapeHTML(p.nameAr)}</h4>
+                                <div class="text-xs font-semibold text-slate-500 en-text">${escapeHTML(p.nameEn)}</div>
+
+                                <div class="mt-3 p-3 rounded-xl bg-white border border-slate-200/80 space-y-1.5 text-[11px] text-slate-700">
+                                    <div><strong>حالة العلاقة:</strong> <span class="${p.isConfirmed ? 'text-emerald-800 font-bold' : 'text-amber-800 font-bold'}">${escapeHTML(p.statusText)}</span></div>
+                                    <div><strong>درجة التحقق:</strong> ${escapeHTML(p.verificationLevel)}</div>
+                                    <div><strong>تاريخ الاتفاقية / الرصد:</strong> ${escapeHTML(p.signDate)} | <strong>السريان:</strong> ${escapeHTML(p.validity)}</div>
+                                    <div><strong>التخصصات والمجالات:</strong> ${escapeHTML(p.disciplines)}</div>
+                                    <div><strong>الأنشطة والتفاصيل:</strong> ${escapeHTML(p.activities)}</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <span class="text-slate-500">آخر تحقق: <strong class="en-text">${escapeHTML(p.lastChecked)}</strong></span>
+                                ${safeUrl
+                                    ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-psu-navy hover:bg-blue-900 text-white font-bold inline-flex items-center gap-1.5 transition">
+                                        <span>مصدر الإثبات الرسمي</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                       </a>`
+                                    : `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold">بدون رابط مستقل (مُدرج بالقائمة الرئيسية)</span>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (actGrid) {
+                actGrid.innerHTML = partnershipActivitiesData.map(act => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${act.badgeClass}">${escapeHTML(act.statusBadge)}</span>
+                                <span class="text-[11px] font-bold text-psu-blue">${escapeHTML(act.partner)}</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-psu-navy">${escapeHTML(act.title)}</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(act.desc)}</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500">آخر تحقق: <strong class="en-text">${escapeHTML(act.lastChecked)}</strong></span>
+                            <a href="${sanitizeUrl(act.url) || '#'}" target="_blank" rel="noopener noreferrer" class="text-psu-teal font-extrabold hover:underline flex items-center gap-1">
+                                <span>رابط الإعلان</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getStatusDisplayBadge(status) {
+            const map = {
+                "Open": { label: "Open – مفتوحة", cls: "bg-emerald-100 text-emerald-900 border-emerald-300" },
+                "Future": { label: "Future – مستقبلية", cls: "bg-sky-100 text-sky-900 border-sky-300" },
+                "Periodic": { label: "Periodic – دورية", cls: "bg-indigo-100 text-indigo-900 border-indigo-300" },
+                "Closed": { label: "Closed – مغلقة", cls: "bg-slate-200 text-slate-800 border-slate-300" },
+                "Suspended or Unannounced": { label: "Suspended / Unannounced – غير معلنة", cls: "bg-amber-100 text-amber-900 border-amber-300" }
+            };
+            return map[status] || { label: status, cls: "bg-slate-100 text-slate-800 border-slate-300" };
+        }
+
+        function getEligibilityDisplayBadge(elig) {
+            const map = {
+                "Eligible": { label: "مؤهلة بدليل رسمي (Eligible)", cls: "bg-emerald-50 text-emerald-800 border-emerald-300" },
+                "Eligible with conditions": { label: "مؤهلة بشروط (Eligible with conditions)", cls: "bg-blue-50 text-blue-800 border-blue-300" },
+                "Verification pending": { label: "قيد التحقق (Verification pending)", cls: "bg-amber-50 text-amber-900 border-amber-300" },
+                "Ineligible": { label: "غير مؤهلة (Ineligible)", cls: "bg-rose-50 text-rose-800 border-rose-300" }
+            };
+            return map[elig] || { label: elig, cls: "bg-slate-50 text-slate-700 border-slate-300" };
+        }
+
+        function renderCentralOpportunities() {
+            const grid = document.getElementById('centralOpportunitiesGrid');
+            const statsBar = document.getElementById('centralOppsStatsBar');
+            if (!grid) return;
+
+            const q = (document.getElementById('oppCallSearch')?.value || "").trim().toLowerCase();
+            const facVal = document.getElementById('oppFacultyFilter')?.value || "ALL";
+            const countryVal = document.getElementById('oppCountryFilter')?.value || "ALL";
+            const agencyVal = document.getElementById('oppAgencyFilter')?.value || "ALL";
+            const typeVal = document.getElementById('oppTypeFilter')?.value || "ALL";
+            const statusVal = document.getElementById('oppStatusFilter')?.value || "ALL";
+            const eligVal = document.getElementById('oppPsuEligibilityFilter')?.value || "ALL";
+            const dlVal = document.getElementById('oppDeadlineFilter')?.value || "ALL";
+
+            const filtered = centralOpportunitiesStore.filter(o => {
+                // ضابط صارم: لا تُعرض الفرص المصنفة Ineligible كبرامج متاحة للمستفيدين
+                if (o.PSU_Availability_Status === "Ineligible") return false;
+
+                const matchQ = !q || (o.Title_AR + " " + o.Title_EN + " " + o.Funding_Agency + " " + o.Parent_Program + " " + o.Disciplines_Summary).toLowerCase().includes(q);
+                const matchFac = facVal === "ALL" || (Array.isArray(o.Faculties_Tags) && o.Faculties_Tags.includes(facVal));
+                const matchCountry = countryVal === "ALL" || o.Geographic_Scope === countryVal;
+                const matchAgency = agencyVal === "ALL" || o.Funding_Agency.toLowerCase().includes(agencyVal.toLowerCase());
+                const matchType = typeVal === "ALL" || o.Funding_Type === typeVal;
+                const matchStatus = statusVal === "ALL" || o.International_Status === statusVal;
+                const matchElig = eligVal === "ALL" || o.PSU_Availability_Status === eligVal;
+                const matchDl = dlVal === "ALL"
+                    || (dlVal === "FIXED" && o.Deadline_Type === "Fixed")
+                    || (dlVal === "ROLLING" && o.Deadline_Type === "Rolling")
+                    || (dlVal === "UNANNOUNCED" && (o.Deadline_Type === "Unannounced" || o.Deadline_Type === "Not Applicable"));
+
+                return matchQ && matchFac && matchCountry && matchAgency && matchType && matchStatus && matchElig && matchDl;
+            });
+
+            if (statsBar) {
+                statsBar.textContent = `عدد الفرص والنداءات المطابقة: ${filtered.length} فرصة موثقة`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs font-bold text-amber-900">لا توجد فرص مطابقة لمعايير التصفية الحالية. جرّب اختيار «جميع الحالات» أو «جميع الجهات الممولة».</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(o => {
+                const stBadge = getStatusDisplayBadge(o.International_Status);
+                const elBadge = getEligibilityDisplayBadge(o.PSU_Availability_Status);
+                const deadlineDisplay = o.Deadline_Type === "Fixed" && o.Deadline_Date
+                    ? `<strong class="text-rose-700 en-text">${escapeHTML(o.Deadline_Date)}</strong>`
+                    : (o.Deadline_Type === "Rolling" ? "<strong>تقديم مستمر (Rolling)</strong>" : "<strong>غير معلن بعد (Unannounced)</strong>");
+
+                return `
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 card-hover flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${stBadge.cls}">${escapeHTML(stBadge.label)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${elBadge.cls}">${escapeHTML(elBadge.label)}</span>
+                            </div>
+
+                            <div class="text-[11px] font-bold text-psu-blue">${escapeHTML(o.Funding_Agency)} • <span class="en-text">${escapeHTML(o.Parent_Program)}</span></div>
+                            <h4 class="text-base font-extrabold text-psu-navy mt-1 leading-snug">${escapeHTML(o.Title_AR)}</h4>
+                            <div class="text-[11px] text-slate-500 en-text mt-0.5">${escapeHTML(o.Title_EN)}</div>
+
+                            <div class="mt-3 p-3 rounded-xl bg-white border border-slate-200/80 space-y-1.5 text-[11px] text-slate-700">
+                                <div class="flex flex-wrap justify-between gap-2">
+                                    <span><strong>نوع التمويل:</strong> ${escapeHTML(o.Funding_Type)}</span>
+                                    <span><strong>النطاق:</strong> ${escapeHTML(o.Geographic_Scope)}</span>
+                                </div>
+                                <div><strong>الكليات والتخصصات:</strong> ${escapeHTML(o.Disciplines_Summary)}</div>
+                                <div><strong>الفئة المستهدفة:</strong> ${escapeHTML(o.Target_Beneficiaries)}</div>
+                                <div><strong>دور جامعة بورسعيد:</strong> ${escapeHTML(o.PSU_Institutional_Role)} | <strong>الشريك الدولي:</strong> ${escapeHTML(o.Requires_Intl_Partner)}</div>
+                                <div class="flex flex-wrap justify-between gap-2 pt-1 border-t border-slate-100">
+                                    <span><strong>الموعد النهائي:</strong> ${deadlineDisplay}</span>
+                                    <span><strong>قيمة التمويل:</strong> ${escapeHTML(o.Funding_Value_Text)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/80 space-y-2 text-[11px]">
+                            <div class="flex items-center justify-between text-slate-500">
+                                <span>المعرف: <strong class="en-text">${escapeHTML(o.Opportunity_ID)}</strong></span>
+                                <span>آخر تحقق: <strong class="en-text">${escapeHTML(o.Last_Checked)}</strong></span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openOpportunityModal('${escapeHTML(o.Opportunity_ID)}')" class="flex-1 py-2 px-3 rounded-xl bg-psu-navy hover:bg-blue-900 text-white font-bold transition">
+                                    التفاصيل والشروط والمستندات
+                                </button>
+                                <a href="${sanitizeUrl(o.Source_URL) || '#'}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-bold text-center transition inline-flex items-center justify-center gap-1">
+                                    <span>الإعلان الرسمي</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openOpportunityModal(oppId) {
+            const o = centralOpportunitiesStore.find(item => item.Opportunity_ID === oppId);
+            if (!o) return;
+
+            document.getElementById('modalOppIdBadge').textContent = `${o.Opportunity_ID} | Cycle: ${o.Call_Cycle_Year}`;
+            document.getElementById('modalOppTitleAr').textContent = o.Title_AR;
+            document.getElementById('modalOppTitleEn').textContent = o.Title_EN;
+
+            const stBadge = getStatusDisplayBadge(o.International_Status);
+            const elBadge = getEligibilityDisplayBadge(o.PSU_Availability_Status);
+
+            document.getElementById('modalOppBody').innerHTML = `
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full font-extrabold border ${stBadge.cls}">${escapeHTML(stBadge.label)}</span>
+                    <span class="px-3 py-1 rounded-full font-extrabold border ${elBadge.cls}">${escapeHTML(elBadge.label)}</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div><strong>الجهة الممولة:</strong> ${escapeHTML(o.Funding_Agency)}</div>
+                    <div><strong>البرنامج الرئيسي:</strong> <span class="en-text">${escapeHTML(o.Parent_Program)}</span></div>
+                    <div><strong>نوع التمويل:</strong> ${escapeHTML(o.Funding_Type)}</div>
+                    <div><strong>مدة المشروع:</strong> ${escapeHTML(o.Project_Duration)}</div>
+                    <div><strong>قيمة التمويل:</strong> ${escapeHTML(o.Funding_Value_Text)}</div>
+                    <div><strong>دور جامعة بورسعيد:</strong> ${escapeHTML(o.PSU_Institutional_Role)}</div>
+                    <div><strong>تاريخ فتح التقديم:</strong> ${escapeHTML(o.Opening_Date || 'غير معلن / مستمر')}</div>
+                    <div><strong>الموعد النهائي:</strong> ${escapeHTML(o.Deadline_Date || o.Deadline_Type)}</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1">
+                    <div class="font-extrabold text-psu-navy">شروط الأهلية والضوابط المؤسسية:</div>
+                    <p class="leading-relaxed">${escapeHTML(o.Eligibility_Summary)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
+                    <div class="font-extrabold text-amber-950">المستندات والمتطلبات المطلوبة:</div>
+                    <p class="leading-relaxed">${escapeHTML(o.Required_Documents)}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+                    <span class="text-slate-500">تاريخ آخر تحقق من المصدر: <strong class="en-text">${escapeHTML(o.Last_Checked)}</strong></span>
+                    <a href="${sanitizeUrl(o.Source_URL) || '#'}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-psu-teal hover:bg-teal-700 text-white font-extrabold inline-flex items-center gap-1.5">
+                        <span>فتح رابط الإعلان الرسمي</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `;
+
+            document.getElementById('opportunityDetailModal').classList.remove('hidden');
+        }
+
+        function closeOpportunityModal() {
+            document.getElementById('opportunityDetailModal').classList.add('hidden');
+        }
+
         // 9. INITIALIZATION ON PAGE LOAD
         document.addEventListener("DOMContentLoaded", () => {
+            renderPartnershipsSection();
+            renderCentralOpportunities();
             renderResearcherDiscovery();
             renderPartnerCriteriaMatrix();
             renderPartnerComparisonTable();

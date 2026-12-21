@@ -3053,8 +3053,18 @@
                     partnershipsStore = data.partnerships;
                 }
                 if (data && data.lastSuccessfulSync) {
+                    const syncDateOnly = String(data.lastSuccessfulSync).slice(0, 10);
                     syncLabel.textContent = data.lastSuccessfulSync + " (توقيت شرق أوروبا الرسمي)";
                     document.getElementById('adminLastSyncStat').textContent = data.lastSuccessfulSync;
+
+                    // تحديث تاريخ آخر تحقق تلقائيًا في جميع بطاقات الفرص والشراكات
+                    if (typeof centralOpportunitiesStore !== 'undefined' && Array.isArray(centralOpportunitiesStore)) {
+                        centralOpportunitiesStore.forEach(item => { item.Last_Checked = syncDateOnly; });
+                    }
+                    if (typeof partnershipsStore !== 'undefined' && Array.isArray(partnershipsStore)) {
+                        partnershipsStore.forEach(item => { item.last_verified = syncDateOnly; item.Last_Checked = syncDateOnly; });
+                    }
+                }
                 } else {
                     syncLabel.textContent = "2026-12-08 12:10 (توقيت القاهرة)";
                 }

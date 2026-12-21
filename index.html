@@ -3064,6 +3064,8 @@
                     if (typeof partnershipsStore !== 'undefined' && Array.isArray(partnershipsStore)) {
                         partnershipsStore.forEach(item => { item.last_verified = syncDateOnly; item.Last_Checked = syncDateOnly; });
                     }
+                    if (typeof renderCentralOpportunities === 'function') renderCentralOpportunities();
+                    if (typeof renderPartnerships === 'function') renderPartnerships();
                 }
                 } else {
                     syncLabel.textContent = "2026-12-08 12:10 (توقيت القاهرة)";
